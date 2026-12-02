@@ -1132,6 +1132,7 @@ async function main() {
         await eachLine(plainTextFile(se.file), l => { const [id, , text] = l.split('\t'); const x = want.get(id); if (x && text) x.en = text; });
         exListen = pickListening(loadExpressions(path.join(path.dirname(fileURLToPath(import.meta.url)), 'src/js/46-expr-data.js')), sents, { commercialOnly: COMMERCIAL_ONLY });
         log(`  ${Object.keys(exListen).length} expressions with recorded sentences (${sents.length} licensed candidates)`);
+        for (const [id, cs] of Object.entries(exListen)) log(`    ${id}: ${cs.map(c => `#${c.t} ${c.j} = ${c.e} [${c.lic}]`).join(' / ')}`);
       }
     } catch (e) { warn('expression listening: ' + e.message); exListen = {}; }
   }
