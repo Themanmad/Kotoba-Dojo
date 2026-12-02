@@ -1,0 +1,94 @@
+jmdict_seq,kana,kanji,level,source,meaning
+1555480,りんご,,N5,everyday,apple
+1528410,みかん,,N5,everyday,mandarin orange
+1099420,バナナ,,N5,everyday,banana
+1571460,いちご,,N5,everyday,strawberry
+1380890,すいか,,N4,everyday,watermelon
+1537300,やきゅう,野球,N5,everyday,baseball
+1056700,サッカー,,N5,everyday,soccer
+1522240,ほんや,本屋,N5,everyday,bookshop
+1103480,パンや,パン屋,N5,everyday,bakery
+1194560,はなや,花屋,N4,everyday,florist
+1333520,しゅうまつ,週末,N4,everyday,weekend
+1228040,きゅうじつ,休日,N4,everyday,holiday
+1446090,ふゆやすみ,冬休み,N5,everyday,winter holidays
+1198560,かいしゃいん,会社員,N5,everyday,company employee
+1322670,しゃいん,社員,N4,everyday,employee
+1304560,ざんぎょう,残業,N4,everyday,overtime
+1440730,てんちょう,店長,N4,everyday,store manager
+1452120,どうきゅうせい,同級生,N4,everyday,classmate
+1483140,かれし,彼氏,N4,everyday,boyfriend
+1542730,ゆうしょく,夕食,N4,everyday,dinner
+1428390,ちょうしょく,朝食,N4,everyday,breakfast
+2016170,のみかい,飲み会,N4,everyday,drinking party
+1231800,いざかや,居酒屋,N4,everyday,pub
+1606840,わりかん,割り勘,N3,everyday,splitting the bill
+1066710,スーパー,,N5,everyday,supermarket
+1053280,コンビニ,,N5,everyday,convenience store
+1318480,じどうはんばいき,自動販売機,N4,everyday,vending machine
+1132620,メール,,N5,everyday,email
+1197610,がめん,画面,N4,everyday,screen
+1451290,どうが,動画,N4,everyday,video
+2641300,スマホ,,N5,everyday,smartphone
+1018190,アプリ,,N4,everyday,app
+1022880,インターネット,,N4,everyday,internet
+1101520,パスワード,,N4,everyday,password
+1250690,けいたいでんわ,携帯電話,N4,everyday,mobile phone
+1443940,でんわばんごう,電話番号,N5,everyday,phone number
+1001780,おやすみなさい,,N5,everyday,good night
+1538960,ただいま,,N5,everyday,I'm home
+2020140,いってきます,行ってきます,N5,everyday,I'm off
+1001740,おかえりなさい,お帰りなさい,N5,everyday,welcome home
+1002570,おつかれさま,お疲れ様,N4,everyday,thank you for your hard work
+1928100,かんごし,看護師,N4,everyday,nurse
+1194900,かふんしょう,花粉症,N3,everyday,hay fever
+1486680,びよういん,美容院,N4,everyday,hair salon
+1954390,かみがた,髪型,N3,everyday,hairstyle
+1064880,ジム,,N4,everyday,gym
+1076730,ダイエット,,N4,everyday,diet
+1038660,カラオケ,,N4,everyday,karaoke
+1017590,アニメ,,N5,everyday,anime
+1027180,エアコン,,N4,everyday,air conditioner
+1390990,せんたくき,洗濯機,N4,everyday,washing machine
+1596390,そうじき,掃除機,N4,everyday,vacuum cleaner
+1313070,はブラシ,歯ブラシ,N4,everyday,toothbrush
+1061930,シャンプー,,N4,everyday,shampoo
+1332960,しゅうでん,終電,N3,everyday,last train
+1613340,ひとりぐらし,一人暮らし,N3,everyday,living alone
+1440590,てんぷら,天ぷら,N5,everyday,tempura
+1595650,すし,寿司,N5,everyday,sushi
+1137720,ラーメン,,N5,everyday,ramen
+1001890,おこのみやき,お好み焼き,N4,everyday,okonomiyaki
+1527050,みそしる,味噌汁,N4,everyday,miso soup
+1217730,かお,顔,N5,jlpt-list2,face
+1497610,ちち,父,N5,jlpt-list2,(my) father
+1514990,はは,母,N5,jlpt-list2,(my) mother
+1012550,もしもし,,N5,jlpt-list2,hello (phone)
+1377030,しょうがつ,正月,N4,jlpt-list2,New Year
+1320230,しつれい,失礼,N4,jlpt-list2,rudeness; excuse me
+1217700,がんばる,頑張る,N4,jlpt-list2,to do one's best
+1102140,パパ,,N4,jlpt-list2,dad
+1096870,ハンバーグ,,N4,jlpt-list2,hamburger steak
+1389880,せんもん,専門,N4,jlpt-list2,speciality
+1002000,おこさん,お子さん,N4,jlpt-list2,(someone's) child
+1021750,イメージ,,N3,jlpt-list2,image
+1532710,まよう,迷う,N3,jlpt-list2,"to be lost, unsure"
+1159730,いいん,医院,N3,jlpt-list2,clinic
+1409540,たいじゅう,体重,N3,jlpt-list2,body weight
+1449190,とうぜん,当然,N3,jlpt-list2,naturally
+1489610,ひょうじ,表示,N3,jlpt-list2,display
+1423170,きがえる,着替える,N2,jlpt-list2,to change clothes
+1357540,しょくば,職場,N2,jlpt-list2,workplace
+1318260,じたく,自宅,N2,jlpt-list2,one's home
+1371830,みずぎ,水着,N2,jlpt-list2,swimsuit
+1305420,しかたがない,仕方がない,N2,jlpt-list2,it can't be helped
+1607070,おじ,伯父,N2,jlpt-list2,uncle
+1607100,おば,伯母,N2,jlpt-list2,aunt
+1579780,しゅじん,主人,N2,jlpt-list2,husband
+1603050,ふるさと,故郷,N2,jlpt-list2,hometown
+1259740,みあげる,見上げる,N2,jlpt-list2,to look up at
+1421510,じめん,地面,N2,jlpt-list2,the ground
+1396390,ぜんりょく,全力,N2,jlpt-list2,all one's strength
+1586390,あしもと,足元,N2,jlpt-list2,at one's feet
+1320900,じっか,実家,N1,jlpt-list2,parents' home
+1361290,ふりかえる,振り返る,N1,jlpt-list2,to look back

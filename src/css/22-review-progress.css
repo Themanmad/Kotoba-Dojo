@@ -137,3 +137,4 @@ section.card:has(+ section.card){margin-bottom:14px}
 .tp-tile:hover,.tp-tile:focus-visible{border-color:var(--accent)}
 .tp-bar{display:block;width:100%;height:4px;border-radius:2px;background:var(--chip);margin-top:auto;overflow:hidden}
 .tp-bar em{display:block;height:100%;background:var(--ok)}
+.tag.ev{background:color-mix(in srgb,var(--accent) 12%,var(--card));color:var(--accent)}

@@ -14,3 +14,9 @@ def resolve(spec):
     if not c and not k: c=[x for x in ROWS if x['kanji']==r]
     seqs=sorted(set(x['seq'] for x in c))
     return c, seqs
+
+# the hand-picked extra words (data-src/everyday-words.csv) count as known words too
+_ev = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'data-src', 'everyday-words.csv')
+if os.path.exists(_ev):
+    for r in csv.DictReader(open(_ev, encoding='utf8')):
+        if r['jmdict_seq'].strip(): ROWS.append({'seq': int(r['jmdict_seq']), 'kana': r['kana'], 'kanji': r['kanji'], 'm': r['meaning'], 'lv': r['level']})

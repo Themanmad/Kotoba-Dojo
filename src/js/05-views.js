@@ -465,7 +465,7 @@ function vDetail(x) {
   return `<div class="detail force">
     ${stationSign(x)}
     ${x.alt ? `<div class="dread">Also written <span class="jp">${esc(x.alt)}</span></div>` : ''}
-    <div class="tags"><span class="tag">${esc(POS_LABEL[x.pos] || x.pos)}</span>${x.common ? '<span class="tag cm">common word</span>' : ''}${uk ? '<span class="tag">usually kana</span>' : ''}${freqBadge(x.freq)}</div>
+    <div class="tags"><span class="tag">${esc(POS_LABEL[x.pos] || x.pos)}</span>${x.common ? '<span class="tag cm">common word</span>' : ''}${x.ev ? '<span class="tag ev" title="Used every day, but not on the JLPT word lists">everyday · not on JLPT lists</span>' : ''}${uk ? '<span class="tag">usually kana</span>' : ''}${freqBadge(x.freq)}</div>
     ${x.senses.length > 1 ? `<ol class="senses">${x.senses.map((s, i) => `<li>${s.p && s.p.length && (i === 0 || s.p.join() !== x.senses[i - 1].p.join()) ? `<span class="pos">${esc(posLabel(s.p))}</span>` : ''}${esc(s.g.join('; '))}${s.i ? ` <span class="muted">(${esc(s.i)})</span>` : ''}</li>`).join('')}</ol>`
       : `<div class="dmean">${esc(x.senses[0].g.join('; '))}</div>${x.senses[0].p && x.senses[0].p.length && DATA.meta ? `<div class="muted" style="font-size:13px">${esc(posLabel(x.senses[0].p))}</div>` : ''}`}
     ${x.dk ? `<div class="dnote"><b>In your deck${(x.dks || []).length > 1 ? 's' : ''}</b> ${esc((x.dks || []).map(id => (ANKI.decks.find(d => d.id === id) || {}).name).filter(Boolean).join(', ') || x.dk)}${x.dnote ? `<span>${esc(x.dnote)}</span>` : ''}</div>` : ''}

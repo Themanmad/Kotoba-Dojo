@@ -852,6 +852,25 @@ async function main() {
     log(`  N${lv}: ${n} rows`);
   }
   if (!jlptRows.length) throw new Error('No JLPT lists could be loaded');
+  /* ---- 1b. hand-picked extra words (data-src/everyday-words.csv): everyday words the JLPT lists leave out
+     (source "everyday", marked in the app) and real words from jamsinclair/open-anki-jlpt-decks (MIT) that
+     the main lists lack (source "jlpt-list2"). Each names its JMdict entry; a word the lists already have keeps
+     its list level, because the first row for an entry wins. */
+  {
+    const f = path.join(path.dirname(fileURLToPath(import.meta.url)), 'data-src', 'everyday-words.csv');
+    if (fs.existsSync(f)) {
+      const rows = parseCSV(fs.readFileSync(f, 'utf8').replace(/^\uFEFF/, '')), head = rows[0].map(h => h.trim());
+      const at = n => head.indexOf(n); let n = 0;
+      for (const r of rows.slice(1)) {
+        const seq = String(r[at('jmdict_seq')] || '').trim(), level = String(r[at('level')] || '').trim();
+        if (!seq || !LEVELS.includes(level)) continue;
+        jlptRows.push({ level, seq, kanji: cleanForm(r[at('kanji')] || ''), kana: cleanForm(r[at('kana')] || ''), meaning: '', extra: String(r[at('source')] || '').trim() });
+        n++;
+      }
+      meta.sources.everyday = 'data-src/everyday-words.csv (hand-picked; JLPT extras from jamsinclair/open-anki-jlpt-decks, MIT)';
+      log(`  extra words: ${n}`);
+    }
+  }
 
   /* ---- 2. JMdict (with linked Tatoeba examples when available) */
   log('JMdict');
@@ -896,10 +915,12 @@ async function main() {
   const unmatched = [];
   for (const row of jlptRows) {
     const w = matchRow(row);
-    if (!w) { unmatched.push(row); continue; }
+    if (!w) { if (!row.extra) unmatched.push(row); continue; }   // an extra word must match its JMdict entry exactly
+    if (row.extra && String(w.id) !== row.seq) continue;
     if (!picked.has(String(w.id))) picked.set(String(w.id), { w, row });
   }
   log(`  matched ${picked.size}, unmatched ${unmatched.length}`);
+  { const ex = [...picked.values()].filter(p => p.row.extra); log(`  extra words kept: ${ex.length} (everyday ${ex.filter(p => p.row.extra === 'everyday').length})`); meta.counts.everyday = ex.filter(p => p.row.extra === 'everyday').length; }
   if (unmatched.length) meta.notes.push(`${unmatched.length} JLPT list rows had no JMdict match and use the list's own gloss.`);
 
   /* ---- 4. frequency from JMdict priority tags */
@@ -1010,6 +1031,7 @@ async function main() {
     };
     if (isCommon(w)) entry.c = 1;
     if (alt) entry.a = alt;
+    if (row.extra === 'everyday') entry.x = 1;   // not on the JLPT lists: shown as "Everyday" in the app
     vocab[level].push(entry);
     examplePool.push(entry);
   }
@@ -1415,6 +1437,7 @@ async function main() {
     { name: 'More look-alike kanji', by: 'Lars Yencken, “Orthographic support for passing the reading hurdle in Japanese” (PhD thesis, University of Melbourne, 2010): radical and stroke-edit similarity, as packaged by the Niai project', license: 'CC BY 3.0', url: 'https://github.com/mwil/wanikani-userscripts/tree/master/wanikani-similar-kanji' },
     { name: 'Tatoeba', by: 'Tatoeba contributors', license: 'CC BY 2.0 FR', url: 'https://tatoeba.org/' },
     { name: 'JLPT vocabulary lists', by: 'Jonathan Waller (tanos.co.uk)', license: 'CC BY', url: 'https://www.tanos.co.uk/jlpt/' },
+    { name: 'Extra JLPT words', by: 'open-anki-jlpt-decks (Jamie Sinclair)', license: 'MIT', url: 'https://github.com/jamsinclair/open-anki-jlpt-decks' },
     { name: 'Kanji JLPT levels', by: 'David Luz Gouveia (kanji-data)', license: 'MIT', url: 'https://github.com/davidluzgouveia/kanji-data' },
     { name: 'JLPT grammar', by: 'hanabira.org', license: 'Creative Commons (in-house content)', url: 'https://hanabira.org/' },
     { name: 'Word pronunciation audio', by: 'Tofugu & WaniKani', license: 'CC BY-SA 4.0', url: 'https://github.com/tofugu/japanese-vocabulary-pronunciation-audio' },
@@ -1428,5 +1451,5 @@ async function main() {
   if (meta.notes.length) meta.notes.forEach(n => warn(n));
 }
 
-export { checkTranslation, kvgParts, kvgStrokeParts, readKanjium, readOrigins, originFor, buildPicIndex, pictureFor, buildExtIndex, extPictureFor, iconSvg, hanOf };
+export { parseCSV, checkTranslation, kvgParts, kvgStrokeParts, readKanjium, readOrigins, originFor, buildPicIndex, pictureFor, buildExtIndex, extPictureFor, iconSvg, hanOf };
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) main().catch(e => { console.error('\nBuild failed:', e.message); process.exit(1); });
