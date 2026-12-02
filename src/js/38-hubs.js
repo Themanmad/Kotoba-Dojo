@@ -84,6 +84,7 @@ function vLearn() {
     { ic: 'plane', t: 'Travel Japanese', d: `Airport, trains, hotels, restaurants. Next: ${esc(tu.t)}`, act: "S.ptab='travel';App.go('path')" },
     { ic: 'book', t: 'Textbooks', d: 'Follow Genki I & II or Basic Kanji Book, lesson by lesson', act: "App.go('books')", meta: settings.book && settings.book.id ? `Lesson ${settings.book.L}` : '' },
     { ic: 'chat', t: 'Everyday situations', d: 'The words and phrases for shops, stations, doctors and more', act: "App.go('vocab','sit')" },
+    { ic: 'chat', t: 'Everyday expressions', d: 'How people really talk: reacting, agreeing, saying no politely, and who you can say what to', act: "App.exLesson(null);App.go('expr')" },
     ...(ANKI.decks.length ? [{ ic: 'deck', t: 'My Anki decks', d: 'Lessons built from the decks you imported', act: "S.ptab='anki';App.go('path')", meta: `${ANKI.decks.length} deck${ANKI.decks.length === 1 ? '' : 's'}` }] : [])
   ];
   const basics = [

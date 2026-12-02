@@ -1,0 +1,93 @@
+/* ---------- Everyday expressions ---------- */
+.xtabs{flex-wrap:wrap;margin-bottom:14px}
+.xreg{display:inline-block;flex:none;font-size:11.5px;font-weight:700;line-height:1;padding:5px 8px;border-radius:999px;white-space:nowrap;background:var(--chip);color:var(--muted)}
+.xreg.r0{background:color-mix(in srgb,var(--accent) 16%,transparent);color:var(--accent)}
+.xreg.r1{background:color-mix(in srgb,var(--accent) 9%,transparent);color:var(--accent)}
+.xreg.r3{background:var(--ok-soft);color:var(--ok)}
+.xreg.r4{background:var(--warn-soft);color:var(--warn)}
+.row .xreg{margin-left:auto}
+.xmeter{display:grid;grid-template-columns:repeat(5,1fr);gap:3px;margin:14px 0 4px}
+.xmeter i{display:block;height:6px;border-radius:3px;background:var(--line);position:relative}
+.xmeter i.on{background:var(--accent)}
+.xmeter i span{position:absolute;top:10px;left:0;right:0;font-size:10.5px;font-style:normal;color:var(--muted);text-align:center;line-height:1.2;visibility:hidden}
+.xmeter i.on span{visibility:visible;color:var(--ink);font-weight:700}
+.xwho{margin:22px 0 0;font-size:13px;color:var(--muted);text-align:center}
+.xd-jp{font-size:30px;line-height:1.6}
+.xd-nat{font-size:18px;font-weight:600;margin:4px 0 8px}
+.xrows{display:grid;gap:8px;margin:16px 0 6px}
+.xrow{display:grid;grid-template-columns:76px 1fr;gap:10px;font-size:14.5px;line-height:1.5}
+.xrow b{font-size:12.5px;color:var(--muted);font-weight:700;padding-top:2px}
+.xbd{display:grid;gap:2px}
+.xbd>div{display:grid;grid-template-columns:minmax(0,auto) 1fr;gap:12px;align-items:baseline;padding:5px 0;border-bottom:1px solid var(--line);font-size:14px}
+.xbd>div:last-child{border-bottom:0}.xbd .jp{font-size:17px;white-space:nowrap}
+.xdlg{display:grid;gap:8px;padding:12px 14px;border-radius:12px;border:1px solid var(--line)}
+.xl{display:grid;grid-template-columns:22px 1fr;gap:8px;align-items:baseline}
+.xl b{font-size:12.5px;color:var(--muted)}
+.xl .jp{font-size:17px;line-height:1.9;display:block}
+.xl small{display:none;font-size:13.5px;color:var(--muted)}
+.xdlg.en-on .xl small{display:block}
+.xen-t{justify-self:start;font-size:13px;padding:4px 0}
+.xtb{margin:0;font-size:14px;line-height:1.6}.xtb .jp{font-size:16px}
+.xalts{display:flex;flex-wrap:wrap;gap:8px}
+.xalt{display:grid;grid-template-columns:auto auto;align-items:center;gap:2px 8px;text-align:left;padding:9px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;cursor:pointer}
+.xalt .jp{font-size:16px}.xalt small{grid-column:1/-1;color:var(--muted);font-size:12.5px}
+.xalt:hover{border-color:var(--accent)}
+.xsrc{font-size:12.5px;color:var(--muted);line-height:1.5;margin:16px 0 0}
+.xsit{font-size:14px;color:var(--muted);margin-bottom:10px;line-height:1.5}
+.xfr{margin-top:12px}
+/* situations */
+.xles{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}
+.xles-b{display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:left;padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;cursor:pointer}
+.xles-b:hover{border-color:var(--accent)}
+.xles-t{font-weight:700;font-size:15.5px}
+.xles-p{font-size:15px;color:var(--muted)}
+.xles-m{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--muted)}
+.xbar{display:block;width:100%;height:4px;border-radius:2px;background:var(--line);overflow:hidden}
+.xbar b{display:block;height:100%;background:var(--ok)}
+/* practice */
+.xprac{margin-top:16px}.xprac h2{margin-top:0}
+.xq{padding:14px 0;border-top:1px solid var(--line)}
+.xq-c{margin:0 0 8px;font-weight:600}
+.xq-l{display:flex;gap:10px;align-items:baseline;margin-bottom:10px;padding:10px 12px;border-radius:10px;background:var(--chip)}
+.xq-l b{font-size:12.5px;color:var(--muted);flex:none}.xq-l .jp{font-size:17px;line-height:1.8}
+.xq-o{display:grid;gap:8px}
+.xopt{display:grid;gap:6px;text-align:left;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:inherit;cursor:pointer}
+.xopt .jp{font-size:17px}
+.xopt small{font-size:13.5px;line-height:1.5;color:var(--ink)}
+.xopt:disabled{cursor:default}
+
+.xopt.ok{border-color:var(--ok);background:var(--ok-soft)}
+.xopt.meh{border-color:var(--warn);background:var(--warn-soft)}
+.xopt.bad{border-color:var(--bad);background:var(--bad-soft)}
+.xopt.pick{box-shadow:0 0 0 2px currentColor inset}
+.xopt.ok.pick{color:var(--ink)}
+/* all expressions */
+.xfil{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 12px}
+.xfil select{flex:1 1 150px;min-width:0;padding:9px 10px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:14px}
+/* compare */
+.xcmp{margin-bottom:14px}.xcmp h2{margin-top:0}
+.xcmp-h,.xcmp-r{display:grid;grid-template-columns:1.3fr .9fr .6fr 1.2fr 1.6fr;gap:10px;align-items:center}
+.xcmp-h{font-size:12px;color:var(--muted);font-weight:700;padding:0 8px 6px}
+.xcmp-r{width:100%;text-align:left;padding:10px 8px;border:0;border-top:1px solid var(--line);background:none;color:var(--ink);font:inherit;font-size:13.5px;cursor:pointer}
+.xcmp-r .jp{font-size:16.5px}
+.xcmp-r:hover{background:var(--chip)}
+.xdots{display:inline-flex;gap:3px}.xdots i{width:8px;height:8px;border-radius:50%;background:var(--line)}.xdots i.on{background:var(--accent)}
+@media (max-width:640px){
+  .xcmp-h{display:none}
+  .xcmp-r{grid-template-columns:1fr auto;grid-template-areas:"j r" "w d" "u u";row-gap:4px}
+  .xcmp-r>span:nth-child(1){grid-area:j}.xcmp-r>span:nth-child(2){grid-area:r;justify-self:end}
+  .xcmp-r>span:nth-child(3){grid-area:d;justify-self:end}.xcmp-r>span:nth-child(4){grid-area:w;color:var(--muted)}
+  .xcmp-r>span:nth-child(5){grid-area:u}
+}
+/* frames */
+.xfr-c{margin-bottom:14px}
+.xfr-h{display:flex;align-items:center;gap:10px}.xfr-p{font-size:24px;font-weight:700}
+.xfr-ex{display:grid;gap:6px;margin-top:10px}
+.xfr-ex details{border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.xfr-ex summary{display:flex;gap:10px;align-items:baseline;cursor:pointer;list-style:none}
+.xfr-ex summary::-webkit-details-marker{display:none}
+.xfr-ex summary .jp{font-size:17px}
+.xfr-ex details[open] summary .muted{display:none}
+.xfr-ex details>div{display:grid;gap:2px;margin-top:6px}.xfr-ex details>div .jp{font-size:17px;line-height:1.9}.xfr-ex small{color:var(--muted)}
+/* chat */
+.xinfo{font-size:12.5px;padding:4px 6px}

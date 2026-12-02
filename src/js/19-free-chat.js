@@ -229,7 +229,7 @@ function offReply(text) {
   CHAT.msgs.push({ me: 1, t: text, at: Date.now() });
   const me = CHAT.msgs[CHAT.msgs.length - 1];
   // their message: casual-style tip, romaji / English nudges
-  const fix = offCasual(text);
+  const fix = exYuiTip(text) || offCasual(text);
   if (fix && (fix.better || OFF.tips < 3)) { me.fix = fix; OFF.tips++; }
   else if (/^[\x00-\x7F\s]+$/.test(text) && /[a-z]{3,}/i.test(text)) me.fix = { better: '', note: /^(hi|hello|hey|yes|no|ok)\b/i.test(text) ? 'Try it in Japanese! Tap A next to the box to type in romaji and get kana.' : 'Try writing it in Japanese, or tap one of the suggested replies.' };
   chatSave();

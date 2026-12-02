@@ -69,6 +69,7 @@ function vLibrary() {
     { ic: 'book', t: 'Reading', d: 'Graded passages N5–N1 with questions', act: "App.go('read')", meta: String(READ.length) },
     { ic: 'book', t: 'Textbooks', d: 'Genki I & II and Basic Kanji Book, lesson by lesson', act: "App.go('books')" },
     { ic: 'chat', t: 'Everyday situations', d: 'Phrases for shops, stations, restaurants and more', act: "App.go('vocab','sit')" },
+    { ic: 'chat', t: 'Everyday expressions', d: 'What people actually say: reactions, agreeing, saying no, fillers, slang', act: "App.exLesson(null);App.go('expr')" },
     { ic: 'topics', t: 'Words by topic', d: 'Family, food, shopping, travel, work, feelings and more, picked by hand', act: "App.topicOpen('')" },
     { ic: 'star', t: 'My lists', d: 'Words and kanji you starred, words saved while reading, and difficult cards', act: "App.go('lists')", meta: String(lists.star.length + lists.saved.length) },
     { ic: 'deck', t: 'Anki decks', d: ANKI.decks.length ? 'Your imported decks and their words' : 'Import your own .apkg decks to study them here', act: "App.go('anki')", meta: ANKI.decks.length ? String(ANKI.decks.length) : '' }
@@ -282,6 +283,7 @@ function searchResults() {
   const gram = G.filter(g => jp ? g.t.includes(q0) || plain(g.t).includes(q0) : (q.length >= 3 && g.m.toLowerCase().includes(q))).slice(0, 8);
   return `${kan.length ? `<div class="label">Kanji</div><div class="tiles" style="margin-top:0">${kan.map(k => `<button class="tile" data-open="${esc(k.id)}"><i class="dot ${status(k.id)}"></i><span class="tk jp">${k.k}</span><span class="tm">${esc(k.mean[0] || '')}</span>${freqBadge(k.freq, true)}</button>`).join('')}</div>` : ''}
   ${gram.length ? `<div class="label">Grammar</div><div class="list" style="margin-top:0">${gram.map(gRow).join('')}</div>` : ''}
+  ${exSearchHtml(q0)}
   <div class="label">Words ${scored.length ? `· ${scored.length > 60 ? 'top 60 of ' : ''}${fmtN(scored.length)}` : ''}</div>
   ${rows ? `<div class="list" style="margin-top:0">${rows}</div>` : '<p class="muted">No words found.</p>'}`;
 }
@@ -470,7 +472,7 @@ function vDetail(x) {
       : `<div class="dmean">${esc(x.senses[0].g.join('; '))}</div>${x.senses[0].p && x.senses[0].p.length && DATA.meta ? `<div class="muted" style="font-size:13px">${esc(posLabel(x.senses[0].p))}</div>` : ''}`}
     ${x.dk ? `<div class="dnote"><b>In your deck${(x.dks || []).length > 1 ? 's' : ''}</b> ${esc((x.dks || []).map(id => (ANKI.decks.find(d => d.id === id) || {}).name).filter(Boolean).join(', ') || x.dk)}${x.dnote ? `<span>${esc(x.dnote)}</span>` : ''}</div>` : ''}
     ${pitchHtml(x)}
-    ${usageWordHtml(x)}
+    ${usageWordHtml(x)}${exForWord(x)}
     ${x.ex.length ? `<div class="kc-hint">Tap an underlined kanji to look up its word or the kanji.</div>` : ''}${x.ex.map(exHtml).join('')}
     ${ks.length ? `<div class="mini">Kanji in this word</div><div class="kchips">${ks.map(c => `<button class="kchip" data-open="k:${esc(c)}"><b>${c}</b>${esc(KMAP[c].mean[0] || '')}<span class="muted">${KMAP[c].lvl}</span></button>`).join('')}</div>` : ''}
     <div class="mini d-foot"><span>${p ? `Your record: ${p.c} right · ${p.w} wrong · next review ${p.d > Date.now() ? 'in ' + fmtIv(p.d - Date.now()) : 'due now'}` : 'Not studied yet'}</span>${x.lvl !== 'ANKI' ? starBtn(x) : ''}</div>
@@ -557,7 +559,7 @@ function kDetail0(k) {
     <div class="mini">${p ? `Your record: ${p.c} right · ${p.w} wrong · next review ${p.d > Date.now() ? 'in ' + fmtIv(p.d - Date.now()) : 'due now'}` : 'Not studied yet'}${DATA.mode === 'full' ? ' · Stroke order: KanjiVG' : ''}</div>
   </div>`;
 }
-const detail = item => item.kind === 'kread' ? kDetail(item.kj) : item.kind === 'vocab' ? vDetail(item) : item.kind === 'grammar' ? gDetail(item) : item.kind === 'kana' ? kanaDetail(item) : kDetail(item);
+const detail = item => item.kind === 'expr' ? exprDetail(item) : item.kind === 'kread' ? kDetail(item.kj) : item.kind === 'vocab' ? vDetail(item) : item.kind === 'grammar' ? gDetail(item) : item.kind === 'kana' ? kanaDetail(item) : kDetail(item);
 
 /* ---------- similar-meaning kanji ----------
    Built from KANJIDIC meanings: kanji that share a meaning ("river"), a synonym

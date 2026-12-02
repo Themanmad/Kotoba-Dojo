@@ -37,7 +37,7 @@ Write the way Japanese people really text, not textbook Japanese:
 - Stay in character as a real person. If asked whether you are an AI, say honestly that you're an AI chat partner in the app, then carry on chatting.
 Reply with one JSON object and nothing else:
 {"reply":"your message","furi":"the same message with the reading of every word containing kanji written as {漢字|かんじ}","en":"a natural English translation of your message","fix":null,"words":[]}
-- "fix": only if their last message had a real mistake or sounded unnatural or textbook-stiff: {"better":"how a Japanese friend would write it","note":"one short, kind sentence in English saying why"}. Otherwise null.
+- "fix": only if their last message had a real mistake or sounded unnatural or textbook-stiff: {"better":"how a Japanese friend would write it","note":"one or two short, kind sentences in English: say whether their version was correct Japanese, how it sounds (e.g. polite but distant between friends), why yours is more natural, and when their original would be the better choice"}. Otherwise null. Never flag a correct polite sentence as a mistake: call it correct, then offer the casual version.
 - "words": up to 3 words from your message they might not know, as {"w":"word","r":"reading in hiragana","m":"short English meaning"}. Use [] if none.`;
 }
 function chatParse(text) {
@@ -91,11 +91,11 @@ function vChat() {
   const starters = ['こんにちは！', '週末なにしてた？', '好きなアニメある？', '最近なに食べた？', '日本行ったことある？', 'おすすめの曲ある？'];
   const bubble = (m, i) => {
     if (m.hidden) return '';
-    if (m.me) return `<div class="bub me"><div class="bt jp">${esc(m.t)}</div></div>${m.fix ? `<div class="cfix"><span class="cf-k">${m.fix.better ? 'More natural' : 'Tip'}</span>${m.fix.better ? `<span class="jp">${esc(m.fix.better)}</span>` : ''}${m.fix.note ? `<small>${esc(m.fix.note)}</small>` : ''}</div>` : ''}`;
+    if (m.me) return `<div class="bub me"><div class="bt jp">${esc(m.t)}</div></div>${m.fix ? `<div class="cfix"><span class="cf-k">${m.fix.better ? 'More natural' : 'Tip'}</span>${m.fix.better ? `<span class="jp">${esc(m.fix.better)}</span>` : ''}${m.fix.note ? `<small>${esc(m.fix.note)}</small>` : ''}${m.fix.ex && exReady() ? exChip(exMap()[m.fix.ex]) : ''}</div>` : ''}`;
     const show = CHAT.en[i];
     return `<div class="bub"><span class="who">${p.av} ${esc(p.name)}</span><div class="bt jp">${(m.furi && m.furi.includes('{') ? ruby(fillFuri(m.furi), true) : ruby(fillFuri(m.reply), true)).replace(/\n/g, '<br>')}</div>
       ${m.en ? `<button class="ghost len${show ? ' on' : ''}" onclick="App.chatEn(${i})">${show ? esc(m.en) : 'English'}</button>` : ''}
-      ${(m.words || []).length ? `<div class="cwords">${m.words.map((w, j) => `<button class="cword" onclick="App.chatWord(${i}, ${j})" title="Add to My words"><b class="jp">${esc(w.w)}</b> ${w.r && w.r !== w.w ? `<span class="jp">${esc(w.r)}</span>` : ''} ${esc(w.m || '')} <span class="cw-add">＋</span></button>`).join('')}</div>` : ''}</div>`;
+      ${(m.words || []).length ? `<div class="cwords">${m.words.map((w, j) => `<button class="cword" onclick="App.chatWord(${i}, ${j})" title="Add to My words"><b class="jp">${esc(w.w)}</b> ${w.r && w.r !== w.w ? `<span class="jp">${esc(w.r)}</span>` : ''} ${esc(w.m || '')} <span class="cw-add">＋</span></button>`).join('')}</div>` : ''}${exChip(exInLine(m.reply))}</div>`;
   };
   const shown = CHAT.msgs.filter(m => !m.hidden);
   const t = free ? offTopic(OFF.topic) : null, node = t && t.n[OFF.node];

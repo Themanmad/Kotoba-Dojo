@@ -7,9 +7,9 @@
 const dKey = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 const pctTxt = r => r.pct == null ? '—' : r.pct + '%';
 function cardTotals() {
-  const t = { vocab: [0, 0], kanji: [0, 0], kread: [0, 0], grammar: [0, 0], kana: [0, 0] };
+  const t = { vocab: [0, 0], kanji: [0, 0], kread: [0, 0], grammar: [0, 0], kana: [0, 0], exr: [0, 0], exp: [0, 0] };
   for (const id in progress) {
-    const k = id.startsWith('v:') || id.startsWith('d:') ? 'vocab' : id.startsWith('k:') ? 'kanji' : id.startsWith('ko:') || id.startsWith('kk:') ? 'kread' : id.startsWith('g:') ? 'grammar' : id.startsWith('a:') ? 'kana' : 'vocab';
+    const k = id.startsWith('xr:') ? 'exr' : id.startsWith('xp:') ? 'exp' : id.startsWith('v:') || id.startsWith('d:') ? 'vocab' : id.startsWith('k:') ? 'kanji' : id.startsWith('ko:') || id.startsWith('kk:') ? 'kread' : id.startsWith('g:') ? 'grammar' : id.startsWith('a:') ? 'kana' : 'vocab';
     t[k][0]++; if (box(progress[id]) >= KNOWN_BOX) t[k][1]++;
   }
   return t;
@@ -23,6 +23,7 @@ function vProgress() {
     ${tile(fmtN(t.vocab[1]), 'words known', `${fmtN(t.vocab[0] - t.vocab[1])} learning`)}
     ${tile(fmtN(t.kanji[1]), 'kanji meanings known', `${fmtN(t.kread[1])} readings known`)}
     ${tile(fmtN(t.grammar[1]), 'grammar points known', `${fmtN(t.grammar[0] - t.grammar[1])} learning`)}
+    ${t.exr[0] ? tile(fmtN(t.exr[1]), 'expressions recognised', `${fmtN(t.exp[1])} you can use · ${fmtN(t.exr[0] - t.exr[1])} learning`) : ''}
     ${tile(pctTxt(r30), 'recall, last 30 days', r30.n ? `${fmtN(r30.n)} due reviews` : 'no due reviews yet')}
     ${tile(st, `day${st === 1 ? '' : 's'} streak`, '')}
     ${tile(fmtMin(min30), 'studied, last 30 days', '')}</section>`;
@@ -70,7 +71,7 @@ function retentionCard(r7, r30) {
 const barRow = (l, pct, txt, cls = '') => `<div class="pg-bar ${cls}"><span class="pg-bl">${l}</span><span class="pg-bt" role="img" aria-label="${esc(l)}: ${esc(txt)}"><i style="width:${Math.max(0, Math.min(100, pct || 0))}%"></i></span><span class="pg-bv">${txt}</span></div>`;
 /* ---------- skills outside flashcards ---------- */
 function skillsCard() {
-  const rows = [['L', 'Listening', 'words heard and picked or typed'], ['R', 'Reading', 'questions on reading passages'], ['X', 'Kanji in context', 'words read inside sentences'], ['S', 'Shadowing', 'sentences you said “got it” on']]
+  const rows = [['L', 'Listening', 'words heard and picked or typed'], ['R', 'Reading', 'questions on reading passages'], ['X', 'Kanji in context', 'words read inside sentences'], ['S', 'Shadowing', 'sentences you said “got it” on'], ['E', 'Choosing the right expression', 'situation questions in Everyday expressions']]
     .map(([k, l, d]) => [l, d, retention(30, k)]);
   const any = rows.some(r => r[2].n);
   return `<section class="card pg-c"><div class="wk-head"><h2>Skills</h2><span>last 30 days</span></div>

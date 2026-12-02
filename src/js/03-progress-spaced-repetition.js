@@ -93,7 +93,7 @@ function fApply(p, G, now) {
    nl: cards seen for the first time. v k r g a: due reviews by kind (words, kanji, kanji readings,
    grammar, kana) as [answers, right]. Feeds Review and Progress. */
 let revLog = store.get('revlog', {});
-const RK = { vocab: 'v', kanji: 'k', kread: 'r', grammar: 'g', kana: 'a' };
+const RK = { vocab: 'v', kanji: 'k', kread: 'r', grammar: 'g', kana: 'a', expr: 'e' };
 function revNote(item, p0, ok, now) {
   const e = revLog[today()] || (revLog[today()] = { n: 0, ok: 0, a: 0, ao: 0, nl: 0 });
   if (!p0) e.nl++;
@@ -119,6 +119,7 @@ function rec(item, ok) {
   if (ok) { p.c++; if (isNew || now >= (p.d || 0)) fApply(p, 3, now); }
   else { p.w++; fApply(p, 1, now); p.d = now + 10 * 60e3; }
   p.t = now; progress[item.id] = p; save(); logAct(false, item.kind);
+  if (item.kind === 'expr') exAfter(item);
   if (!rec.silent) gameAnswer(ok);
 }
 /** Flashcard grades: 0 again, 1 hard, 2 good, 3 easy. dry: return the interval in ms without changing anything. */
@@ -130,6 +131,7 @@ function schedule(item, g, dry) {
   revNote(item, p0 || null, G > 1, now); noteLapse(p, p0, G > 1, now);
   fApply(p, G, now); if (G === 1) p.d = now + 60e3;
   p.t = now; p.l = item.lvl; progress[item.id] = p; save(); logAct(!p0, item.kind);
+  if (item.kind === 'expr') exAfter(item);
   if (!schedule.silent) gameAnswer(g >= 1);
 }
 const fmtIv = ms => ms < 3600e3 ? `${Math.max(1, Math.round(ms / 60e3))}m` : ms < DAY ? `${Math.round(ms / 3600e3)}h` : ms < 30 * DAY ? `${Math.round(ms / DAY)}d` : ms < 365 * DAY ? `${Math.round(ms / (30 * DAY))}mo` : `${Math.round(ms / (365 * DAY) * 10) / 10}y`;

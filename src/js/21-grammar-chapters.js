@@ -371,7 +371,7 @@ function gDetail(g) {
     <div class="gp-purp">${esc(gPurpose(g))}</div>${gGloss(g).length ? `<div class="gglos">${gGloss(g).map(t => `<span>${esc(t)}</span>`).join('')}</div>` : ''}
     ${g.fm ? `<div class="gbuild" style="margin-top:12px">${gBlocks(g.fm)}</div>` : ''}
     ${g.ex.length ? `<div class="mini">Examples</div>${g.ex.slice(0, 3).map(e => gExample(e, g)).join('')}` : ''}
-    ${gkpForGrammar(g)}
+    ${gkpForGrammar(g)}${typeof exForGrammar === 'function' ? exForGrammar(g) : ''}
     ${sim.length ? `<div class="mini">Don’t mix it up with</div><div class="gsim">${sim.map(x => `<button class="gsim-b" data-open="${esc(x.id)}"><span class="gr-p">${gPat(x)}</span><small>${esc(gGloss(x).join(' · ') || gPurpose(x))}</small></button>`).join('')}</div>` : ''}
     <div class="btnrow"><button class="btn sec" onclick="App.gOpen('${esc(g.id)}')">Open the lesson ›</button></div>
     <div class="mini">${p ? `Your record: ${p.c} right · ${p.w} wrong · next review ${p.d > Date.now() ? 'in ' + fmtIv(p.d - Date.now()) : 'due now'}` : 'Not studied yet'}${grammarFull() ? ' · Grammar from <a href="https://hanabira.org/" target="_blank" rel="noopener">hanabira.org</a>' : ''}</div>

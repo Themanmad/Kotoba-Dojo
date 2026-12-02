@@ -5,7 +5,7 @@
    Also here: the daily review limit, a 14-day forecast, cards you keep missing,
    cards you knew and then forgot (lapses), and custom sessions.
    ===================================================================== */
-const RV_KINDS = [['vocab', 'Words'], ['kanji', 'Kanji meanings'], ['kread', 'Kanji readings'], ['grammar', 'Grammar'], ['kana', 'Kana']];
+const RV_KINDS = [['vocab', 'Words'], ['kanji', 'Kanji meanings'], ['kread', 'Kanji readings'], ['grammar', 'Grammar'], ['kana', 'Kana'], ['expr', 'Expressions']];
 const RV_SRC = [['due', 'Due now'], ['soon', 'Due in the next 3 days'], ['hard', 'Difficult'], ['lapsed', 'Forgotten lately'], ['recent', 'Learned this week']];
 let rvLoading = null;
 /** every card in the store that still maps to an item */
@@ -47,11 +47,12 @@ function retention(days, key) {
   return { n, ok, pct: n ? Math.round(ok / n * 100) : null };
 }
 /** make sure every level's words and grammar are loaded, so cards from any level can be shown */
+const lateReady = () => new Promise(res => { loadLate(); const t = setInterval(() => { if (LATE.ready || LATE.failed) { clearInterval(t); res(); } }, 120); });
 function rvEnsure() {
-  if (DATA.mode !== 'full') return true;
-  const need = LV.some(l => !isLoaded('vocab', l) && !DATA.failed['vocab' + l]) || (grammarFull() && LV.some(l => !isLoaded('grammar', l) && !DATA.failed['grammar' + l]));
-  if (!need) return true;
-  if (!rvLoading) rvLoading = Promise.all([loadAllVocab(), grammarFull() ? loadGrammar(LV) : null]).catch(() => {}).then(() => { rvLoading = null; if (['review', 'progress', 'topics'].includes(S.view) && !S.session) render(); });
+  const late = !LATE.ready && !LATE.failed && hasExprCards();   // expression cards need late.js
+  const need = DATA.mode === 'full' && (LV.some(l => !isLoaded('vocab', l) && !DATA.failed['vocab' + l]) || (grammarFull() && LV.some(l => !isLoaded('grammar', l) && !DATA.failed['grammar' + l])));
+  if (!need && !late) return true;
+  if (!rvLoading) rvLoading = Promise.all([need ? loadAllVocab() : null, need && grammarFull() ? loadGrammar(LV) : null, late ? lateReady() : null]).catch(() => {}).then(() => { rvLoading = null; if (['review', 'progress', 'topics'].includes(S.view) && !S.session) render(); });
   return false;
 }
 function startReview(src = 'due', kind = 'all') {

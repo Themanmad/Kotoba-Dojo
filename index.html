@@ -1731,6 +1731,99 @@ section.card:has(+ section.card){margin-bottom:14px}
 .tp-bar{display:block;width:100%;height:4px;border-radius:2px;background:var(--chip);margin-top:auto;overflow:hidden}
 .tp-bar em{display:block;height:100%;background:var(--ok)}
 .tag.ev{background:color-mix(in srgb,var(--accent) 12%,var(--card));color:var(--accent)}
+/* ---------- Everyday expressions ---------- */
+.xtabs{flex-wrap:wrap;margin-bottom:14px}
+.xreg{display:inline-block;flex:none;font-size:11.5px;font-weight:700;line-height:1;padding:5px 8px;border-radius:999px;white-space:nowrap;background:var(--chip);color:var(--muted)}
+.xreg.r0{background:color-mix(in srgb,var(--accent) 16%,transparent);color:var(--accent)}
+.xreg.r1{background:color-mix(in srgb,var(--accent) 9%,transparent);color:var(--accent)}
+.xreg.r3{background:var(--ok-soft);color:var(--ok)}
+.xreg.r4{background:var(--warn-soft);color:var(--warn)}
+.row .xreg{margin-left:auto}
+.xmeter{display:grid;grid-template-columns:repeat(5,1fr);gap:3px;margin:14px 0 4px}
+.xmeter i{display:block;height:6px;border-radius:3px;background:var(--line);position:relative}
+.xmeter i.on{background:var(--accent)}
+.xmeter i span{position:absolute;top:10px;left:0;right:0;font-size:10.5px;font-style:normal;color:var(--muted);text-align:center;line-height:1.2;visibility:hidden}
+.xmeter i.on span{visibility:visible;color:var(--ink);font-weight:700}
+.xwho{margin:22px 0 0;font-size:13px;color:var(--muted);text-align:center}
+.xd-jp{font-size:30px;line-height:1.6}
+.xd-nat{font-size:18px;font-weight:600;margin:4px 0 8px}
+.xrows{display:grid;gap:8px;margin:16px 0 6px}
+.xrow{display:grid;grid-template-columns:76px 1fr;gap:10px;font-size:14.5px;line-height:1.5}
+.xrow b{font-size:12.5px;color:var(--muted);font-weight:700;padding-top:2px}
+.xbd{display:grid;gap:2px}
+.xbd>div{display:grid;grid-template-columns:minmax(0,auto) 1fr;gap:12px;align-items:baseline;padding:5px 0;border-bottom:1px solid var(--line);font-size:14px}
+.xbd>div:last-child{border-bottom:0}.xbd .jp{font-size:17px;white-space:nowrap}
+.xdlg{display:grid;gap:8px;padding:12px 14px;border-radius:12px;border:1px solid var(--line)}
+.xl{display:grid;grid-template-columns:22px 1fr;gap:8px;align-items:baseline}
+.xl b{font-size:12.5px;color:var(--muted)}
+.xl .jp{font-size:17px;line-height:1.9;display:block}
+.xl small{display:none;font-size:13.5px;color:var(--muted)}
+.xdlg.en-on .xl small{display:block}
+.xen-t{justify-self:start;font-size:13px;padding:4px 0}
+.xtb{margin:0;font-size:14px;line-height:1.6}.xtb .jp{font-size:16px}
+.xalts{display:flex;flex-wrap:wrap;gap:8px}
+.xalt{display:grid;grid-template-columns:auto auto;align-items:center;gap:2px 8px;text-align:left;padding:9px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;cursor:pointer}
+.xalt .jp{font-size:16px}.xalt small{grid-column:1/-1;color:var(--muted);font-size:12.5px}
+.xalt:hover{border-color:var(--accent)}
+.xsrc{font-size:12.5px;color:var(--muted);line-height:1.5;margin:16px 0 0}
+.xsit{font-size:14px;color:var(--muted);margin-bottom:10px;line-height:1.5}
+.xfr{margin-top:12px}
+/* situations */
+.xles{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}
+.xles-b{display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:left;padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;cursor:pointer}
+.xles-b:hover{border-color:var(--accent)}
+.xles-t{font-weight:700;font-size:15.5px}
+.xles-p{font-size:15px;color:var(--muted)}
+.xles-m{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--muted)}
+.xbar{display:block;width:100%;height:4px;border-radius:2px;background:var(--line);overflow:hidden}
+.xbar b{display:block;height:100%;background:var(--ok)}
+/* practice */
+.xprac{margin-top:16px}.xprac h2{margin-top:0}
+.xq{padding:14px 0;border-top:1px solid var(--line)}
+.xq-c{margin:0 0 8px;font-weight:600}
+.xq-l{display:flex;gap:10px;align-items:baseline;margin-bottom:10px;padding:10px 12px;border-radius:10px;background:var(--chip)}
+.xq-l b{font-size:12.5px;color:var(--muted);flex:none}.xq-l .jp{font-size:17px;line-height:1.8}
+.xq-o{display:grid;gap:8px}
+.xopt{display:grid;gap:6px;text-align:left;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:inherit;cursor:pointer}
+.xopt .jp{font-size:17px}
+.xopt small{font-size:13.5px;line-height:1.5;color:var(--ink)}
+.xopt:disabled{cursor:default}
+
+.xopt.ok{border-color:var(--ok);background:var(--ok-soft)}
+.xopt.meh{border-color:var(--warn);background:var(--warn-soft)}
+.xopt.bad{border-color:var(--bad);background:var(--bad-soft)}
+.xopt.pick{box-shadow:0 0 0 2px currentColor inset}
+.xopt.ok.pick{color:var(--ink)}
+/* all expressions */
+.xfil{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 12px}
+.xfil select{flex:1 1 150px;min-width:0;padding:9px 10px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:14px}
+/* compare */
+.xcmp{margin-bottom:14px}.xcmp h2{margin-top:0}
+.xcmp-h,.xcmp-r{display:grid;grid-template-columns:1.3fr .9fr .6fr 1.2fr 1.6fr;gap:10px;align-items:center}
+.xcmp-h{font-size:12px;color:var(--muted);font-weight:700;padding:0 8px 6px}
+.xcmp-r{width:100%;text-align:left;padding:10px 8px;border:0;border-top:1px solid var(--line);background:none;color:var(--ink);font:inherit;font-size:13.5px;cursor:pointer}
+.xcmp-r .jp{font-size:16.5px}
+.xcmp-r:hover{background:var(--chip)}
+.xdots{display:inline-flex;gap:3px}.xdots i{width:8px;height:8px;border-radius:50%;background:var(--line)}.xdots i.on{background:var(--accent)}
+@media (max-width:640px){
+  .xcmp-h{display:none}
+  .xcmp-r{grid-template-columns:1fr auto;grid-template-areas:"j r" "w d" "u u";row-gap:4px}
+  .xcmp-r>span:nth-child(1){grid-area:j}.xcmp-r>span:nth-child(2){grid-area:r;justify-self:end}
+  .xcmp-r>span:nth-child(3){grid-area:d;justify-self:end}.xcmp-r>span:nth-child(4){grid-area:w;color:var(--muted)}
+  .xcmp-r>span:nth-child(5){grid-area:u}
+}
+/* frames */
+.xfr-c{margin-bottom:14px}
+.xfr-h{display:flex;align-items:center;gap:10px}.xfr-p{font-size:24px;font-weight:700}
+.xfr-ex{display:grid;gap:6px;margin-top:10px}
+.xfr-ex details{border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.xfr-ex summary{display:flex;gap:10px;align-items:baseline;cursor:pointer;list-style:none}
+.xfr-ex summary::-webkit-details-marker{display:none}
+.xfr-ex summary .jp{font-size:17px}
+.xfr-ex details[open] summary .muted{display:none}
+.xfr-ex details>div{display:grid;gap:2px;margin-top:6px}.xfr-ex details>div .jp{font-size:17px;line-height:1.9}.xfr-ex small{color:var(--muted)}
+/* chat */
+.xinfo{font-size:12.5px;padding:4px 6px}
 </style>
 </head>
 <body>
@@ -2378,7 +2471,7 @@ function fApply(p, G, now) {
    nl: cards seen for the first time. v k r g a: due reviews by kind (words, kanji, kanji readings,
    grammar, kana) as [answers, right]. Feeds Review and Progress. */
 let revLog = store.get('revlog', {});
-const RK = { vocab: 'v', kanji: 'k', kread: 'r', grammar: 'g', kana: 'a' };
+const RK = { vocab: 'v', kanji: 'k', kread: 'r', grammar: 'g', kana: 'a', expr: 'e' };
 function revNote(item, p0, ok, now) {
   const e = revLog[today()] || (revLog[today()] = { n: 0, ok: 0, a: 0, ao: 0, nl: 0 });
   if (!p0) e.nl++;
@@ -2404,6 +2497,7 @@ function rec(item, ok) {
   if (ok) { p.c++; if (isNew || now >= (p.d || 0)) fApply(p, 3, now); }
   else { p.w++; fApply(p, 1, now); p.d = now + 10 * 60e3; }
   p.t = now; progress[item.id] = p; save(); logAct(false, item.kind);
+  if (item.kind === 'expr') exAfter(item);
   if (!rec.silent) gameAnswer(ok);
 }
 /** Flashcard grades: 0 again, 1 hard, 2 good, 3 easy. dry: return the interval in ms without changing anything. */
@@ -2415,6 +2509,7 @@ function schedule(item, g, dry) {
   revNote(item, p0 || null, G > 1, now); noteLapse(p, p0, G > 1, now);
   fApply(p, G, now); if (G === 1) p.d = now + 60e3;
   p.t = now; p.l = item.lvl; progress[item.id] = p; save(); logAct(!p0, item.kind);
+  if (item.kind === 'expr') exAfter(item);
   if (!schedule.silent) gameAnswer(g >= 1);
 }
 const fmtIv = ms => ms < 3600e3 ? `${Math.max(1, Math.round(ms / 60e3))}m` : ms < DAY ? `${Math.round(ms / 3600e3)}h` : ms < 30 * DAY ? `${Math.round(ms / DAY)}d` : ms < 365 * DAY ? `${Math.round(ms / (30 * DAY))}mo` : `${Math.round(ms / (365 * DAY) * 10) / 10}y`;
@@ -2530,6 +2625,7 @@ function vLibrary() {
     { ic: 'book', t: 'Reading', d: 'Graded passages N5–N1 with questions', act: "App.go('read')", meta: String(READ.length) },
     { ic: 'book', t: 'Textbooks', d: 'Genki I & II and Basic Kanji Book, lesson by lesson', act: "App.go('books')" },
     { ic: 'chat', t: 'Everyday situations', d: 'Phrases for shops, stations, restaurants and more', act: "App.go('vocab','sit')" },
+    { ic: 'chat', t: 'Everyday expressions', d: 'What people actually say: reactions, agreeing, saying no, fillers, slang', act: "App.exLesson(null);App.go('expr')" },
     { ic: 'topics', t: 'Words by topic', d: 'Family, food, shopping, travel, work, feelings and more, picked by hand', act: "App.topicOpen('')" },
     { ic: 'star', t: 'My lists', d: 'Words and kanji you starred, words saved while reading, and difficult cards', act: "App.go('lists')", meta: String(lists.star.length + lists.saved.length) },
     { ic: 'deck', t: 'Anki decks', d: ANKI.decks.length ? 'Your imported decks and their words' : 'Import your own .apkg decks to study them here', act: "App.go('anki')", meta: ANKI.decks.length ? String(ANKI.decks.length) : '' }
@@ -2743,6 +2839,7 @@ function searchResults() {
   const gram = G.filter(g => jp ? g.t.includes(q0) || plain(g.t).includes(q0) : (q.length >= 3 && g.m.toLowerCase().includes(q))).slice(0, 8);
   return `${kan.length ? `<div class="label">Kanji</div><div class="tiles" style="margin-top:0">${kan.map(k => `<button class="tile" data-open="${esc(k.id)}"><i class="dot ${status(k.id)}"></i><span class="tk jp">${k.k}</span><span class="tm">${esc(k.mean[0] || '')}</span>${freqBadge(k.freq, true)}</button>`).join('')}</div>` : ''}
   ${gram.length ? `<div class="label">Grammar</div><div class="list" style="margin-top:0">${gram.map(gRow).join('')}</div>` : ''}
+  ${exSearchHtml(q0)}
   <div class="label">Words ${scored.length ? `· ${scored.length > 60 ? 'top 60 of ' : ''}${fmtN(scored.length)}` : ''}</div>
   ${rows ? `<div class="list" style="margin-top:0">${rows}</div>` : '<p class="muted">No words found.</p>'}`;
 }
@@ -2931,7 +3028,7 @@ function vDetail(x) {
       : `<div class="dmean">${esc(x.senses[0].g.join('; '))}</div>${x.senses[0].p && x.senses[0].p.length && DATA.meta ? `<div class="muted" style="font-size:13px">${esc(posLabel(x.senses[0].p))}</div>` : ''}`}
     ${x.dk ? `<div class="dnote"><b>In your deck${(x.dks || []).length > 1 ? 's' : ''}</b> ${esc((x.dks || []).map(id => (ANKI.decks.find(d => d.id === id) || {}).name).filter(Boolean).join(', ') || x.dk)}${x.dnote ? `<span>${esc(x.dnote)}</span>` : ''}</div>` : ''}
     ${pitchHtml(x)}
-    ${usageWordHtml(x)}
+    ${usageWordHtml(x)}${exForWord(x)}
     ${x.ex.length ? `<div class="kc-hint">Tap an underlined kanji to look up its word or the kanji.</div>` : ''}${x.ex.map(exHtml).join('')}
     ${ks.length ? `<div class="mini">Kanji in this word</div><div class="kchips">${ks.map(c => `<button class="kchip" data-open="k:${esc(c)}"><b>${c}</b>${esc(KMAP[c].mean[0] || '')}<span class="muted">${KMAP[c].lvl}</span></button>`).join('')}</div>` : ''}
     <div class="mini d-foot"><span>${p ? `Your record: ${p.c} right · ${p.w} wrong · next review ${p.d > Date.now() ? 'in ' + fmtIv(p.d - Date.now()) : 'due now'}` : 'Not studied yet'}</span>${x.lvl !== 'ANKI' ? starBtn(x) : ''}</div>
@@ -3018,7 +3115,7 @@ function kDetail0(k) {
     <div class="mini">${p ? `Your record: ${p.c} right · ${p.w} wrong · next review ${p.d > Date.now() ? 'in ' + fmtIv(p.d - Date.now()) : 'due now'}` : 'Not studied yet'}${DATA.mode === 'full' ? ' · Stroke order: KanjiVG' : ''}</div>
   </div>`;
 }
-const detail = item => item.kind === 'kread' ? kDetail(item.kj) : item.kind === 'vocab' ? vDetail(item) : item.kind === 'grammar' ? gDetail(item) : item.kind === 'kana' ? kanaDetail(item) : kDetail(item);
+const detail = item => item.kind === 'expr' ? exprDetail(item) : item.kind === 'kread' ? kDetail(item.kj) : item.kind === 'vocab' ? vDetail(item) : item.kind === 'grammar' ? gDetail(item) : item.kind === 'kana' ? kanaDetail(item) : kDetail(item);
 
 /* ---------- similar-meaning kanji ----------
    Built from KANJIDIC meanings: kanji that share a meaning ("river"), a synonym
@@ -3414,15 +3511,15 @@ function renderCards() {
     return `<div class="card score"><div class="muted">Session complete</div><div class="big">お疲れ様!</div><div>${s.total} card${s.total === 1 ? '' : 's'} · ${g + e} good/easy · ${h} hard · ${a} again</div></div>
     <button class="btn" onclick="App.cardsMore()">Check for more</button>${s.hist.length ? `<button class="btn sec" onclick="App.back()">‹ Back to last card</button>` : ''}<button class="btn line" onclick="App.endSession()">Done</button>`;
   }
-  const item = s.queue[s.idx], kind = item.kind || s.kind, vocab = kind === 'vocab';
+  const item = s.queue[s.idx], kind = item.kind || s.kind, vocab = kind === 'vocab', ex = kind === 'expr';
   const frontJp = !vocab || settings.cardFront === 'jp';
-  const front = vocab ? (frontJp ? `<div class="pword jp">${ruby(item.f)}</div>${settings.romaji ? `<div class="proma">${esc(toRomaji(item.r))}</div>` : ''}` : `${hasPic(item) ? `<div class="ppic">${wordPic(item, 'xl')}</div>` : ''}<div class="pmean">${esc(item.m)}</div>`)
+  const front = ex ? exFront(item) : vocab ? (frontJp ? `<div class="pword jp">${ruby(item.f)}</div>${settings.romaji ? `<div class="proma">${esc(toRomaji(item.r))}</div>` : ''}` : `${hasPic(item) ? `<div class="ppic">${wordPic(item, 'xl')}</div>` : ''}<div class="pmean">${esc(item.m)}</div>`)
     : kind === 'grammar' ? gCardFront(item) : kind === 'kana' ? `<div class="pkanji jp">${esc(item.ch)}</div>` : kind === 'kread' ? kreadFront(item) : `<div class="pkanji jp">${item.k}</div>`;
   const remaining = s.queue.length - s.idx;
   const head = `<div class="qtop"><span class="qnav"><button class="ghost" onclick="App.endSession()">✕ End</button>${s.hist.length ? `<button class="ghost backbtn" onclick="App.back()" title="Previous card (undo its rating)">‹ Back</button>` : ''}</span><span>${remaining} left · ${progress[item.id] ? (isDue(item.id) ? 'review' : 'again') : '<b style="color:var(--accent)">new</b>'}</span></div>
     <div class="qbar"><i style="width:${(s.idx / s.queue.length) * 100}%"></i></div>`;
-  if (!s.flipped) return `${head}<div class="card fcard" onclick="App.flip()"><span class="side">${vocab ? (frontJp ? 'Word' : 'Meaning') : kind === 'grammar' ? 'Grammar' : kind === 'kana' ? 'Kana' : kind === 'kread' ? 'Kanji reading' : 'Kanji'}</span>${front}<div class="pmeta"><span class="tag lv">${lvName(item.lvl)}</span>${kind === 'grammar' || kind === 'kana' ? '' : freqBadge(item.freq)}</div> ${frontJp && vocab ? sayBtn(item.au, 'say') : ''}</div>
-    <p class="hint">${vocab ? (frontJp ? 'Recall the meaning (and reading).' : 'Recall the Japanese word.') : kind === 'grammar' ? (gRev() ? 'Recall the Japanese pattern, and how you’d say the example.' : 'Recall what it means and how it\'s formed.') : kind === 'kana' ? 'Say the sound out loud, then check.' : kind === 'kread' ? `Say its ${item.sk === 'on' ? 'on’yomi' : 'kun’yomi'} out loud, then check.` : 'Recall the meaning.'}</p>
+  if (!s.flipped) return `${head}<div class="card fcard" onclick="App.flip()"><span class="side">${ex ? exSide(item) : vocab ? (frontJp ? 'Word' : 'Meaning') : kind === 'grammar' ? 'Grammar' : kind === 'kana' ? 'Kana' : kind === 'kread' ? 'Kanji reading' : 'Kanji'}</span>${front}<div class="pmeta"><span class="tag lv">${lvName(item.lvl)}</span>${kind === 'grammar' || kind === 'kana' || ex ? '' : freqBadge(item.freq)}</div> ${frontJp && vocab ? sayBtn(item.au, 'say') : ''}</div>
+    <p class="hint">${ex ? exHint(item) : vocab ? (frontJp ? 'Recall the meaning (and reading).' : 'Recall the Japanese word.') : kind === 'grammar' ? (gRev() ? 'Recall the Japanese pattern, and how you’d say the example.' : 'Recall what it means and how it\'s formed.') : kind === 'kana' ? 'Say the sound out loud, then check.' : kind === 'kread' ? `Say its ${item.sk === 'on' ? 'on’yomi' : 'kun’yomi'} out loud, then check.` : 'Recall the meaning.'}</p>
     <button class="btn" onclick="App.flip()">Show answer</button>`;
   const lab = g => fmtIv(schedule(item, g, true));
   return `${head}<div class="card">${kind === 'kread' ? kreadBack(item) : detail(item)}</div>
@@ -4309,11 +4406,11 @@ function navFoot(st) {
 }
 /* ---------- the late bundle: Chat and Play load right after the first screen, from late.js ---------- */
 const LATE = { ready: false, failed: false };
-const LATE_VIEWS = ['chat', 'play', 'topics'];
+const LATE_VIEWS = ['chat', 'play', 'topics', 'expr'];
 function loadLate() {
   if (LATE.ready || LATE.loading) return; LATE.loading = true; LATE.failed = false;
-  const sc = document.createElement('script'); sc.src = 'late.js?v=4c8c75e2ae'; sc.async = true;
-  sc.onload = () => { LATE.loading = false; LATE.ready = true; if (LATE_VIEWS.includes(S.view) && !S.session) render(); };
+  const sc = document.createElement('script'); sc.src = 'late.js?v=eb970e9f42'; sc.async = true;
+  sc.onload = () => { LATE.loading = false; LATE.ready = true; if (LATE_VIEWS.includes(S.view) && !S.session) render(); else if (S.view === 'search' && !S.session) { const r = $('#sres'); if (r) { r.innerHTML = searchResults(); hydrate(r); } } };
   sc.onerror = () => { LATE.loading = false; LATE.failed = true; sc.remove(); if (LATE_VIEWS.includes(S.view) && !S.session) render(); };
   document.head.appendChild(sc);
 }
@@ -4322,7 +4419,7 @@ function lateWait() {
   loadLate(); return `<div class="loading" role="status">読み込み中… loading</div>`;
 }
 function render() {
-  const navOf = v => ['path', 'lesson', 'place', 'books', 'learn'].includes(v) ? 'learn' : ['exam', 'conj', 'write', 'shadow', 'dquiz', 'practice', 'chat', 'play', 'explore'].includes(v) ? 'practice' : ['kana', 'vocab', 'kanji', 'grammar', 'read', 'library', 'lists', 'topics'].includes(v) ? 'library' : v === 'anki' ? 'settings' : v;
+  const navOf = v => ['path', 'lesson', 'place', 'books', 'learn', 'expr'].includes(v) ? 'learn' : ['exam', 'conj', 'write', 'shadow', 'dquiz', 'practice', 'chat', 'play', 'explore'].includes(v) ? 'practice' : ['kana', 'vocab', 'kanji', 'grammar', 'read', 'library', 'lists', 'topics'].includes(v) ? 'library' : v === 'anki' ? 'settings' : v;
   document.querySelectorAll('nav.tabs button').forEach(b => b.classList.toggle('on', b.dataset.v === navOf(S.view) || b.dataset.v === S.view));
   const st = streak(); $('#streak').innerHTML = (st ? `<span class="hst">${ICON.flame}${st}</span>` : '') + (gameOn() ? `<span class="hxp" title="${esc(beltOf(game.xp).name)}">⭐ ${fmtN(game.xp)}</span>` : '');
   const nf = $('#navfoot'); if (nf) nf.innerHTML = navFoot(st);
@@ -4331,7 +4428,7 @@ function render() {
   const page = S.session ? 'session' : S.view;
   document.body.classList.toggle('in-session', !!S.session);   // phones hide the bottom bar while you're answering
   if (S.view === 'path' && DATA.mode === 'full' && !S.pathLoading && (LV.some(l => !isLoaded('vocab', l)) || LV.some(l => !isLoaded('grammar', l)))) { S.pathLoading = true; loadPathData().then(() => { S.pathLoading = false; if (S.view === 'path') render(); }); }
-  $('#app').innerHTML = `<div class="page page-${page}">${S.session ? renderSession() : ({ home: vHome, path: vPath, lesson: vLesson, place: vPlace, library: vLibrary, kana: vKana, vocab: vVocab, kanji: vKanji, grammar: vGrammar, anki: vAnki, dquiz: vDquiz, chat: () => LATE.ready ? vChat() : lateWait(), play: () => LATE.ready ? vPlay() : lateWait(), exam: vExam, search: vSearch, settings: vSettings, books: vBooks, conj: vConj, read: vRead, write: vWrite, shadow: vShadow, learn: vLearn, practice: vPractice, explore: vExplore, review: vReview, progress: vProgress, lists: vLists, topics: vTopics })[S.view]()}</div>`;
+  $('#app').innerHTML = `<div class="page page-${page}">${S.session ? renderSession() : ({ home: vHome, path: vPath, lesson: vLesson, place: vPlace, library: vLibrary, kana: vKana, vocab: vVocab, kanji: vKanji, grammar: vGrammar, anki: vAnki, dquiz: vDquiz, chat: () => LATE.ready ? vChat() : lateWait(), expr: () => LATE.ready ? vExpr() : lateWait(), play: () => LATE.ready ? vPlay() : lateWait(), exam: vExam, search: vSearch, settings: vSettings, books: vBooks, conj: vConj, read: vRead, write: vWrite, shadow: vShadow, learn: vLearn, practice: vPractice, explore: vExplore, review: vReview, progress: vProgress, lists: vLists, topics: vTopics })[S.view]()}</div>`;
   hydrate($('#app')); paintLevels($('#app')); comfortHydrate();
   { const nb = document.querySelector('.nav-extra[data-v="shadow"]'); if (nb) nb.hidden = !shAvailable(); }   // needs sentence recordings (full data)
   if (S.view === 'write' && !S.session) writeHydrate();
@@ -4362,8 +4459,8 @@ const saveSettings = () => store.set('settings', settings);
 /* ---------- detail panel with history ----------
    Opening a word / kanji / grammar point from inside the panel stacks it, so
    "‹ Back" (or the phone's back gesture) returns to where you were.          */
-const itemById = id => id.startsWith('k:') ? KMAP[id.slice(2)] : id.startsWith('ko:') || id.startsWith('kk:') ? kreadOf(id) : id.startsWith('g:') ? GMAP[id] : id.startsWith('a:') ? KANAMAP[id.slice(2)] : VMAP[id];
-const itemLabel = x => !x ? '' : x.kind === 'kana' ? x.ch : x.kind === 'kanji' ? x.k : x.kind === 'kread' ? x.k + (x.sk === 'on' ? ' 音' : ' 訓') : x.kind === 'grammar' ? (gSplitTitle(x.t).jp || x.t) : x.w;
+const itemById = id => id.startsWith('xr:') || id.startsWith('xp:') ? exprItem(id) : id.startsWith('k:') ? KMAP[id.slice(2)] : id.startsWith('ko:') || id.startsWith('kk:') ? kreadOf(id) : id.startsWith('g:') ? GMAP[id] : id.startsWith('a:') ? KANAMAP[id.slice(2)] : VMAP[id];
+const itemLabel = x => !x ? '' : x.kind === 'kana' ? x.ch : x.kind === 'kanji' ? x.k : x.kind === 'kread' ? x.k + (x.sk === 'on' ? ' 音' : ' 訓') : x.kind === 'grammar' ? (gSplitTitle(x.t).jp || x.t) : x.w;  // expressions carry w too
 let sheetStack = [], sheetPushed = 0, sheetClosing = false;
 function renderSheet() {
   closeWordPop();
@@ -6271,7 +6368,7 @@ function gDetail(g) {
     <div class="gp-purp">${esc(gPurpose(g))}</div>${gGloss(g).length ? `<div class="gglos">${gGloss(g).map(t => `<span>${esc(t)}</span>`).join('')}</div>` : ''}
     ${g.fm ? `<div class="gbuild" style="margin-top:12px">${gBlocks(g.fm)}</div>` : ''}
     ${g.ex.length ? `<div class="mini">Examples</div>${g.ex.slice(0, 3).map(e => gExample(e, g)).join('')}` : ''}
-    ${gkpForGrammar(g)}
+    ${gkpForGrammar(g)}${typeof exForGrammar === 'function' ? exForGrammar(g) : ''}
     ${sim.length ? `<div class="mini">Don’t mix it up with</div><div class="gsim">${sim.map(x => `<button class="gsim-b" data-open="${esc(x.id)}"><span class="gr-p">${gPat(x)}</span><small>${esc(gGloss(x).join(' · ') || gPurpose(x))}</small></button>`).join('')}</div>` : ''}
     <div class="btnrow"><button class="btn sec" onclick="App.gOpen('${esc(g.id)}')">Open the lesson ›</button></div>
     <div class="mini">${p ? `Your record: ${p.c} right · ${p.w} wrong · next review ${p.d > Date.now() ? 'in ' + fmtIv(p.d - Date.now()) : 'due now'}` : 'Not studied yet'}${grammarFull() ? ' · Grammar from <a href="https://hanabira.org/" target="_blank" rel="noopener">hanabira.org</a>' : ''}</div>
@@ -8821,6 +8918,7 @@ function vLearn() {
     { ic: 'plane', t: 'Travel Japanese', d: `Airport, trains, hotels, restaurants. Next: ${esc(tu.t)}`, act: "S.ptab='travel';App.go('path')" },
     { ic: 'book', t: 'Textbooks', d: 'Follow Genki I & II or Basic Kanji Book, lesson by lesson', act: "App.go('books')", meta: settings.book && settings.book.id ? `Lesson ${settings.book.L}` : '' },
     { ic: 'chat', t: 'Everyday situations', d: 'The words and phrases for shops, stations, doctors and more', act: "App.go('vocab','sit')" },
+    { ic: 'chat', t: 'Everyday expressions', d: 'How people really talk: reacting, agreeing, saying no politely, and who you can say what to', act: "App.exLesson(null);App.go('expr')" },
     ...(ANKI.decks.length ? [{ ic: 'deck', t: 'My Anki decks', d: 'Lessons built from the decks you imported', act: "S.ptab='anki';App.go('path')", meta: `${ANKI.decks.length} deck${ANKI.decks.length === 1 ? '' : 's'}` }] : [])
   ];
   const basics = [
@@ -9039,7 +9137,7 @@ function kreadBack(x) {
    Also here: the daily review limit, a 14-day forecast, cards you keep missing,
    cards you knew and then forgot (lapses), and custom sessions.
    ===================================================================== */
-const RV_KINDS = [['vocab', 'Words'], ['kanji', 'Kanji meanings'], ['kread', 'Kanji readings'], ['grammar', 'Grammar'], ['kana', 'Kana']];
+const RV_KINDS = [['vocab', 'Words'], ['kanji', 'Kanji meanings'], ['kread', 'Kanji readings'], ['grammar', 'Grammar'], ['kana', 'Kana'], ['expr', 'Expressions']];
 const RV_SRC = [['due', 'Due now'], ['soon', 'Due in the next 3 days'], ['hard', 'Difficult'], ['lapsed', 'Forgotten lately'], ['recent', 'Learned this week']];
 let rvLoading = null;
 /** every card in the store that still maps to an item */
@@ -9081,11 +9179,12 @@ function retention(days, key) {
   return { n, ok, pct: n ? Math.round(ok / n * 100) : null };
 }
 /** make sure every level's words and grammar are loaded, so cards from any level can be shown */
+const lateReady = () => new Promise(res => { loadLate(); const t = setInterval(() => { if (LATE.ready || LATE.failed) { clearInterval(t); res(); } }, 120); });
 function rvEnsure() {
-  if (DATA.mode !== 'full') return true;
-  const need = LV.some(l => !isLoaded('vocab', l) && !DATA.failed['vocab' + l]) || (grammarFull() && LV.some(l => !isLoaded('grammar', l) && !DATA.failed['grammar' + l]));
-  if (!need) return true;
-  if (!rvLoading) rvLoading = Promise.all([loadAllVocab(), grammarFull() ? loadGrammar(LV) : null]).catch(() => {}).then(() => { rvLoading = null; if (['review', 'progress', 'topics'].includes(S.view) && !S.session) render(); });
+  const late = !LATE.ready && !LATE.failed && hasExprCards();   // expression cards need late.js
+  const need = DATA.mode === 'full' && (LV.some(l => !isLoaded('vocab', l) && !DATA.failed['vocab' + l]) || (grammarFull() && LV.some(l => !isLoaded('grammar', l) && !DATA.failed['grammar' + l])));
+  if (!need && !late) return true;
+  if (!rvLoading) rvLoading = Promise.all([need ? loadAllVocab() : null, need && grammarFull() ? loadGrammar(LV) : null, late ? lateReady() : null]).catch(() => {}).then(() => { rvLoading = null; if (['review', 'progress', 'topics'].includes(S.view) && !S.session) render(); });
   return false;
 }
 function startReview(src = 'due', kind = 'all') {
@@ -9159,9 +9258,9 @@ Object.assign(App, {
 const dKey = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 const pctTxt = r => r.pct == null ? '—' : r.pct + '%';
 function cardTotals() {
-  const t = { vocab: [0, 0], kanji: [0, 0], kread: [0, 0], grammar: [0, 0], kana: [0, 0] };
+  const t = { vocab: [0, 0], kanji: [0, 0], kread: [0, 0], grammar: [0, 0], kana: [0, 0], exr: [0, 0], exp: [0, 0] };
   for (const id in progress) {
-    const k = id.startsWith('v:') || id.startsWith('d:') ? 'vocab' : id.startsWith('k:') ? 'kanji' : id.startsWith('ko:') || id.startsWith('kk:') ? 'kread' : id.startsWith('g:') ? 'grammar' : id.startsWith('a:') ? 'kana' : 'vocab';
+    const k = id.startsWith('xr:') ? 'exr' : id.startsWith('xp:') ? 'exp' : id.startsWith('v:') || id.startsWith('d:') ? 'vocab' : id.startsWith('k:') ? 'kanji' : id.startsWith('ko:') || id.startsWith('kk:') ? 'kread' : id.startsWith('g:') ? 'grammar' : id.startsWith('a:') ? 'kana' : 'vocab';
     t[k][0]++; if (box(progress[id]) >= KNOWN_BOX) t[k][1]++;
   }
   return t;
@@ -9175,6 +9274,7 @@ function vProgress() {
     ${tile(fmtN(t.vocab[1]), 'words known', `${fmtN(t.vocab[0] - t.vocab[1])} learning`)}
     ${tile(fmtN(t.kanji[1]), 'kanji meanings known', `${fmtN(t.kread[1])} readings known`)}
     ${tile(fmtN(t.grammar[1]), 'grammar points known', `${fmtN(t.grammar[0] - t.grammar[1])} learning`)}
+    ${t.exr[0] ? tile(fmtN(t.exr[1]), 'expressions recognised', `${fmtN(t.exp[1])} you can use · ${fmtN(t.exr[0] - t.exr[1])} learning`) : ''}
     ${tile(pctTxt(r30), 'recall, last 30 days', r30.n ? `${fmtN(r30.n)} due reviews` : 'no due reviews yet')}
     ${tile(st, `day${st === 1 ? '' : 's'} streak`, '')}
     ${tile(fmtMin(min30), 'studied, last 30 days', '')}</section>`;
@@ -9222,7 +9322,7 @@ function retentionCard(r7, r30) {
 const barRow = (l, pct, txt, cls = '') => `<div class="pg-bar ${cls}"><span class="pg-bl">${l}</span><span class="pg-bt" role="img" aria-label="${esc(l)}: ${esc(txt)}"><i style="width:${Math.max(0, Math.min(100, pct || 0))}%"></i></span><span class="pg-bv">${txt}</span></div>`;
 /* ---------- skills outside flashcards ---------- */
 function skillsCard() {
-  const rows = [['L', 'Listening', 'words heard and picked or typed'], ['R', 'Reading', 'questions on reading passages'], ['X', 'Kanji in context', 'words read inside sentences'], ['S', 'Shadowing', 'sentences you said “got it” on']]
+  const rows = [['L', 'Listening', 'words heard and picked or typed'], ['R', 'Reading', 'questions on reading passages'], ['X', 'Kanji in context', 'words read inside sentences'], ['S', 'Shadowing', 'sentences you said “got it” on'], ['E', 'Choosing the right expression', 'situation questions in Everyday expressions']]
     .map(([k, l, d]) => [l, d, retention(30, k)]);
   const any = rows.some(r => r[2].n);
   return `<section class="card pg-c"><div class="wk-head"><h2>Skills</h2><span>last 30 days</span></div>
@@ -9462,6 +9562,234 @@ Object.assign(App, {
   topicOpen(id) { S.topic = id || null; if (S.view !== 'topics') App.go('topics'); else { render(); window.scrollTo(0, 0); } },
   topicCards(id) { const t = TOPICS.find(x => x.id === id); const ws = t && topicWords(t); if (!ws || ws.length < 2) return; S.back = { view: 'topics' }; startCards('vocab', false, ws); },
   topicQuiz(id) { const t = TOPICS.find(x => x.id === id); const ws = t && topicWords(t); if (!ws || ws.length < 4) return; S.back = { view: 'topics' }; startLearn('vocab', null, ws); }
+});
+/* =====================================================================
+   EXPRESSIONS: the phrases people actually say, taught by situation.
+   Content lives in 46-expr-data.js (loaded with late.js). Each expression has two
+   review cards in the same FSRS store: xr:ID (recognise it) and xp:ID (say it from
+   the situation). The "use" card only appears once the "recognise" card has settled.
+   ===================================================================== */
+const EX_REG = [
+  ['Very formal', 'Bosses, clients, customers'],
+  ['Polite', 'Teachers, colleagues, people you’ve just met'],
+  ['Neutral', 'Fine with almost anyone'],
+  ['Casual', 'Friends and family'],
+  ['Very casual', 'Close friends; slang']
+];
+const EX_FN = { surprise: 'Surprise', reaction: 'Reactions', agreement: 'Agreeing', disagreement: 'Disagreeing', clarification: 'Asking again', uncertainty: 'Not sure', 'topic-shift': 'Changing topic', explaining: 'Explaining', empathy: 'Empathy', suggestion: 'Suggesting', declining: 'Saying no', frustration: 'Frustration', plans: 'Plans', routine: 'Daily life', food: 'Food', work: 'Work', smalltalk: 'Small talk', backchannel: 'Listening (aizuchi)', filler: 'Fillers' };
+const EX_TY = { fixed: 'Set phrase', chunk: 'Chunk', frame: 'Sentence frame', reaction: 'Reaction', backchannel: 'Backchannel', filler: 'Filler', discourse: 'Discourse marker', ending: 'Sentence ending', contraction: 'Spoken contraction', 'casual-alt': 'Casual version', 'polite-alt': 'Polite version', slang: 'Slang' };
+const exReady = () => typeof EXPR !== 'undefined';
+let EXMAP = null;
+const exMap = () => EXMAP || (EXMAP = Object.fromEntries(EXPR.map(x => [x.id, x])));
+const EXI = {};
+/** review item for xr:ID (recognise) or xp:ID (use) */
+function exprItem(id) {
+  if (EXI[id]) return EXI[id];
+  if (!exReady()) return null;
+  const x = exMap()[id.slice(3)]; if (!x) return null;
+  return (EXI[id] = { id, kind: 'expr', use: id[1] === 'p', x, lvl: x.lv, w: plain(x.f), f: x.f, r: x.r, m: x.nat });
+}
+const exCore = x => plain(x.f).replace(/[〜？！…。、（）()]/g, '').trim();
+const hasExprCards = () => { for (const k in progress) if (k[0] === 'x' && k[2] === ':') return true; return false; };
+const exStatus = id => { const r = status('xr:' + id), p = status('xp:' + id); return p === 'known' ? 'known' : r === 'new' ? 'new' : 'learning'; };
+const regPill = r => `<span class="xreg r${r}" title="${esc(EX_REG[r][1])}">${EX_REG[r][0]}</span>`;
+const regMeter = r => `<div class="xmeter" aria-label="Formality: ${EX_REG[r][0]}">${EX_REG.map((g, i) => `<i class="${i === r ? 'on' : ''}"><span>${g[0]}</span></i>`).join('')}</div><p class="xwho">${esc(EX_REG[r][1])}</p>`;
+
+/** after a recognise card is answered: once it has settled, the use card joins the reviews */
+function exAfter(item) {
+  if (!item || item.kind !== 'expr' || item.use) return;
+  const p = progress[item.id], pid = 'xp:' + item.x.id;
+  if (p && box(p) >= 2 && !progress[pid]) { const u = exprItem(pid); if (u) { addToReview(u); toast('New card: now say “' + item.x.nat + '” yourself'); } }
+}
+
+/* ---------- the expression page (detail sheet and flashcard back) ---------- */
+function exWords(x) {
+  if (typeof V === 'undefined') return [];
+  const parts = x.bd.map(b => plain(b[0]).replace(/[〜]/g, '')).filter(p => p.length >= 2 || /[一-鿿]/.test(p)), out = [];
+  for (const p of parts) { const w = V.find(v => v.w === p || (v.r === p && !/[一-鿿]/.test(p) && v.w === v.r)); if (w && !out.includes(w)) out.push(w); }
+  return out.slice(0, 5);
+}
+function exprDetail(item) {
+  const x = item.x, alts = x.alt.map(a => exMap()[a]).filter(Boolean), words = exWords(x), lesson = EXPR_LESSONS.find(l => l.ex.includes(x.id));
+  const row = (k, v) => v ? `<div class="xrow"><b>${k}</b><span>${esc(v)}</span></div>` : '';
+  return `<div class="detail force xd">
+    <div class="dtop"><div class="xd-jp jp">${ruby(x.f, true)}</div></div>${settings.romaji ? `<div class="proma">${esc(toRomaji(x.r))}</div>` : ''}
+    <div class="xd-nat">${esc(x.nat)}</div>
+    <div class="tags"><span class="tag lv">${x.lv}</span>${x.ty.map(t => `<span class="tag">${esc(EX_TY[t] || t)}</span>`).join('')}</div>
+    ${regMeter(x.reg)}
+    <div class="xrows">${row('Literally', x.lit)}${row('Means', x.mean)}${row('Feel', x.nu)}${row('When', x.sit)}</div>
+    <div class="mini">Piece by piece</div><div class="xbd">${x.bd.map(b => `<div><span class="jp">${ruby(b[0], true)}</span><span>${esc(b[1])}</span></div>`).join('')}</div>
+    <div class="mini">In a conversation</div><div class="xdlg" id="xdlg-${esc(x.id)}">${x.dlg.map(d => `<div class="xl"><b>${esc(d[0])}</b><div><span class="jp">${ruby(d[1], true)}</span><small>${esc(d[2])}</small></div></div>`).join('')}
+      <button class="ghost xen-t" onclick="this.parentElement.classList.toggle('en-on');this.textContent=this.parentElement.classList.contains('en-on')?'Hide English':'Show English'">Show English</button></div>
+    ${x.tb && plain(x.tb) !== plain(x.f) ? `<div class="us-sec"><div class="us-h">What textbooks often teach</div><p class="xtb"><span class="jp">${ruby(x.tb, true)}</span>. ${x.reg >= 3 ? 'That’s the polite version; between friends this expression sounds more natural.' : x.reg === 0 ? 'This expression is the more respectful choice with bosses and customers.' : 'This expression is closer to what people actually say here.'}</p></div>` : ''}
+    ${x.mk ? `<div class="us-sec us-note"><div class="us-h">Watch out</div><p>${esc(x.mk)}</p></div>` : ''}
+    ${x.pr ? `<div class="us-sec"><div class="us-h">How it sounds</div><p>${esc(x.pr)}</p></div>` : ''}
+    ${alts.length ? `<div class="mini">Similar, but different</div><div class="xalts">${alts.map(a => `<button class="xalt" data-open="xr:${esc(a.id)}"><span class="jp">${ruby(a.f, true)}</span>${regPill(a.reg)}<small>${esc(a.nat)}</small></button>`).join('')}</div>` : ''}
+    ${words.length ? `<div class="mini">Words in it</div><div class="xalts">${words.map(w => `<button class="xalt" data-open="${esc(w.id)}"><span class="jp">${ruby(w.f || w.w, true)}</span><small>${esc(String(w.m || '').split(/[;,]/)[0])}</small></button>`).join('')}</div>` : ''}
+    <div class="btnrow">${status('xr:' + x.id) === 'new' ? `<button class="btn" onclick="App.exSave('${esc(x.id)}',this)">Add to my reviews</button>` : `<button class="btn" disabled>In your reviews</button>`}${starBtn({ id: 'xr:' + x.id })}${lesson && !(S.view === 'expr' && S.ex && S.ex.lesson === lesson.id) ? `<button class="btn line" onclick="App.exLesson('${lesson.id}')">Lesson: ${esc(lesson.t)}</button>` : ''}</div>
+    <p class="xsrc">Written for Kotoba Dojo. Not yet checked by a native speaker, and there’s no audio recording yet. Spotted something off? Tell us on GitHub.</p>
+  </div>`;
+}
+/* ---------- flashcards ---------- */
+const exSide = item => item.use ? 'Say it' : 'Expression';
+const exHint = item => item.use ? 'Say it in Japanese, at this level of politeness. Other expressions can fit too; the back shows the close ones.' : 'What does it mean, and who would you say it to?';
+const exFront = item => item.use
+  ? `<div class="xsit">${esc(item.x.sit)}</div><div class="pmean">${esc(item.x.nat)}</div><div class="xfr">${regPill(item.x.reg)}</div>`
+  : `<div class="pword jp">${ruby(item.x.f)}</div>${settings.romaji ? `<div class="proma">${esc(toRomaji(item.x.r))}</div>` : ''}`;
+
+/* ---------- search, word pages, grammar pages ---------- */
+function exSearch(q0) {
+  if (!exReady()) return [];
+  const q = q0.toLowerCase(), jp = /[぀-ヿ㐀-鿿]/.test(q0), qh = kata2hira(q0).replace(/[〜？！…。、]/g, '');
+  const out = [];
+  for (const x of EXPR) {
+    let s = 0;
+    if (jp) { const c = exCore(x); if (c === qh || x.r.replace(/、/g, '') === qh) s = 100; else if (qh.length >= 2 && (c.includes(qh) || x.r.includes(qh))) s = 50; else if (qh.length >= 2 && x.dlg.some(d => plain(d[1]).includes(qh))) s = 10; }
+    else if (q.length >= 3) { const en = `${x.nat} ${x.mean} ${x.lit}`.toLowerCase(); if (toRomaji(x.r).replace(/[、 ]/g, '') === q.replace(/ /g, '')) s = 90; else if (x.nat.toLowerCase().includes(q)) s = 60; else if (en.includes(q)) s = 30; }
+    if (s) out.push([s, x]);
+  }
+  return out.sort((a, b) => b[0] - a[0]).slice(0, 8).map(r => r[1]);
+}
+const exRow = x => `<button class="row" data-open="xr:${esc(x.id)}"><i class="dot ${exStatus(x.id)}"></i><span class="rw jp">${ruby(x.f)}</span><span class="rm">${esc(x.nat)}</span>${regPill(x.reg)}</button>`;
+function exSearchHtml(q0) {
+  if (!exReady()) { loadLate(); return ''; }
+  const r = exSearch(q0);
+  return r.length ? `<div class="label">Expressions</div><div class="list" style="margin-top:0">${r.map(exRow).join('')}</div>` : '';
+}
+/** on a word page: expressions that contain the word */
+function exForWord(w) {
+  if (!exReady() || !w || !w.w || (w.w.length < 2 && !/[一-鿿]/.test(w.w))) return '';
+  const hits = EXPR.filter(x => exCore(x).includes(w.w) || x.bd.some(b => plain(b[0]) === w.w)).slice(0, 4);
+  return hits.length ? `<div class="us-sec"><div class="us-h">In everyday expressions</div><div class="xalts">${hits.map(x => `<button class="xalt" data-open="xr:${esc(x.id)}"><span class="jp">${ruby(x.f, true)}</span>${regPill(x.reg)}<small>${esc(x.nat)}</small></button>`).join('')}</div></div>` : '';
+}
+/** on a grammar page: spoken sentence frames built on the same pattern */
+function exForGrammar(g) {
+  if (!exReady()) return '';
+  const t = plain((typeof gSplitTitle === 'function' && gSplitTitle(g.t).jp) || g.t).replace(/[〜～\s（）()]/g, '');
+  if (t.length < 3) return '';
+  const hits = EXPR.filter(x => x.ty.includes('frame') && (exCore(x).includes(t) || (exCore(x).length >= 3 && t.includes(exCore(x))))).slice(0, 3);
+  return hits.length ? `<div class="mini">How people say it</div><div class="xalts">${hits.map(x => `<button class="xalt" data-open="xr:${esc(x.id)}"><span class="jp">${ruby(x.f, true)}</span>${regPill(x.reg)}<small>${esc(x.nat)}</small></button>`).join('')}</div>` : '';
+}
+
+/* ---------- Yui: natural alternatives and saving expressions ---------- */
+/* textbook-polite lines a learner often types in a casual chat, and the expression friends use instead */
+const EX_YUI = [[/^(本当|ほんとう|ホント)ですか/, 'honto'], [/^そうですか/, 'sounanda'], [/^そうですね/, 'souda-ne'], [/^お(腹|なか)が(す|空)きました/, 'onaka-suita'], [/^お(久|ひさ)しぶりです/, 'hisashiburi'], [/^(大変|たいへん)でしたね/, 'taihen-datta-ne'], [/^(残念|ざんねん)でしたね/, 'zannen-datta-ne'], [/^(気|き)にしないでください/, 'ki-ni-shinaide'], [/^ちょっと(待|ま)ってください/, 'chotto-matte'], [/^まだ(決|き)めていません/, 'mada-kimetenai']];
+/** a register tip for a message in a casual chat: says it's correct, how it sounds, what friends say, and when the original is better */
+function exYuiTip(text) {
+  if (!exReady()) return null;
+  const t = String(text).trim();
+  for (const [re, id] of EX_YUI) {
+    const m = re.exec(t); if (!m || !/^[。、！？!?…ー〜\s]*$/.test(t.slice(m[0].length))) continue;   // only when that's the whole message
+    const x = exMap()[id]; if (!x) continue;
+    return { better: plain(x.f), ex: id, note: `「${m[0]}」 is correct and polite. Between friends it sounds a little distant; 「${plain(x.f)}」 is what friends say. Keep 「${m[0]}」 for teachers, colleagues and people you’ve just met.` };
+  }
+  return null;
+}
+/* everyday words whose expression sense (ちょっと… as a refusal, だから as "I told you") may not be the one she used */
+const EX_NOCHIP = ['chotto', 'nanka', 'dakara', 'ano', 'maa', 'mou', 'tabun', 'eto'];
+/** an expression in one of her messages you could save (at most one per message) */
+function exInLine(text) {
+  if (!exReady()) return null;
+  const p = plain(String(text)).replace(/[〜？！…。、（）()?!\s]/g, '');
+  let best = null;
+  for (const x of EXPR) { if (x.ty.includes('frame') || EX_NOCHIP.includes(x.id)) continue; const c = exCore(x); if (c.length >= 3 && p.includes(c) && (!best || c.length > exCore(best).length)) best = x; }
+  return best && status('xr:' + best.id) === 'new' ? best : null;
+}
+const exChip = x => x ? `<div class="cwords"><button class="cword" onclick="App.exSave('${esc(x.id)}',this)" title="Add this expression to your reviews"><b class="jp">${esc(plain(x.f))}</b> ${esc(x.nat)} <span class="cw-add">＋</span></button><button class="ghost xinfo" data-open="xr:${esc(x.id)}">What’s this?</button></div>` : '';
+
+/* ---------- the Expressions section ---------- */
+const exS = () => S.ex || (S.ex = { tab: 'lessons', lesson: null, f: { q: '', reg: 'all', fn: 'all', ty: 'all', lv: 'all', sit: 'all' }, ans: {} });
+function vExpr() {
+  const st = exS();
+  if (st.lesson) return exLessonView(EXPR_LESSONS.find(l => l.id === st.lesson));
+  const tabs = [['lessons', 'Situations'], ['all', 'All'], ['compare', 'Compare'], ['frames', 'Frames']];
+  const body = st.tab === 'all' ? exAllView() : st.tab === 'compare' ? exCompareView() : st.tab === 'frames' ? exFramesView() : exLessonsView();
+  return `<h1>Everyday expressions</h1><p class="sub">What people actually say, and who you can say it to. ${EXPR.length} expressions in ${EXPR_LESSONS.length} situations, from polite to slang.</p>
+  <div class="seg ltabs xtabs" role="tablist">${tabs.map(([v, l]) => `<button role="tab" aria-selected="${v === st.tab}" class="${v === st.tab ? 'on' : ''}" onclick="App.exTab('${v}')">${l}</button>`).join('')}</div>
+  ${body}`;
+}
+function exLessonsView() {
+  return `<div class="xles">${EXPR_LESSONS.map(l => {
+    const n = l.ex.filter(id => status('xr:' + id) !== 'new').length, k = l.ex.filter(id => exStatus(id) === 'known').length;
+    return `<button class="xles-b" onclick="App.exLesson('${l.id}')"><span class="xles-t">${esc(l.t)}</span><span class="xles-p jp">${l.ex.slice(0, 3).map(id => esc(plain(exMap()[id].f))).join('　')}</span>
+      <span class="xles-m"><span class="tag lv">${l.lv}</span>${l.ex.length} expressions${n ? ` · ${k ? `${k} known · ` : ''}${n} in reviews` : ''}</span><i class="xbar"><b style="width:${Math.round(100 * n / l.ex.length)}%"></b></i></button>`;
+  }).join('')}</div>`;
+}
+function exLessonView(l) {
+  if (!l) { exS().lesson = null; return vExpr(); }
+  const xs = l.ex.map(id => exMap()[id]), qs = EXPR_PRACTICE[l.id] || [], st = exS(), fresh = l.ex.filter(id => status('xr:' + id) === 'new').length;
+  return `<button class="ghost back" onclick="App.exLesson(null)">‹ Everyday expressions</button>
+  <h1>${esc(l.t)}</h1><p class="sub">${esc(l.intro)}</p>
+  <div class="btnrow"><button class="btn" onclick="App.exStudy('${l.id}')">${fresh ? `Learn these ${l.ex.length}` : 'Review these'}</button><button class="btn line" onclick="document.getElementById('xprac').scrollIntoView({behavior:'smooth'})">Practise the situation</button></div>
+  <div class="list">${xs.map(exRow).join('')}</div>
+  <section class="card xprac" id="xprac"><h2>What would you say?</h2><p class="muted">Pick the reply that fits. Some answers are correct Japanese but wrong for the situation; the feedback says when they would fit.</p>
+    ${qs.map((q, i) => exQuestion(l.id, q, i, st.ans[l.id + ':' + i])).join('')}</section>
+  <p class="xsrc">Situations, dialogues and feedback were written for Kotoba Dojo and haven’t been checked by a native speaker yet. There are no recordings for these lines, so there’s no listening practice here yet.</p>`;
+}
+const EX_VERDICT = [['bad', 'Doesn’t work here'], ['meh', 'Correct Japanese, but not right here'], ['ok', 'Natural here']];
+function exQuestion(lid, q, i, chosen) {
+  const done = chosen != null;
+  return `<div class="xq"><p class="xq-c">${esc(q.ctx)}</p>${q.line ? `<div class="xq-l"><b class="jp">${ruby(q.line[0], true)}</b><span class="jp">${ruby(q.line[1])}</span></div>` : ''}
+    <div class="xq-o">${q.opts.map((o, k) => {
+      const v = EX_VERDICT[o[1]], show = done;
+      return `<button class="xopt${show ? ' ' + v[0] : ''}${k === chosen ? ' pick' : ''}" ${done ? 'disabled' : `onclick="App.exAns('${lid}',${i},${k})"`}><span class="jp">${esc(o[0])}</span>${show ? `<small><b>${v[1]}.</b> ${esc(o[2])}</small>` : ''}</button>`;
+    }).join('')}</div></div>`;
+}
+function exFiltered() {
+  const f = exS().f, q = f.q.trim().toLowerCase(), sit = f.sit !== 'all' && EXPR_LESSONS.find(l => l.id === f.sit);
+  let xs = q ? exSearch(f.q.trim()).concat(EXPR.filter(x => !q || `${x.nat} ${x.mean}`.toLowerCase().includes(q))) : EXPR.slice();
+  xs = xs.filter((x, i, a) => a.indexOf(x) === i);
+  return xs.filter(x => (f.reg === 'all' || x.reg === +f.reg) && (f.fn === 'all' || x.fn.includes(f.fn)) && (f.ty === 'all' || x.ty.includes(f.ty)) && (f.lv === 'all' || x.lv === f.lv) && (!sit || sit.ex.includes(x.id)));
+}
+function exAllView() {
+  const f = exS().f;
+  const sel = (k, all, opts) => `<select onchange="App.exF('${k}',this.value)" aria-label="${all}"><option value="all">${all}</option>${opts.map(([v, l]) => `<option value="${esc(v)}"${String(f[k]) === String(v) ? ' selected' : ''}>${esc(l)}</option>`).join('')}</select>`;
+  return `<input class="search" placeholder="Search: すごい, really, maji…" value="${esc(f.q)}" oninput="App.exQ(this.value)" autocomplete="off" autocapitalize="off" spellcheck="false">
+  <div class="xfil">${sel('reg', 'Any formality', EX_REG.map((r, i) => [i, r[0]]))}${sel('sit', 'Any situation', EXPR_LESSONS.map(l => [l.id, l.t]))}${sel('fn', 'Any purpose', Object.entries(EX_FN))}${sel('ty', 'Any type', Object.entries(EX_TY))}${sel('lv', 'Any difficulty', ['N5', 'N4', 'N3'].map(l => [l, l]))}</div>
+  <div id="exlist">${exListHtml()}</div>
+  <p class="xsrc">Difficulty is a rough JLPT-style guess. There’s no frequency filter: we don’t have licensed counts from real conversation to base one on, and won’t guess.</p>`;
+}
+function exListHtml() { const xs = exFiltered(); return xs.length ? `<p class="muted">${xs.length} expression${xs.length === 1 ? '' : 's'}</p><div class="list">${xs.map(exRow).join('')}</div>` : '<div class="card empty-state"><p>No expressions match. Try clearing a filter.</p></div>'; }
+function exCompareView() {
+  const dots = (n, max) => `<span class="xdots" aria-label="${n} of ${max}">${Array.from({ length: max }, (_, i) => `<i class="${i < n ? 'on' : ''}"></i>`).join('')}</span>`;
+  return `<p class="muted">Expressions that mean roughly the same thing, side by side. Politeness runs from very formal to very casual; strength is how much feeling it carries.</p>
+  ${EXPR_COMPARE.map(c => `<section class="card xcmp"><h2>${esc(c.t)}</h2><div class="xcmp-h" aria-hidden="true"><span>Expression</span><span>Politeness</span><span>Strength</span><span>Who with</span><span>Use it for</span></div>
+    ${c.rows.map(([id, reg, str, who, when]) => { const x = exMap()[id]; return `<button class="xcmp-r" data-open="xr:${esc(id)}"><span class="jp">${ruby(x.f, true)}</span><span>${regPill(reg)}</span><span>${dots(str, 3)}</span><span>${esc(who)}</span><span>${esc(when)}</span></button>`; }).join('')}</section>`).join('')}
+  <p class="xsrc">Politeness and strength are our own teaching judgements, not measured. How often each is used isn’t shown: we have no licensed conversation data to measure it.</p>`;
+}
+function exFramesView() {
+  return `<p class="muted">Patterns you fill in. Read the word, make the sentence in your head, then tap to check.</p>
+  ${EXPR_FRAMES.map(fr => { const x = exMap()[fr.id]; return `<section class="card xfr-c"><div class="xfr-h"><span class="jp xfr-p">${esc(fr.pat)}</span>${regPill(x.reg)}</div><p class="xd-nat">${esc(x.nat)}</p><p class="muted">${esc(fr.how)}</p>
+    <div class="xfr-ex">${fr.ex.map(([w, s, e]) => `<details><summary><span class="jp">${ruby(w, true)}</span><span class="muted">→ ?</span></summary><div><span class="jp">${ruby(s, true)}</span><small>${esc(e)}</small></div></details>`).join('')}</div>
+    <div class="btnrow"><button class="btn line sm" data-open="xr:${esc(fr.id)}">About ${esc(fr.pat)}</button></div></section>`; }).join('')}`;
+}
+Object.assign(App, {
+  exTab(t) { exS().tab = t; render(); },
+  exLesson(id) { exS().lesson = id; if (S.view !== 'expr') S.view = 'expr'; App.closeSheet && App.closeSheet(); render(); window.scrollTo(0, 0); },
+  exF(k, v) { exS().f[k] = v; const el = $('#exlist'); if (el) { el.innerHTML = exListHtml(); hydrate(el); } },
+  exQ(v) { exS().f.q = v; const el = $('#exlist'); if (el) { el.innerHTML = exListHtml(); hydrate(el); } },
+  exAns(lid, i, k) {
+    const st = exS(), key = lid + ':' + i; if (st.ans[key] != null) return;
+    const q = (EXPR_PRACTICE[lid] || [])[i]; if (!q) return;
+    st.ans[key] = k; skillNote('E', q.opts[k][1] === 2); render();
+  },
+  exSave(id, btn) {
+    const it = exprItem('xr:' + id); if (!it) return;
+    const added = addToReview(it);
+    if (!lists.saved.includes(it.id)) { lists.saved.unshift(it.id); saveLists(); }
+    if (btn) { btn.disabled = true; const b = btn.querySelector('.cw-add'); if (b) b.textContent = '✓'; else btn.textContent = added ? 'Added' : 'In your reviews'; }
+    toast(added ? 'Added to your reviews' : 'Already in your reviews');
+  },
+  exStudy(lid) {
+    const l = EXPR_LESSONS.find(x => x.id === lid); if (!l) return;
+    const now = Date.now(), items = l.ex.map(id => exprItem('xr:' + id)).filter(Boolean);
+    const due = l.ex.map(id => 'xp:' + id).filter(id => progress[id] && progress[id].d <= now).map(exprItem).filter(Boolean);
+    const queue = items.filter(x => !progress[x.id] || progress[x.id].d <= now).concat(due);
+    const q = queue.length ? queue : items;
+    S.back = { view: 'expr' };
+    S.session = { mode: 'cards', kind: 'mix', queue: q, idx: 0, flipped: false, counts: [0, 0, 0, 0], total: q.length, hist: [], custom: null, rv: { expr: lid }, back: S.back }; S.back = null;
+    render(); window.scrollTo(0, 0);
+  }
 });
 </script>
 </body>
