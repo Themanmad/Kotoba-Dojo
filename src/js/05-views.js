@@ -69,6 +69,7 @@ function vLibrary() {
     { ic: 'book', t: 'Reading', d: 'Graded passages N5–N1 with questions', act: "App.go('read')", meta: String(READ.length) },
     { ic: 'book', t: 'Textbooks', d: 'Genki I & II and Basic Kanji Book, lesson by lesson', act: "App.go('books')" },
     { ic: 'chat', t: 'Everyday situations', d: 'Phrases for shops, stations, restaurants and more', act: "App.go('vocab','sit')" },
+    { ic: 'star', t: 'My lists', d: 'Words and kanji you starred, words saved while reading, and difficult cards', act: "App.go('lists')", meta: String(lists.star.length + lists.saved.length) },
     { ic: 'deck', t: 'Anki decks', d: ANKI.decks.length ? 'Your imported decks and their words' : 'Import your own .apkg decks to study them here', act: "App.go('anki')", meta: ANKI.decks.length ? String(ANKI.decks.length) : '' }
   ];
   return `<h1>Library</h1><p class="sub">Look anything up. Everything the courses teach is here to browse.</p>
@@ -87,7 +88,7 @@ function vHome() {
       ? { title: pu.exam ? pu.t : pu.cp ? pu.t : `Lesson: ${pu.t}`, sub: pu.exam || pu.cp ? `${unitLabel(pu)} · ${pu.s}` : `${unitLabel(pu)} · about 15 minutes`, done: flagged('lesson'), go: 'Start', act: `App.lesson('${pu.id}')` }
       : { title: 'Find your starting point', sub: '5-minute placement check', done: false, go: 'Start', act: 'App.placeStart()' },
     ...(settings.book && settings.book.id ? [{ title: `${settings.book.id === 'bkb' ? 'Basic Kanji Book' : 'Genki'} lesson ${settings.book.L}`, sub: settings.book.id === 'bkb' ? esc(BOOKDATA.bkb[settings.book.L - 1][0]) : esc(BK_THEME(settings.book.L)), done: false, go: 'Open', act: `App.bkOpen('${settings.book.id}',${settings.book.L})` }] : []),
-    { title: due ? `Review ${fmtN(due)} card${due === 1 ? '' : 's'}` : 'Reviews', sub: due ? 'Words and kanji from your lessons, due today' : 'Nothing due. New words arrive with each lesson', done: !due, go: 'Review', act: "App.go('vocab','cards')" },
+    { title: due ? `Review ${fmtN(due)} card${due === 1 ? '' : 's'}` : 'Reviews', sub: due ? 'Words, kanji, readings and grammar, mixed, oldest first' : 'Nothing due. New words arrive with each lesson', done: !due, go: 'Review', act: "App.go('review')" },
     ...(() => { const t = todayStop(); return t ? [t] : []; })(),
     ...(ANKI.decks.length && ankiUnits().length ? (() => { const au = nextUnit('anki'); return [{ title: `Deck extras: ${esc(au.t)}`, sub: `${esc(unitLabel(au))} · words from ${esc(au.deck)}`, done: unitDone(au) && flagged('lesson'), go: 'Start', act: `App.lesson('${au.id}')` }]; })() : []),
     { title: `Travel: ${tu.t}`, sub: tu.s, done: !!pathSt.done[tu.id] && flagged('lesson'), go: 'Open', act: `App.lesson('${tu.id}')` },
@@ -108,7 +109,7 @@ function vHome() {
   return `${DATA.mode === 'starter' ? `<div class="banner"><b>Starter set.</b> The full dictionaries haven't been built yet, so you're seeing ${V.length} built-in words. Once the GitHub Action has run, all JLPT levels load automatically.</div>` : ''}
   ${vacBanner()}
   <header class="dash-hello"><div><h1 class="hello">${gj}<small>${ge}. ${allDone ? 'Everything on today’s plan is done. Nice work!' : left === stops.length ? 'Here’s your plan for today.' : `${left} thing${left === 1 ? '' : 's'} left on today’s plan.`}</small></h1></div><span class="tag lv dash-lv" style="--lc:${lcVar(lvl)}">${esc(lvl)}</span></header>
-  ${comfortIntro()}
+  ${setupCard() || comfortIntro()}
   ${dashOn('stats') ? statTiles() : ''}
   <div class="home-grid"><div class="home-main">
     ${continueCard()}
@@ -193,7 +194,7 @@ function vVocab() {
   if (S.vtab === 'test') {
     const kanjiDeck = S.tf.deck === 'kanji', gramDeck = S.tf.deck === 'grammar', kanaDeck = S.tf.deck === 'kana';
     const pool = kanjiDeck ? K.filter(k => settings.levels.includes(k.lvl)) : gramDeck ? G.filter(g => settings.levels.includes(g.lvl)) : kanaDeck ? kanaSel() : vSel();
-    const dirs = kanaDeck ? [['k2r', 'Kana → romaji'], ['r2k', 'Romaji → kana'], ['pair', 'あ ↔ ア'], ['mix', 'Mixed']] : kanjiDeck ? [['k2m', 'Meaning'], ['m2k', 'Pick kanji'], ['k2r', 'Reading'], ['type', '⌨︎ Type it'], ['mix', 'Mixed']] : gramDeck ? [['gfill', 'Fill the blank'], ['g2m', 'Meaning'], ['m2g', 'Pick grammar'], ['mix', 'Mixed']] : DIRS;
+    const dirs = kanaDeck ? [['k2r', 'Kana → romaji'], ['r2k', 'Romaji → kana'], ['pair', 'あ ↔ ア'], ['mix', 'Mixed']] : kanjiDeck ? KQT : gramDeck ? [['gfill', 'Fill the blank'], ['g2m', 'Meaning'], ['m2g', 'Pick grammar'], ['mix', 'Mixed']] : DIRS;
     const scope = kanaDeck ? `${settings.kanaScript === 'h' ? 'Hiragana' : settings.kanaScript === 'k' ? 'Katakana' : 'Both scripts'}` : kanjiDeck || gramDeck ? lvL : fsum;
     const inner = `<div class="label">Question type</div>${seg(dirs, S.tf.dir, 'App.tfDir')}
       ${kanaDeck ? `<div class="label">Script</div>${seg([['h', 'Hiragana'], ['k', 'Katakana'], ['both', 'Both']], settings.kanaScript, 'App.kanaScript')}<div class="label">Characters</div>${chips(KANA_GROUPS.filter(g => settings.kanaScript !== 'h' || g[0] !== 'ext'), settings.kanaGroups, 'App.kanaGroup')}` : kanjiDeck || gramDeck ? `<div class="label">JLPT levels</div>${chips(LV.filter(l => levelTotal(gramDeck ? 'grammar' : 'kanji', l)).map(l => [l, `<i class="lcdot" style="background:${lcVar(l)}"></i>${l}<small>${fmtN(levelTotal(gramDeck ? 'grammar' : 'kanji', l))}</small>`]), settings.levels, 'App.lvToggle')}` : filters()}
@@ -229,13 +230,13 @@ function vKanji() {
   const ranges = [];
   for (let i = 0; i * K_CHUNK < sorted.length; i++) ranges.push([i, `${i * K_CHUNK + 1}–${Math.min(sorted.length, i * K_CHUNK + K_CHUNK)}`]);
   ranges.push(['all', 'All']);
-  const now = Date.now(), due = sel.filter(k => isDue(k.id, now)).length;
+  const now = Date.now(), due = sel.filter(k => isDue(k.id, now) || isDue('ko:' + k.k, now) || isDue('kk:' + k.k, now)).length;
   return `<h1>Kanji</h1><p class="sub">${fmtN(K.length)} kanji. Choose how to work through them.</p>
-  ${optsBox('kanji', `${S.kf.order === 'freq' ? `Most frequent · ${labelOf(ranges, S.kf.range)}` : S.kf.jlpt} · ${labelOf([['k2m', 'Meaning'], ['m2k', 'Pick kanji'], ['k2r', 'Reading'], ['type', '⌨︎ Type it'], ['mix', 'Mixed']], S.kf.qt)}`, `<div class="label">Order</div>${seg([['freq', 'Most frequent first'], ['jlpt', 'JLPT level']], S.kf.order, 'App.kOrder')}
+  ${optsBox('kanji', `${S.kf.order === 'freq' ? `Most frequent · ${labelOf(ranges, S.kf.range)}` : S.kf.jlpt} · ${labelOf(KQT, S.kf.qt)}`, `<div class="label">Order</div>${seg([['freq', 'Most frequent first'], ['jlpt', 'JLPT level']], S.kf.order, 'App.kOrder')}
   <div class="label">${S.kf.order === 'freq' ? 'Frequency rank' : 'Level'}</div>
   ${S.kf.order === 'freq' ? chips(ranges, S.kf.range, 'App.kRange') : chips(LV.filter(l => levelTotal('kanji', l)).map(l => [l, `<i class="lcdot" style="background:${lcVar(l)}"></i>${l}<small>${fmtN(levelTotal('kanji', l))}</small>`]), S.kf.jlpt, 'App.kLv')}
   <div class="label">Quiz type</div>
-  ${seg([['k2m', 'Meaning'], ['m2k', 'Pick kanji'], ['k2r', 'Reading'], ['type', '⌨︎ Type it'], ['mix', 'Mixed']], S.kf.qt, 'App.kQt')}`)}
+  ${seg(KQT, S.kf.qt, 'App.kQt')}`)}
   <div class="btnrow"><button class="btn" onclick="App.startCards('kanji')" ${sel.length ? '' : 'disabled'}>Flashcards${due ? ` · ${due} due` : ''}</button><button class="btn sec" onclick="App.startLearn('kanji')" ${sel.length > 1 ? '' : 'disabled'}>Quiz these ${fmtN(sel.length)}</button></div>
   ${DATA.mode === 'full' && sel.length ? `<button class="btn line wr-set" onclick="App.writePick()">✍ Write 10 from memory or by tracing</button>` : ''}
   <div class="legend"><span><i class="dot"></i>New</span><span><i class="dot learning"></i>Learning</span><span><i class="dot known"></i>Known</span></div>
@@ -311,7 +312,8 @@ function vSettings() {
       ${settings.skin === 'terminal' ? '' : `<div style="margin-top:10px">${seg([['system', 'System'], ['light', '☀️ Light'], ['dark', '🌙 Dark']], settings.theme, 'App.theme')}</div>`}</div>
     <div class="set"><div><b>Pictures</b><span>Show pictures on words and kanji. Pictures from your Anki decks come first</span></div><label class="sw"><input type="checkbox" ${settings.pics ? 'checked' : ''} onchange="App.set('pics',this.checked)"><span></span></label></div>
     <div class="set"><div><b>Learning style</b><span>Game adds belts, XP, stars, badges and celebrations. Normal keeps it calm.</span></div>${seg([['normal', 'Normal'], ['game', 'Game']], settings.style === 'game' ? 'game' : 'normal', 'App.styleSet')}</div>
-    <div class="set"><div><b>Daily goal</b><span>Minutes of study a day. Counts time in lessons, quizzes and reviews</span></div>${seg([['15', '15 min'], ['20', '20 min'], ['30', '30 min']], String(settings.goalMin || 15), 'App.goalSet')}</div>
+    ${focusRow()}
+    <div class="set"><div><b>Daily goal</b><span>Minutes of study a day. Counts time in lessons, quizzes and reviews</span></div>${seg([['10', '10 min'], ['15', '15 min'], ['20', '20 min'], ['30', '30 min']], String(settings.goalMin || 15), 'App.goalSet')}</div>
     <div class="set"><div><b>Modern quotes</b><span>Include Shuzo Matsuoka and anime catchphrases in Quote of the day</span></div><label class="sw"><input type="checkbox" ${settings.modernQuotes !== false ? 'checked' : ''} onchange="App.set('modernQuotes',this.checked)"><span></span></label></div>
     <div class="set" style="display:block"><b>Furigana</b><span>Reading shown above kanji</span>
       <div style="margin-top:10px">${seg([['on', 'Show'], ['tap', 'Tap to reveal'], ['off', 'Hide']], settings.furigana, 'App.furi')}</div></div>
@@ -469,7 +471,7 @@ function vDetail(x) {
     ${pitchHtml(x)}
     ${x.ex.length ? `<div class="kc-hint">Tap an underlined kanji to look up its word or the kanji.</div>` : ''}${x.ex.map(exHtml).join('')}
     ${ks.length ? `<div class="mini">Kanji in this word</div><div class="kchips">${ks.map(c => `<button class="kchip" data-open="k:${esc(c)}"><b>${c}</b>${esc(KMAP[c].mean[0] || '')}<span class="muted">${KMAP[c].lvl}</span></button>`).join('')}</div>` : ''}
-    <div class="mini">${p ? `Your record: ${p.c} right · ${p.w} wrong · next review ${p.d > Date.now() ? 'in ' + fmtIv(p.d - Date.now()) : 'due now'}` : 'Not studied yet'}</div>
+    <div class="mini d-foot"><span>${p ? `Your record: ${p.c} right · ${p.w} wrong · next review ${p.d > Date.now() ? 'in ' + fmtIv(p.d - Date.now()) : 'due now'}` : 'Not studied yet'}</span>${x.lvl !== 'ANKI' ? starBtn(x) : ''}</div>
   </div>`;
 }
 /* ---------- how a kanji is built, and ways to remember it ---------- */
@@ -553,7 +555,7 @@ function kDetail0(k) {
     <div class="mini">${p ? `Your record: ${p.c} right · ${p.w} wrong · next review ${p.d > Date.now() ? 'in ' + fmtIv(p.d - Date.now()) : 'due now'}` : 'Not studied yet'}${DATA.mode === 'full' ? ' · Stroke order: KanjiVG' : ''}</div>
   </div>`;
 }
-const detail = item => item.kind === 'vocab' ? vDetail(item) : item.kind === 'grammar' ? gDetail(item) : item.kind === 'kana' ? kanaDetail(item) : kDetail(item);
+const detail = item => item.kind === 'kread' ? kDetail(item.kj) : item.kind === 'vocab' ? vDetail(item) : item.kind === 'grammar' ? gDetail(item) : item.kind === 'kana' ? kanaDetail(item) : kDetail(item);
 
 /* ---------- similar-meaning kanji ----------
    Built from KANJIDIC meanings: kanji that share a meaning ("river"), a synonym
@@ -720,7 +722,7 @@ async function showWordPop(kc) {
   const head = `<span class="kp-w jp">${ruby(x.f || (x.r && x.r !== x.w ? `{${x.w}|${x.r}}` : x.w), true)}</span><span class="kp-m">${esc(x.m || '')}</span>`;
   pop.innerHTML = `${x.pseudo ? `<div class="kp-word static">${head}</div>` : `<button class="kp-word" data-open="${esc(x.id)}">${head}<span class="kp-go">Word ›</span></button>`}
     ${word !== x.w && !x.pseudo ? `<div class="kp-note">In the sentence as <span class="jp">${esc(word)}</span></div>` : ''}
-    ${ks.length ? `<div class="kp-label">${ks.length > 1 ? 'Kanji in this word' : 'Kanji'}</div><div class="kp-kanji">${ks.map(ch => `<button data-open="k:${esc(ch)}" class="${ch === c ? 'on' : ''}"><b class="jp">${ch}</b><span>${esc((KMAP[ch].mean || [])[0] || '')}</span></button>`).join('')}</div>` : ''}`;
+    ${ks.length ? `<div class="kp-label">${ks.length > 1 ? 'Kanji in this word' : 'Kanji'}</div><div class="kp-kanji">${ks.map(ch => `<button data-open="k:${esc(ch)}" class="${ch === c ? 'on' : ''}"><b class="jp">${ch}</b><span>${esc((KMAP[ch].mean || [])[0] || '')}</span></button>`).join('')}</div>` : ''}${popActions(x)}`;
   placePop(pop, kc);
   const first = pop.querySelector('button'); if (first) first.focus({ preventScroll: true });
 }

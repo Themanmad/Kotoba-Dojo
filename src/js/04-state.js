@@ -18,6 +18,8 @@ function kSelection() {
   if (S.kf.order === 'freq') { const s = kSorted(); return S.kf.range === 'all' ? s : s.slice(S.kf.range * K_CHUNK, S.kf.range * K_CHUNK + K_CHUNK); }
   return kSorted().filter(k => k.lvl === S.kf.jlpt);
 }
+/** kanji question types: meaning, the two readings (each with its own card), a word in a sentence, typing, or a mix */
+const KQT = [['k2m', 'Meaning'], ['m2k', 'Pick kanji'], ['k2on', 'On’yomi'], ['k2kun', 'Kun’yomi'], ['kctx', 'In context'], ['type', '⌨︎ Type it'], ['mix', 'Mixed']];
 const kRead = x => {
   const on = x.on[0] || '';
   const kun = x.kun.find(k => !k.startsWith('-')) || x.kun[0] || '';

@@ -118,7 +118,7 @@ function showKanaPop(el) {
   const x = VMAP[el.dataset.w]; if (!x) return;
   el.classList.add('kc-sel');
   const pop = document.createElement('div'); pop.className = 'kpop'; pop.setAttribute('role', 'dialog'); pop.setAttribute('aria-label', 'Look up');
-  pop.innerHTML = `<button class="kp-word" data-open="${esc(x.id)}"><span class="kp-w jp">${ruby(x.f || (x.r && x.r !== x.w ? `{${x.w}|${x.r}}` : x.w), true)}</span><span class="kp-m">${esc(x.m || '')}</span><span class="kp-go">Word ›</span></button>`;
+  pop.innerHTML = `<button class="kp-word" data-open="${esc(x.id)}"><span class="kp-w jp">${ruby(x.f || (x.r && x.r !== x.w ? `{${x.w}|${x.r}}` : x.w), true)}</span><span class="kp-m">${esc(x.m || '')}</span><span class="kp-go">Word ›</span></button>${popActions(x)}`;
   document.body.appendChild(pop); placePop(pop, el);
   pop.querySelector('button').focus({ preventScroll: true });
 }
@@ -137,7 +137,7 @@ const readApp = {
   rdAns(qi, oi) {
     const p = readOf(S.rd); if (!p) return; const ans = S.rdAns = S.rdAns || [];
     if (ans[qi] != null) return;
-    ans[qi] = oi; logAct(false, 'grammar'); buzz(oi === p.q[qi][3]);
+    ans[qi] = oi; logAct(false, 'grammar'); buzz(oi === p.q[qi][3]); skillNote('R', oi === p.q[qi][3]);
     if (p.q.every((q, i) => ans[i] != null)) {
       const ok = p.q.filter((q, i) => ans[i] === q[3]).length, st = readStats(), o = st[p.id] || { best: 0, n: 0 };
       o.best = Math.max(o.best, ok); o.last = ok; o.n++; st[p.id] = o; store.set('reading', st); skillTick('read', 1);

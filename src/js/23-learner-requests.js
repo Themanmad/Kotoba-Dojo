@@ -37,7 +37,8 @@ function typeCheck(q, raw) {
   const x = q.item, v0 = String(raw || '').trim(); if (!v0) return { hint: 'Type something first.' };
   if (q.type === 'read') {
     const v = hiraNorm(romaToKana(v0, true)), acc = typeReads(x);
-    if (acc.includes(v)) return { ok: true };
+    if (acc.includes(v)) { if (x.kind === 'kanji') q.recItem = kReadItem(x, x.on.some(r => kunKey(r) === v) || !x.kun.length ? 'on' : 'kun'); return { ok: true }; }
+    if (x.kind === 'kanji') q.recItem = kReadItem(x, x.on.length ? 'on' : 'kun');   // a miss counts against the reading, not the meaning
     if (/[a-z]/i.test(v) && typeGlosses(x).includes(normEn(v0))) return { hint: 'That’s the meaning. We’re asking for the reading: type it in romaji or kana.' };
     if (x.kind === 'vocab' && v === hiraNorm(x.w)) return { ok: true };
     if (v.length >= 2 && acc.some(a => editDist(a, v) === 1)) return { hint: 'Close! One sound is off. Check small っ ゃ ゅ ょ and long vowels.' };
@@ -90,7 +91,7 @@ function vacEnd() {
 const vacBanner = () => settings.vac ? `<div class="banner vac">🏖 <b>Vacation mode</b> Reviews are paused and your streak is safe. <button class="btn sm" onclick="App.vacation(false)">I’m back</button></div>` : '';
 
 /* ---------- installable app ---------- */
-if ('serviceWorker' in navigator && location.protocol === 'https:') addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
 
 const extrasApp = {
   // romaji stays as typed (so we can tell when the meaning was typed instead); the kana it makes shows underneath
@@ -106,8 +107,10 @@ const extrasApp = {
   },
   undoAnswer() {
     const s = S.session, u = s && s.undo; if (!u || !s.answered) return;
-    const id = s.q.item.id;
-    if (u.prev) progress[id] = u.prev; else delete progress[id]; save();
+    const id = s.q.item.id, pid = u.pid || id;
+    if (u.prev) progress[pid] = u.prev; else delete progress[pid]; save();
+    if (u.rl) revLog[today()] = u.rl; else delete revLog[today()]; store.set('revlog', revLog);
+    if (s.q.ctxKey) { const all = ctxLog(); if (u.ctx && u.ctx.c != null) all[s.q.ctxKey] = u.ctx; else delete all[s.q.ctxKey]; store.set('kctx', all); }
     Object.assign(game, u.game); saveGame();
     s.streak = u.streak; s.seen = u.seen; s.correct = u.correct;
     if (s.first) { if (u.hadFirst) s.first.set(id, u.firstVal); else s.first.delete(id); }

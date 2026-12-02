@@ -30,8 +30,13 @@ const SKILLS = [
     ok: () => V.filter(x => x.pos === 'verb' && progress[x.id]).length >= 5, act: "App.go('conj')" }
 ];
 /** today's skill: the one practised least recently (never first), the same all day */
+/** the skills each learning focus leans on (Settings → Learning focus) */
+const FOCUS_SKILLS = { jlpt: ['read', 'listen', 'conj'], talk: ['shadow', 'listen', 'conj'], read: ['read', 'write'] };
 function todaySkill() {
-  const d = today(), av = SKILLS.filter(s => s.ok()); if (!av.length) return null;
+  const d = today(); let av = SKILLS.filter(s => s.ok()); if (!av.length) return null;
+  // a learning focus picks from its own skills on two days out of three
+  const pref = FOCUS_SKILLS[settings.focus], fav = pref ? av.filter(s => pref.includes(s.id)) : [];
+  if (fav.length && hashStr(d + 'f') % 3) av = fav;
   const saved = store.get('todaySkill', null);
   if (saved && saved.d === d) { const s = av.find(x => x.id === saved.id); if (s) return s; }
   const last = store.get('skillLast', {}), start = hashStr(d) % av.length;

@@ -36,6 +36,8 @@ function starterData() {
   return { vocab, kanji };
 }
 async function boot() {
+  // ask the browser to keep this site's storage (Android Chrome otherwise may clear it when space runs low)
+  try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {}); } catch (e) {}
   try {
     const r = await fetch('data/meta.json', { cache: 'no-cache' });
     if (!r.ok) throw new Error(r.status);

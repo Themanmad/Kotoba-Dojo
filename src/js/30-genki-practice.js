@@ -183,7 +183,7 @@ const App = {
     else if (how === 'cards') { startCards('vocab', false, items); if (!S.session) { S.back = { view: 'vocab', vtab: 'sit' }; startCards('vocab', true, items); } }
     else startTest(freshFirst(items, 'test-sit').slice(0, Math.min(20, items.length)), items);
   },
-  cardsMore() { const s = S.session; if (!s) return; S.back = s.back; startCards(s.kind, false, s.custom); },
+  cardsMore() { const s = S.session; if (!s) return; if (s.rv) return s.rv.list ? App.listCards(s.rv.list) : startReview(s.rv.src, s.rv.kind); S.back = s.back; startCards(s.kind, false, s.custom); },
   kanaScript(v) { settings.kanaScript = v; if (v === 'h') settings.kanaGroups = settings.kanaGroups.filter(g => g !== 'ext'); if (!settings.kanaGroups.length) settings.kanaGroups = ['basic']; saveSettings(); render(); },
   kanaGroup(g) { const set = new Set(settings.kanaGroups); if (set.has(g)) { if (set.size > 1) set.delete(g); } else set.add(g); settings.kanaGroups = KANA_GROUPS.map(x => x[0]).filter(x => set.has(x)); saveSettings(); render(); },
   kanaQ(q) { S.kanaQ = q; render(); },
@@ -301,7 +301,7 @@ const App = {
   placeQuit() { if (S.place && S.place.stage === 'run' && !confirm('Stop the placement check?')) return; S.place = null; App.go('path'); },
   knote(el) { const k = el.dataset.knote, v = el.value.trim(); if (v) knotes[k] = el.value; else delete knotes[k]; store.set('knotes', knotes); const s2 = el.parentElement.querySelector('.kr-saved'); if (s2) { s2.textContent = 'Saved on this device'; clearTimeout(el._t); el._t = setTimeout(() => { s2.textContent = ''; }, 1500); } },
   exportProgress() {
-    const blob = new Blob([JSON.stringify({ app: 'kotoba-dojo', v: 2, exported: new Date().toISOString(), progress, log: actLog, custom, settings, knotes }, null, 1)], { type: 'application/json' });
+    const blob = new Blob([JSON.stringify({ app: 'kotoba-dojo', v: 3, exported: new Date().toISOString(), progress, log: actLog, custom, settings, knotes, revlog: revLog, lists, kctx: ctxLog(), write: writeStatsSafe(), reading: store.get('reading', {}), shadow: store.get('shadow', {}) }, null, 1)], { type: 'application/json' });
     const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `kotoba-dojo-progress-${today()}.json`; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
   },
   importProgress(file) {
@@ -312,7 +312,11 @@ const App = {
         const d = JSON.parse(fr.result); if (!d || typeof d.progress !== 'object') throw new Error('bad file');
         if (!confirm(`Import ${Object.keys(d.progress).length} studied items? Items in both will keep whichever was studied more recently.`)) return;
         for (const [id, p] of Object.entries(d.progress)) if (!progress[id] || (p.t || 0) > (progress[id].t || 0)) progress[id] = p;
-        for (const [k, e] of Object.entries(d.log || {})) { const c = actLog[k] || {}; actLog[k] = { r: Math.max(c.r || 0, e.r || 0), nv: Math.max(c.nv || 0, e.nv || 0), nk: Math.max(c.nk || 0, e.nk || 0) }; }
+        for (const [k, e] of Object.entries(d.log || {})) { const c = actLog[k] || {}; actLog[k] = Object.assign({}, c, { r: Math.max(c.r || 0, e.r || 0), nv: Math.max(c.nv || 0, e.nv || 0), nk: Math.max(c.nk || 0, e.nk || 0), sec: Math.max(c.sec || 0, e.sec || 0) }); }
+        // v3 backups: review log, lists and the per-skill records (a day or entry already here is kept as it is)
+        if (d.revlog && typeof d.revlog === 'object') { for (const [k, e] of Object.entries(d.revlog)) if (!revLog[k]) revLog[k] = e; store.set('revlog', revLog); }
+        if (d.lists && typeof d.lists === 'object') { for (const n of ['star', 'saved']) for (const id of d.lists[n] || []) if (!lists[n].includes(id)) lists[n].push(id); saveLists(); }
+        for (const key of ['kctx', 'write', 'reading', 'shadow']) if (d[key] && typeof d[key] === 'object') store.set(key, Object.assign({}, d[key], store.get(key, {})));
         if (Array.isArray(d.custom)) for (const c of d.custom) if (!custom.some(x => x[0] === c[0] && x[1] === c[1])) custom.push(c);
         if (d.knotes && typeof d.knotes === 'object') { for (const [k, v] of Object.entries(d.knotes)) if (!knotes[k] && typeof v === 'string') knotes[k] = v; store.set('knotes', knotes); }
         save(); store.set('log', actLog); store.set('custom', custom); rebuild(); toast('Progress imported'); render();

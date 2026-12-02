@@ -147,7 +147,7 @@ const shadowApp = {
   },
   shRate(ok) {
     const H = S.sh, c = shCur(); if (!H || !c) return;
-    shClear(); H.rating[H.i] = ok ? 1 : 0;
+    shClear(); if (H.rating[H.i] == null) skillNote('S', !!ok); H.rating[H.i] = ok ? 1 : 0;
     const st = shStats(), o = st[c.e.au] || { n: 0, ok: 0 }; o.n += ok ? 1 : 0.5; if (ok) o.ok++; o.t = Date.now(); st[c.e.au] = o; store.set('shadow', st);   // "not yet" counts half, so it comes back sooner
     logAct(false, 'vocab'); skillTick('shadow', 3);
     H.i++; H.stage = 'listen'; H.showEn = false; H.micErr = ''; H.hide = !!H.hideAll;

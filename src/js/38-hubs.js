@@ -99,7 +99,7 @@ function vLearn() {
 function vPractice() {
   const due = dueCount(), full = DATA.mode === 'full', ts = todayStop();
   const review = [
-    { ic: 'cards', t: due ? `Review ${fmtN(due)} card${due === 1 ? '' : 's'}` : 'Flashcards', d: due ? 'Due today, timed so you see each one just before you’d forget it' : 'Nothing is due. You can still study new cards', act: "App.go('vocab','cards')", meta: due ? 'Due' : '', primary: due > 0 },
+    { ic: 'cards', t: due ? `Review ${fmtN(due)} card${due === 1 ? '' : 's'}` : 'Review', d: due ? 'Everything due, mixed, oldest first' : 'Nothing is due. See what’s coming up', act: "App.go('review')", meta: due ? 'Due' : '', primary: due > 0 },
     ...(ts && !ts.done ? [{ ic: 'check', t: ts.title.replace('Practice: ', 'Today: '), d: ts.sub, act: ts.act }] : [])
   ];
   const drills = [
@@ -117,8 +117,14 @@ function vPractice() {
     { ic: 'exam', t: 'Mock exam', d: 'Timed, JLPT-style, scored against the real pass marks', act: "App.go('exam')", meta: userLevel() },
     ...(ANKI.decks.length ? [{ ic: 'deck', t: 'Deck quiz', d: 'Test yourself on everything in your Anki decks', act: 'App.dquiz()' }] : [])
   ];
+  const use = [
+    { ic: 'chat', t: 'Chat with Yui', d: 'Hold a conversation at your level, with corrections explained in English', act: "App.go('chat')" },
+    { ic: 'town', t: 'Play: the town', d: 'Talk your way through shops, trains and cafés', act: "App.go('play')" }
+  ];
   return `<h1>Practice</h1><p class="sub">Keep what you’ve learned. Start with what’s due, then drill a skill.</p>
-  ${hubSection('Review', review)}${hubSection('Drills', drills)}${hubSection('Listening and speaking', audio)}${hubSection('Test yourself', exams)}
+  ${(() => { const sec = { review: hubSection('Review', review), drills: hubSection('Drills', drills), audio: hubSection('Listening and speaking', audio), use: hubSection('Use it', use), exams: hubSection('Test yourself', exams) };
+    const order = { talk: ['review', 'use', 'audio', 'drills', 'exams'], jlpt: ['review', 'exams', 'drills', 'audio', 'use'], read: ['review', 'drills', 'audio', 'use', 'exams'] }[settings.focus] || ['review', 'drills', 'audio', 'use', 'exams'];
+    return order.map(k => sec[k]).join(''); })()}
   ${troubleCard()}`;
 }
 

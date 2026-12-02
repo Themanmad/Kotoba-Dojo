@@ -102,9 +102,9 @@ function kDetail(k) {
       <div>${freqBadge(k.freq)}${k.r ? ` <span class="muted" style="font-size:12px">· #${k.r} of the 2,500 most used</span>` : ''}</div></div></div>`;
   const simTab = sim.length ? `<div class="simlist">${sim.map(({ x }) => `<button class="simrow" data-open="k:${esc(x.k)}"><span class="sk jp">${x.k}</span><span class="sm"><b>${esc(x.mean.slice(0, 3).join('; '))}</b><span>${esc(kRead(x))}${x.ex[0] ? ` · e.g. <span class="jp">${esc(x.ex[0].w)}</span> ${esc(x.ex[0].m)}` : ''}</span></span><span class="lvl">${x.lvl}</span></button>`).join('')}</div>
       <p class="note" style="margin-top:6px">Different kanji with a similar meaning. Compare their example words to see how each one is used.</p>` : '';
-  return `<div class="detail force kdet">${head}
+  return `<div class="detail force kdet">${head}${DATA.mode === 'full' ? kSkillStrip(k) : ''}
     ${kTabs(k, [['read', 'Readings & words', kReadings(k)], ['mem', 'Remember it', `${artStrip(k.k)}${kpdCard(k)}${kBuild(k)}${kRemember(k)}`], ['write', 'Writing', `<div class="frames kfr" data-frames="${esc(k.k)}"></div><p class="note">Stroke by stroke. Tap the big kanji at the top to watch it being written.</p>${DATA.mode === 'full' ? `<button class="btn wr-open" onclick="App.writeKanji('${esc(k.k)}')">✍ Practise writing it</button>` : ''}`], ['sim', 'Similar meaning', simTab]])}
-    <div class="mini">${p ? `Your record: ${p.c} right · ${p.w} wrong · next review ${p.d > Date.now() ? 'in ' + fmtIv(p.d - Date.now()) : 'due now'}` : 'Not studied yet'}${DATA.mode === 'full' ? ' · Stroke order: KanjiVG' : ''}</div>
+    <div class="mini d-foot"><span>${p ? `Meaning: ${p.c} right · ${p.w} wrong · next review ${p.d > Date.now() ? 'in ' + fmtIv(p.d - Date.now()) : 'due now'}` : 'Not studied yet'}${DATA.mode === 'full' ? ' · Stroke order: KanjiVG' : ''}</span>${starBtn(k)}</div>
   </div>`;
 }
 

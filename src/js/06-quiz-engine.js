@@ -11,6 +11,7 @@ function distract(item, pool, key, same, n = 3) {
 }
 function makeQ(kind, item, dir) {
   if (dir === 'type' && (kind === 'vocab' || kind === 'kanji')) return makeTypeQ(kind, item);
+  if (kind === 'kanji' && (dir === 'k2on' || dir === 'k2kun' || dir === 'kctx')) { const q = kSkillQ(item, dir); if (q) return q; dir = 'k2m'; }
   if (kind === 'kana') return makeKanaQ(item, dir);
   if (kind === 'grammar') return makeGrammarQ(item, dir);
   if (kind === 'vocab') {
@@ -60,7 +61,8 @@ function makeQ(kind, item, dir) {
   }
   if (dir === 'k2r') {
     const opts = shuffle([item, ...distract(item, pool, kRead, () => true)]);
-    return { item, dir, jp: false, say, au, hint: 'Which readings belong to this kanji?', prompt: `<div class="pkanji jp">${item.k}</div>`, meta, grid: false, opts: opts.map(x => ({ html: `<span class="jp">${esc(kRead(x))}</span>`, ok: x === item })) };
+    // the answer is the kanji's readings, so it counts for its reading card, not its meaning card
+    return { item, recItem: kReadItem(item, item.on.length ? 'on' : 'kun'), dir, jp: false, say, au, hint: 'Which readings belong to this kanji?', prompt: `<div class="pkanji jp">${item.k}</div>`, meta, grid: false, opts: opts.map(x => ({ html: `<span class="jp">${esc(kRead(x))}</span>`, ok: x === item })) };
   }
   const opts = shuffle([item, ...lookDistract(item, pool, x => x.m)]);
   return { item, dir, jp: false, say, au, hint: 'What does this kanji mean?', prompt: `<div class="pkanji jp">${item.k}</div>`, meta, grid: false, opts: opts.map(x => ({ html: esc(x.m), ok: x === item })) };
@@ -114,7 +116,8 @@ function nextQ() {
   if (s.idx >= list.length) { s.done = true; render(); window.scrollTo(0, 0); return; }
   item = list[s.idx];
   let dir = s.dir;
-  if (dir === 'mix') dir = pick(s.kind === 'vocab' ? ['jp2en', 'en2jp', ...(picAsk(item) ? ['p2w'] : []), ...(item.au ? ['hear'] : [])] : s.kind === 'grammar' ? ['gfill', 'gfill', 'g2m', 'm2g'] : s.kind === 'kana' ? ['k2r', 'r2k', 'pair'] : ['k2m', 'm2k', 'k2r', ...(item.pic && settings.pics ? ['p2k'] : [])]);
+  if (dir === 'kread') dir = pick([...(item.on.length ? ['k2on'] : []), ...(item.kun.length ? ['k2kun'] : []), 'kctx']);
+  if (dir === 'mix') dir = pick(s.kind === 'vocab' ? ['jp2en', 'en2jp', ...(picAsk(item) ? ['p2w'] : []), ...(item.au ? ['hear'] : [])] : s.kind === 'grammar' ? ['gfill', 'gfill', 'g2m', 'm2g'] : s.kind === 'kana' ? ['k2r', 'r2k', 'pair'] : ['k2m', 'm2k', ...(item.on.length ? ['k2on'] : []), ...(item.kun.length ? ['k2kun'] : []), ...(item.pic && settings.pics ? ['p2k'] : [])]);
   s.q = makeQ(s.kind, item, dir); s.answered = false; s.chosen = -1; s.undo = null;
   render(); window.scrollTo(0, 0); if (s.q.type) typeFocus();
   if (s.q.autoplay) setTimeout(() => { if (S.session === s && !s.answered) playAudio(s.q.autoplay); }, 250);
@@ -125,8 +128,9 @@ function answer(i) {
   s.answered = true; s.chosen = i; const ok = s.q.opts[i].ok;
   if (s.q.dir === 'hear' || s.q.dir === 'dict') skillTick('listen', 8);
   buzz(ok);
-  { const id = s.q.item.id; s.undo = { prev: progress[id] ? { ...progress[id] } : null, game: { ...game }, streak: s.streak, seen: s.seen, correct: s.correct, hadFirst: !!(s.first && s.first.has(id)), firstVal: s.first && s.first.get(id), retries: s.retries ? s.retries.get(id) || 0 : 0, deckLen: s.deck ? s.deck.length : 0, resLen: s.results ? s.results.length : 0 }; }
-  rec(s.q.item, ok);
+  { const id = s.q.item.id, pid = (s.q.recItem || s.q.item).id; s.undo = { pid, rl: revLog[today()] ? JSON.parse(JSON.stringify(revLog[today()])) : null, ctx: s.q.ctxKey ? Object.assign({}, ctxLog()[s.q.ctxKey] || null) : null, prev: progress[pid] ? { ...progress[pid] } : null, game: { ...game }, streak: s.streak, seen: s.seen, correct: s.correct, hadFirst: !!(s.first && s.first.has(id)), firstVal: s.first && s.first.get(id), retries: s.retries ? s.retries.get(id) || 0 : 0, deckLen: s.deck ? s.deck.length : 0, resLen: s.results ? s.results.length : 0 }; }
+  if (s.q.dir === 'hear' || s.q.dir === 'dict') skillNote('L', ok); else if (s.q.dir === 'kctx') skillNote('X', ok);
+  if (s.q.recFn) { s.q.recFn(ok); logAct(false, s.q.item.kind); gameAnswer(ok); } else rec(s.q.recItem || s.q.item, ok);
   // a correct answer plays the native recording of the word (tests & quizzes; not the mock exam)
   const sayNow = ok && settings.playOnCorrect && s.q.au;
   if (sayNow) playAudio(s.q.au);
@@ -148,8 +152,15 @@ function cardQueue(kind, cram, custom) {
   const now = Date.now();
   const due = pool.filter(x => isDue(x.id, now)).sort((a, b) => progress[a.id].d - progress[b.id].d);
   const left = newLeft(kind);
-  const fresh = (custom || kind === 'kana' ? pool.filter(x => !progress[x.id]) : pool.filter(x => !progress[x.id]).sort((a, b) => (deckRk(a) - deckRk(b)) || b.freq - a.freq || (a.r || 0) - (b.r || 0))).slice(0, left);
-  return due.concat(fresh);
+  let fresh = (custom || kind === 'kana' ? pool.filter(x => !progress[x.id]) : pool.filter(x => !progress[x.id]).sort((a, b) => (deckRk(a) - deckRk(b)) || b.freq - a.freq || (a.r || 0) - (b.r || 0)));
+  if (kind === 'kanji' && !custom) {
+    // a kanji's readings get their own cards once its meaning has settled (an interval of 3+ days)
+    const rd = s => pool.filter(k => s === 'on' ? k.on.length : k.kun.length).map(k => kReadItem(k, s));
+    const reads = [...rd('on'), ...rd('kun')];
+    due.push(...reads.filter(x => isDue(x.id, now)).sort((a, b) => progress[a.id].d - progress[b.id].d));
+    fresh = reads.filter(x => !progress[x.id] && progress['k:' + x.k] && box(progress['k:' + x.k]) >= 2).concat(fresh);
+  }
+  return due.concat(fresh.slice(0, left));
 }
 function startCards(kind, cram, custom) {
   const queue = cardQueue(kind, cram, custom);
@@ -164,7 +175,7 @@ function rate(g) {
   const item = s.queue[s.idx], day = today();
   buzz(g > 0); store.set('swipeTip', store.get('swipeTip', 0) + 1);
   // remember everything this rating changes, so "Back" can undo it exactly
-  const h = { idx: s.idx, id: item.id, g, day, prev: progress[item.id] ? { ...progress[item.id] } : null, log: actLog[day] ? { ...actLog[day] } : null, inserted: -1 };
+  const h = { idx: s.idx, id: item.id, g, day, prev: progress[item.id] ? { ...progress[item.id] } : null, log: actLog[day] ? { ...actLog[day] } : null, rl: revLog[day] ? JSON.parse(JSON.stringify(revLog[day])) : null, inserted: -1 };
   schedule(item, g); s.counts[g]++;
   if (g === 0) { h.inserted = Math.min(s.queue.length, s.idx + 4); s.queue.splice(h.inserted, 0, item); }
   s.hist.push(h);
@@ -180,6 +191,7 @@ function back() {
   const h = s.hist.pop();
   if (h.prev) progress[h.id] = h.prev; else delete progress[h.id];
   if (h.log) actLog[h.day] = h.log; else delete actLog[h.day];
+  if (h.rl) revLog[h.day] = h.rl; else delete revLog[h.day]; store.set('revlog', revLog);
   save(); store.set('log', actLog);
   if (h.inserted >= 0) s.queue.splice(h.inserted, 1);
   s.counts[h.g]--; s.idx = h.idx; s.flipped = true; s.done = false;
@@ -192,18 +204,18 @@ function renderCards() {
     return `<div class="card score"><div class="muted">Session complete</div><div class="big">お疲れ様!</div><div>${s.total} card${s.total === 1 ? '' : 's'} · ${g + e} good/easy · ${h} hard · ${a} again</div></div>
     <button class="btn" onclick="App.cardsMore()">Check for more</button>${s.hist.length ? `<button class="btn sec" onclick="App.back()">‹ Back to last card</button>` : ''}<button class="btn line" onclick="App.endSession()">Done</button>`;
   }
-  const item = s.queue[s.idx], vocab = s.kind === 'vocab';
+  const item = s.queue[s.idx], kind = item.kind || s.kind, vocab = kind === 'vocab';
   const frontJp = !vocab || settings.cardFront === 'jp';
   const front = vocab ? (frontJp ? `<div class="pword jp">${ruby(item.f)}</div>${settings.romaji ? `<div class="proma">${esc(toRomaji(item.r))}</div>` : ''}` : `${hasPic(item) ? `<div class="ppic">${wordPic(item, 'xl')}</div>` : ''}<div class="pmean">${esc(item.m)}</div>`)
-    : s.kind === 'grammar' ? gCardFront(item) : s.kind === 'kana' ? `<div class="pkanji jp">${esc(item.ch)}</div>` : `<div class="pkanji jp">${item.k}</div>`;
+    : kind === 'grammar' ? gCardFront(item) : kind === 'kana' ? `<div class="pkanji jp">${esc(item.ch)}</div>` : kind === 'kread' ? kreadFront(item) : `<div class="pkanji jp">${item.k}</div>`;
   const remaining = s.queue.length - s.idx;
   const head = `<div class="qtop"><span class="qnav"><button class="ghost" onclick="App.endSession()">✕ End</button>${s.hist.length ? `<button class="ghost backbtn" onclick="App.back()" title="Previous card (undo its rating)">‹ Back</button>` : ''}</span><span>${remaining} left · ${progress[item.id] ? (isDue(item.id) ? 'review' : 'again') : '<b style="color:var(--accent)">new</b>'}</span></div>
     <div class="qbar"><i style="width:${(s.idx / s.queue.length) * 100}%"></i></div>`;
-  if (!s.flipped) return `${head}<div class="card fcard" onclick="App.flip()"><span class="side">${vocab ? (frontJp ? 'Word' : 'Meaning') : s.kind === 'grammar' ? 'Grammar' : s.kind === 'kana' ? 'Kana' : 'Kanji'}</span>${front}<div class="pmeta"><span class="tag lv">${lvName(item.lvl)}</span>${s.kind === 'grammar' || s.kind === 'kana' ? '' : freqBadge(item.freq)}</div> ${frontJp && vocab ? sayBtn(item.au, 'say') : ''}</div>
-    <p class="hint">${vocab ? (frontJp ? 'Recall the meaning (and reading).' : 'Recall the Japanese word.') : s.kind === 'grammar' ? (gRev() ? 'Recall the Japanese pattern, and how you’d say the example.' : 'Recall what it means and how it\'s formed.') : s.kind === 'kana' ? 'Say the sound out loud, then check.' : 'Recall the meaning and readings.'}</p>
+  if (!s.flipped) return `${head}<div class="card fcard" onclick="App.flip()"><span class="side">${vocab ? (frontJp ? 'Word' : 'Meaning') : kind === 'grammar' ? 'Grammar' : kind === 'kana' ? 'Kana' : kind === 'kread' ? 'Kanji reading' : 'Kanji'}</span>${front}<div class="pmeta"><span class="tag lv">${lvName(item.lvl)}</span>${kind === 'grammar' || kind === 'kana' ? '' : freqBadge(item.freq)}</div> ${frontJp && vocab ? sayBtn(item.au, 'say') : ''}</div>
+    <p class="hint">${vocab ? (frontJp ? 'Recall the meaning (and reading).' : 'Recall the Japanese word.') : kind === 'grammar' ? (gRev() ? 'Recall the Japanese pattern, and how you’d say the example.' : 'Recall what it means and how it\'s formed.') : kind === 'kana' ? 'Say the sound out loud, then check.' : kind === 'kread' ? `Say its ${item.sk === 'on' ? 'on’yomi' : 'kun’yomi'} out loud, then check.` : 'Recall the meaning.'}</p>
     <button class="btn" onclick="App.flip()">Show answer</button>`;
   const lab = g => fmtIv(schedule(item, g, true));
-  return `${head}<div class="card">${detail(item)}</div>
+  return `${head}<div class="card">${kind === 'kread' ? kreadBack(item) : detail(item)}</div>
   <div class="rates">
     <button class="rate again" onclick="App.rate(0)">Again<small>${lab(0)}</small></button>
     <button class="rate" onclick="App.rate(1)">Hard<small>${lab(1)}</small></button>

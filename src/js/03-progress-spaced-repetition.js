@@ -13,11 +13,11 @@ function box(p) { if (p.b !== undefined) return p.b; return p.c >= 3 && p.c >= p
 function status(id) { const p = progress[id]; if (!p) return 'new'; return box(p) >= KNOWN_BOX ? 'known' : 'learning'; }
 const isDue = (id, now = Date.now()) => { const p = progress[id]; return !!p && (p.d || 0) <= now; };
 /** r = reviews today; nv / nk = new flashcards introduced today (words / kanji). */
-function logAct(newCard, kind) { const d = today(); const e = actLog[d] || { r: 0 }; e.r = (e.r || 0) + 1; if (newCard) { const k = kind === 'kanji' ? 'nk' : kind === 'grammar' ? 'ng' : kind === 'kana' ? 'na' : 'nv'; e[k] = (e[k] || 0) + 1; } actLog[d] = e; store.set('log', actLog); }
+function logAct(newCard, kind) { const d = today(); const e = actLog[d] || { r: 0 }; e.r = (e.r || 0) + 1; if (newCard) { const k = kind === 'kanji' || kind === 'kread' ? 'nk' : kind === 'grammar' ? 'ng' : kind === 'kana' ? 'na' : 'nv'; e[k] = (e[k] || 0) + 1; } actLog[d] = e; store.set('log', actLog); }
 const todayLog = () => actLog[today()] || { r: 0 };
 const dayFlag = k => { const d = today(), f = store.get('dayflags', {}); if (f.d !== d) { f.d = d; f.v = {}; } f.v[k] = 1; store.set('dayflags', f); };
 const flagged = k => { const f = store.get('dayflags', {}); return f.d === today() && !!(f.v || {})[k]; };
-const newLeft = kind => Math.max(0, settings.newPerDay - (todayLog()[kind === 'kanji' ? 'nk' : kind === 'grammar' ? 'ng' : kind === 'kana' ? 'na' : 'nv'] || 0));
+const newLeft = kind => Math.max(0, settings.newPerDay - (todayLog()[kind === 'kanji' || kind === 'kread' ? 'nk' : kind === 'grammar' ? 'ng' : kind === 'kana' ? 'na' : 'nv'] || 0));
 function streak() {
   let n = 0; const d = new Date();
   if (!actLog[today()]) d.setDate(d.getDate() - 1);
@@ -87,11 +87,35 @@ function fApply(p, G, now) {
   p.b = G === 1 ? Math.min(boxOfDays(o.s), Math.max(0, box(p) - 2)) : boxOfDays(o.days);
   return p.d;
 }
+/* ---------- review log ----------
+   One entry a day. n / ok: answers on cards that were due (that is true retention: recall at the
+   moment the schedule asked for it). a / ao: every answer on a card already being learned.
+   nl: cards seen for the first time. v k r g a: due reviews by kind (words, kanji, kanji readings,
+   grammar, kana) as [answers, right]. Feeds Review and Progress. */
+let revLog = store.get('revlog', {});
+const RK = { vocab: 'v', kanji: 'k', kread: 'r', grammar: 'g', kana: 'a' };
+function revNote(item, p0, ok, now) {
+  const e = revLog[today()] || (revLog[today()] = { n: 0, ok: 0, a: 0, ao: 0, nl: 0 });
+  if (!p0) e.nl++;
+  else {
+    e.a++; if (ok) e.ao++;
+    // due, and not a re-try minutes after a miss in the same sitting
+    if ((p0.d || 0) <= now && now - (p0.t || 0) >= 3600e3) { e.n++; if (ok) e.ok++; const k = RK[item.kind] || 'v', t = e[k] || (e[k] = [0, 0]); t[0]++; if (ok) t[1]++; }
+  }
+  store.set('revlog', revLog);
+}
+/** skills outside the flashcards: L listening, R reading questions, S shadowing, X kanji in context, as [answers, right] a day */
+function skillNote(key, ok) {
+  const e = revLog[today()] || (revLog[today()] = { n: 0, ok: 0, a: 0, ao: 0, nl: 0 }), t = e[key] || (e[key] = [0, 0]);
+  t[0]++; if (ok) t[1]++; store.set('revlog', revLog);
+}
+/** a known card that is forgotten is a lapse: counted, and dated so Review can offer it again */
+const noteLapse = (p, p0, ok, now) => { if (!ok && p0 && box(p0) >= KNOWN_BOX) { p.lp = (p.lp || 0) + 1; p.lx = now; } };
 /** Quiz / test answers. Correct answers only advance the schedule when the item is due (or new). */
 function rec(item, ok) {
   const now = Date.now(), isNew = !progress[item.id];
-  const p = progress[item.id] || { c: 0, w: 0, b: 0, d: 0 };
-  p.b = box(p); p.l = item.lvl;
+  const p = progress[item.id] || { c: 0, w: 0, b: 0, d: 0 }, p0 = isNew ? null : { ...p };
+  p.b = box(p); p.l = item.lvl; revNote(item, p0, ok, now); noteLapse(p, p0, ok, now);
   if (ok) { p.c++; if (isNew || now >= (p.d || 0)) fApply(p, 3, now); }
   else { p.w++; fApply(p, 1, now); p.d = now + 10 * 60e3; }
   p.t = now; progress[item.id] = p; save(); logAct(false, item.kind);
@@ -103,6 +127,7 @@ function schedule(item, g, dry) {
   if (dry) { const o = fPreview(fState(p0), now)[G]; return G === 1 ? 60e3 : o.days * DAY; }
   const p = Object.assign({ c: 0, w: 0, b: 0, d: 0 }, p0 || {}); p.b = p0 ? box(p0) : 0;
   if (G === 1) p.w++; else p.c++;
+  revNote(item, p0 || null, G > 1, now); noteLapse(p, p0, G > 1, now);
   fApply(p, G, now); if (G === 1) p.d = now + 60e3;
   p.t = now; p.l = item.lvl; progress[item.id] = p; save(); logAct(!p0, item.kind);
   if (!schedule.silent) gameAnswer(g >= 1);
