@@ -31,3 +31,14 @@ test('picks short, licensed, translated sentences and skips ambiguous words', ()
   assert.ok(!r.chotto && !r.wakaru, 'ambiguous words are skipped');
   assert.ok(r['chotto-matte'], 'but the longer expression still matches');
 });
+
+test('expressions that must stand alone, and question-only ones', () => {
+  const S = (id, text) => ({ id, text, en: 'x', au: au('CC BY-NC 4.0', 'a' + id) });
+  const r = pickListening(EXPR, [S(1, 'ほんとに私のこと好きなの？'), S(2, 'ほんと？すごいね。'), S(3, 'そんな暗いところで何してるの？'), S(4, 'ところで、明日暇？'),
+    S(5, '眠そうだね。'), S(6, '久しぶりに運動した。'), S(7, '久しぶり！元気？'), S(8, 'お風呂空いてるよ。'), S(9, '今週末空いてる？')]);
+  assert.deepEqual(r.honto.map(c => c.t), [2]);
+  assert.deepEqual(r.tokorode.map(c => c.t), [4]);
+  assert.ok(!r['souda-ne']);
+  assert.deepEqual(r.hisashiburi.map(c => c.t), [7]);
+  assert.deepEqual(r.aiteru.map(c => c.t), [9]);
+});
