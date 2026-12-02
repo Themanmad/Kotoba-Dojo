@@ -11,7 +11,8 @@ test('cores and licences', () => {
   assert.equal(coreOf(by('kana-to-omotte')), 'うかなと思って');
   assert.equal(coreOf(by('e-sounano')), 'えそうなの');
   assert.ok(licOk('CC BY 4.0') && licOk('CC BY-SA 4.0'));
-  assert.ok(!licOk('CC BY-NC 4.0') && !licOk('CC BY-NC-ND 3.0') && !licOk('') && !licOk('\\N'));
+  assert.ok(licOk('CC BY-NC 4.0') && !licOk('CC BY-NC 4.0', true));
+  assert.ok(!licOk('CC BY-NC-ND 3.0') && !licOk('CC BY-ND 4.0') && !licOk('') && !licOk('\\N'));
 });
 
 test('picks short, licensed, translated sentences and skips ambiguous words', () => {
@@ -24,7 +25,8 @@ test('picks short, licensed, translated sentences and skips ambiguous words', ()
     { id: 6, text: 'わかる、その気持ち。', en: 'I get that feeling.', au: au('CC BY 4.0', 'a6') }
   ];
   const r = pickListening(EXPR, s);
-  assert.equal(r['e-sounano'].length, 1); assert.equal(r['e-sounano'][0].a, 'a1');
+  assert.equal(r['e-sounano'][0].a, 'a2', 'shortest licensed sentence first'); assert.equal(r['e-sounano'].length, 2);
+  assert.equal(pickListening(EXPR, s, { commercialOnly: true })['e-sounano'].length, 1);
   assert.equal(r['onaka-suita'][0].lic, 'CC BY-SA 4.0');
   assert.ok(!r.chotto && !r.wakaru, 'ambiguous words are skipped');
   assert.ok(r['chotto-matte'], 'but the longer expression still matches');

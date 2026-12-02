@@ -1118,7 +1118,7 @@ async function main() {
   }
   /* ---- 6a. recorded sentences for the Everyday expressions (CC BY / CC BY-SA recordings only) */
   let exListen = {};
-  if (USE_TATOEBA && [...SAUD.values()].some(r => licOk(r.l))) {
+  if (USE_TATOEBA && [...SAUD.values()].some(r => licOk(r.l, COMMERCIAL_ONLY))) {
     try {
       log('Expression listening (Tatoeba)');
       const sj = await getSource('tatoeba-jpn', SOURCES.tatoeba.jpn, { required: false });
@@ -1127,10 +1127,10 @@ async function main() {
       if (sj && se && sl) {
         const link = new Map(), sents = [];
         await eachLine(plainTextFile(sl.file), l => { const [a, b] = l.split('\t'); if (a && b && !link.has(a)) link.set(a, b); });
-        await eachLine(plainTextFile(sj.file), l => { const [id, , text] = l.split('\t'); const r = SAUD.get(id); if (text && r && licOk(r.l) && link.has(id) && text.length <= 40) sents.push({ id, text, en: '', au: r }); });
+        await eachLine(plainTextFile(sj.file), l => { const [id, , text] = l.split('\t'); const r = SAUD.get(id); if (text && r && licOk(r.l, COMMERCIAL_ONLY) && link.has(id) && text.length <= 40) sents.push({ id, text, en: '', au: r }); });
         const want = new Map(sents.map(x => [link.get(x.id), x]));
         await eachLine(plainTextFile(se.file), l => { const [id, , text] = l.split('\t'); const x = want.get(id); if (x && text) x.en = text; });
-        exListen = pickListening(loadExpressions(path.join(path.dirname(fileURLToPath(import.meta.url)), 'src/js/46-expr-data.js')), sents);
+        exListen = pickListening(loadExpressions(path.join(path.dirname(fileURLToPath(import.meta.url)), 'src/js/46-expr-data.js')), sents, { commercialOnly: COMMERCIAL_ONLY });
         log(`  ${Object.keys(exListen).length} expressions with recorded sentences (${sents.length} licensed candidates)`);
       }
     } catch (e) { warn('expression listening: ' + e.message); exListen = {}; }
