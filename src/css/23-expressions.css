@@ -91,3 +91,8 @@
 .xfr-ex details>div{display:grid;gap:2px;margin-top:6px}.xfr-ex details>div .jp{font-size:17px;line-height:1.9}.xfr-ex small{color:var(--muted)}
 /* chat */
 .xinfo{font-size:12.5px;padding:4px 6px}
+/* listening */
+.xlis{display:grid;justify-items:center;gap:6px;text-align:center;margin:6px 0 14px}
+.xlis .say.big{position:static;width:64px;height:64px;font-size:26px}
+.xlis .jp{font-size:18px;line-height:1.9}.xlis .en{font-size:14px;color:var(--muted)}
+.xd .ex{margin-top:6px}

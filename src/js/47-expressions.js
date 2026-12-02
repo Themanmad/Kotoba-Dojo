@@ -24,6 +24,24 @@ function exprItem(id) {
   const x = exMap()[id.slice(3)]; if (!x) return null;
   return (EXI[id] = { id, kind: 'expr', use: id[1] === 'p', x, lvl: x.lv, w: plain(x.f), f: x.f, r: x.r, m: x.nat });
 }
+const exChecked = id => typeof EXPR_CHECKED !== 'undefined' && EXPR_CHECKED[id];
+const EX_REPO = 'https://github.com/Themanmad/Kotoba-Dojo';
+/** a pre-filled GitHub issue for one expression (nothing about the learner is included) */
+const exReportUrl = x => `${EX_REPO}/issues/new?${new URLSearchParams({ title: `Expression: ${plain(x.f)} (${x.id})`, labels: 'expressions', body: `Expression: ${plain(x.f)} (${x.r})\nId: ${x.id}\nShown as: ${x.nat}\n\nWhat’s wrong or unnatural?\n\n\nWhat would a native speaker say instead (if anything)?\n\n` })}`;
+/* recorded sentences that contain an expression (Tatoeba, CC BY / CC BY-SA recordings), built with the data */
+let EXL = null, exlLoading = false;
+function exListen() {
+  if (EXL || exlLoading || DATA.mode !== 'full') return EXL;
+  exlLoading = true;
+  fetch('data/expr-listen.json').then(r => r.ok ? r.json() : {}).catch(() => ({})).then(d => {
+    EXL = d || {}; exlLoading = false;
+    if (S.view === 'expr' && !S.session) render();
+    const top = sheetStack[sheetStack.length - 1]; if (top && /^x[rp]:/.test(top.id)) renderSheet();
+  });
+  return null;
+}
+const exClips = id => (EXL && EXL[id]) || [];
+const exClipHtml = c => `<div class="ex"><div style="flex:1"><div class="jp">${ruby(c.j, true)}</div><div class="en">${esc(c.e)}</div><a class="src" href="https://tatoeba.org/en/sentences/show/${encodeURIComponent(c.t)}" target="_blank" rel="noopener">Tatoeba #${esc(c.t)}</a><span class="src"> · 🎙 <a class="src" href="${esc(c.al || 'https://tatoeba.org/en/user/profile/' + encodeURIComponent(c.by || ''))}" target="_blank" rel="noopener">${esc(c.by || 'Tatoeba')}</a>, ${esc(c.lic || '')}</span></div>${sayBtn('s' + c.a)}</div>`;
 const exCore = x => plain(x.f).replace(/[〜？！…。、（）()]/g, '').trim();
 const hasExprCards = () => { for (const k in progress) if (k[0] === 'x' && k[2] === ':') return true; return false; };
 const exStatus = id => { const r = status('xr:' + id), p = status('xp:' + id); return p === 'known' ? 'known' : r === 'new' ? 'new' : 'learning'; };
@@ -45,6 +63,7 @@ function exWords(x) {
   return out.slice(0, 5);
 }
 function exprDetail(item) {
+  exListen();
   const x = item.x, alts = x.alt.map(a => exMap()[a]).filter(Boolean), words = exWords(x), lesson = EXPR_LESSONS.find(l => l.ex.includes(x.id));
   const row = (k, v) => v ? `<div class="xrow"><b>${k}</b><span>${esc(v)}</span></div>` : '';
   return `<div class="detail force xd">
@@ -57,12 +76,13 @@ function exprDetail(item) {
     <div class="mini">In a conversation</div><div class="xdlg" id="xdlg-${esc(x.id)}">${x.dlg.map(d => `<div class="xl"><b>${esc(d[0])}</b><div><span class="jp">${ruby(d[1], true)}</span><small>${esc(d[2])}</small></div></div>`).join('')}
       <button class="ghost xen-t" onclick="this.parentElement.classList.toggle('en-on');this.textContent=this.parentElement.classList.contains('en-on')?'Hide English':'Show English'">Show English</button></div>
     ${x.tb && plain(x.tb) !== plain(x.f) ? `<div class="us-sec"><div class="us-h">What textbooks often teach</div><p class="xtb"><span class="jp">${ruby(x.tb, true)}</span>. ${x.reg >= 3 ? 'That’s the polite version; between friends this expression sounds more natural.' : x.reg === 0 ? 'This expression is the more respectful choice with bosses and customers.' : 'This expression is closer to what people actually say here.'}</p></div>` : ''}
+    ${exClips(x.id).length ? `<div class="mini">Hear it in real sentences</div>${exClips(x.id).map(exClipHtml).join('')}<p class="xsrc">Recorded by Tatoeba volunteers. These sentences contain the expression, but weren’t written for this lesson.</p>` : ''}
     ${x.mk ? `<div class="us-sec us-note"><div class="us-h">Watch out</div><p>${esc(x.mk)}</p></div>` : ''}
     ${x.pr ? `<div class="us-sec"><div class="us-h">How it sounds</div><p>${esc(x.pr)}</p></div>` : ''}
     ${alts.length ? `<div class="mini">Similar, but different</div><div class="xalts">${alts.map(a => `<button class="xalt" data-open="xr:${esc(a.id)}"><span class="jp">${ruby(a.f, true)}</span>${regPill(a.reg)}<small>${esc(a.nat)}</small></button>`).join('')}</div>` : ''}
     ${words.length ? `<div class="mini">Words in it</div><div class="xalts">${words.map(w => `<button class="xalt" data-open="${esc(w.id)}"><span class="jp">${ruby(w.f || w.w, true)}</span><small>${esc(String(w.m || '').split(/[;,]/)[0])}</small></button>`).join('')}</div>` : ''}
     <div class="btnrow">${status('xr:' + x.id) === 'new' ? `<button class="btn" onclick="App.exSave('${esc(x.id)}',this)">Add to my reviews</button>` : `<button class="btn" disabled>In your reviews</button>`}${starBtn({ id: 'xr:' + x.id })}${lesson && !(S.view === 'expr' && S.ex && S.ex.lesson === lesson.id) ? `<button class="btn line" onclick="App.exLesson('${lesson.id}')">Lesson: ${esc(lesson.t)}</button>` : ''}</div>
-    <p class="xsrc">Written for Kotoba Dojo. Not yet checked by a native speaker, and there’s no audio recording yet. Spotted something off? Tell us on GitHub.</p>
+    <p class="xsrc">${exChecked(x.id) ? `✓ Written for Kotoba Dojo and checked by a native speaker (${esc(exChecked(x.id))}).` : 'Written for Kotoba Dojo. Not yet checked by a native speaker.'} The dialogue has no recording${exClips(x.id).length ? ', but the sentences above do' : ''}. <a href="${esc(exReportUrl(x))}" target="_blank" rel="noopener">Report a problem with this expression</a> (opens GitHub).</p>
   </div>`;
 }
 /* ---------- flashcards ---------- */
@@ -139,7 +159,9 @@ function vExpr() {
   if (st.lesson) return exLessonView(EXPR_LESSONS.find(l => l.id === st.lesson));
   const tabs = [['lessons', 'Situations'], ['all', 'All'], ['compare', 'Compare'], ['frames', 'Frames']];
   const body = st.tab === 'all' ? exAllView() : st.tab === 'compare' ? exCompareView() : st.tab === 'frames' ? exFramesView() : exLessonsView();
-  return `<h1>Everyday expressions</h1><p class="sub">What people actually say, and who you can say it to. ${EXPR.length} expressions in ${EXPR_LESSONS.length} situations, from polite to slang.</p>
+  exListen();
+  const nChk = EXPR.filter(x => exChecked(x.id)).length;
+  return `<h1>Everyday expressions</h1><p class="sub">What people actually say, and who you can say it to. ${EXPR.length} expressions in ${EXPR_LESSONS.length} situations, from polite to slang. ${nChk ? `${nChk} checked by a native speaker so far.` : 'Not yet checked by a native speaker.'}</p>
   <div class="seg ltabs xtabs" role="tablist">${tabs.map(([v, l]) => `<button role="tab" aria-selected="${v === st.tab}" class="${v === st.tab ? 'on' : ''}" onclick="App.exTab('${v}')">${l}</button>`).join('')}</div>
   ${body}`;
 }
@@ -159,9 +181,28 @@ function exLessonView(l) {
   <div class="list">${xs.map(exRow).join('')}</div>
   <section class="card xprac" id="xprac"><h2>What would you say?</h2><p class="muted">Pick the reply that fits. Some answers are correct Japanese but wrong for the situation; the feedback says when they would fit.</p>
     ${qs.map((q, i) => exQuestion(l.id, q, i, st.ans[l.id + ':' + i])).join('')}</section>
-  <p class="xsrc">Situations, dialogues and feedback were written for Kotoba Dojo and haven’t been checked by a native speaker yet. There are no recordings for these lines, so there’s no listening practice here yet.</p>`;
+  ${exListenCard(l)}
+  <p class="xsrc">Situations, dialogues and feedback were written for Kotoba Dojo${l.ex.every(exChecked) ? ' and checked by a native speaker' : '; not all of them have been checked by a native speaker yet'}. ${exListenable(l).length >= 2 ? 'The listening sentences are real recordings from Tatoeba.' : 'There aren’t enough licensed recordings for a listening exercise in this situation yet.'}</p>`;
 }
 const EX_VERDICT = [['bad', 'Doesn’t work here'], ['meh', 'Correct Japanese, but not right here'], ['ok', 'Natural here']];
+/* ---------- listening: hear a recorded sentence, pick the expression in it ---------- */
+const exListenable = l => EXL ? l.ex.filter(id => exClips(id).length) : [];
+function exListenCard(l) {
+  const ids = exListenable(l); if (ids.length < 2) return '';
+  const st = exS(); let q = st.lq && st.lq.lid === l.id ? st.lq : null;
+  if (!q) { q = st.lq = exListenNew(l, ids); }
+  const done = q.chosen != null, right = done && q.opts[q.chosen] === q.id;
+  return `<section class="card xprac" id="xlisten"><h2>Listen: which expression is in it?</h2><p class="muted">A real recording. Play it, then pick the expression you heard.</p>
+    <div class="xlis">${sayBtn('s' + q.clip.a, 'say big')}${done ? `<div class="jp">${ruby(q.clip.j, true)}</div><div class="en">${esc(q.clip.e)}</div><span class="src">🎙 ${esc(q.clip.by || 'Tatoeba')}, ${esc(q.clip.lic || '')} · Tatoeba #${esc(q.clip.t)}</span>` : ''}</div>
+    <div class="xq-o">${q.opts.map((id, k) => { const x = exMap()[id], cls = done ? (id === q.id ? ' ok' : k === q.chosen ? ' bad' : '') : ''; return `<button class="xopt${cls}" ${done ? 'disabled' : `onclick="App.exLAns(${k})"`}><span class="jp">${ruby(x.f, true)}</span>${done && id === q.id ? `<small><b>${right ? 'Yes.' : 'This one.'}</b> ${esc(x.nat)}</small>` : ''}</button>`; }).join('')}</div>
+    ${done ? `<div class="btnrow"><button class="btn sec" onclick="App.exLNext()">Another sentence</button></div>` : ''}</section>`;
+}
+function exListenNew(l, ids) {
+  const id = pick(ids), clip = pick(exClips(id));
+  const heard = plain(clip.j).replace(/[〜？！…。、（）()?!\s]/g, '');
+  const others = shuffle(l.ex.filter(x => x !== id && !heard.includes(exCore(exMap()[x])))).slice(0, 3);   // never offer a second right answer
+  return { lid: l.id, id, clip, opts: shuffle([id, ...others]), chosen: null };
+}
 function exQuestion(lid, q, i, chosen) {
   const done = chosen != null;
   return `<div class="xq"><p class="xq-c">${esc(q.ctx)}</p>${q.line ? `<div class="xq-l"><b class="jp">${ruby(q.line[0], true)}</b><span class="jp">${ruby(q.line[1])}</span></div>` : ''}
@@ -208,6 +249,8 @@ Object.assign(App, {
     const q = (EXPR_PRACTICE[lid] || [])[i]; if (!q) return;
     st.ans[key] = k; skillNote('E', q.opts[k][1] === 2); render();
   },
+  exLAns(k) { const q = exS().lq; if (!q || q.chosen != null) return; q.chosen = k; skillNote('L', q.opts[k] === q.id); render(); },
+  exLNext() { const st = exS(), l = EXPR_LESSONS.find(x => x.id === st.lesson); st.lq = l ? exListenNew(l, exListenable(l)) : null; render(); const el = $('#xlisten'); if (el) el.scrollIntoView({ block: 'nearest' }); },
   exSave(id, btn) {
     const it = exprItem('xr:' + id); if (!it) return;
     const added = addToReview(it);

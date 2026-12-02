@@ -38,3 +38,8 @@ test('lessons, comparisons, frames and practice all point at real expressions', 
   for (const f of FRAMES) { assert.ok(ids.has(f.id), `frame ${f.id}`); assert.equal(f.ex.length, 3); }
   const used = new Set(LESSONS.flatMap(l => l.ex)); EXPR.forEach(x => assert.ok(used.has(x.id), `${x.id} is in a lesson`));
 });
+
+test('checked expressions exist', () => {
+  const { get: g2 } = load(['js/46-expr-checked.js'], {});
+  for (const id of Object.keys(g2('EXPR_CHECKED'))) assert.ok(ids.has(id), `checked: ${id}`);
+});

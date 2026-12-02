@@ -2014,3 +2014,6 @@ const EXPR_PRACTICE = {
       ['（long silence）…四人。', 1, 'Silence feels awkward; a filler is better. 四人 alone is also curt.'],
       ['なんか、四人。', 1, 'なんか is a casual filler; odd when answering staff.']] }]
 };
+/* Expressions a native speaker has checked: id → 'YYYY-MM'. Written by tools/expr/apply-review.mjs
+   from the filled-in review sheet; edit by hand only to add or remove a line. */
+const EXPR_CHECKED = {};

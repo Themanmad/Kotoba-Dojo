@@ -46,6 +46,7 @@ import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 import crypto from 'node:crypto';
 import { parseAccents, pitchFor } from './lib/pitch.mjs';
+import { loadExpressions, pickListening, licOk } from './lib/expr-listen.mjs';
 
 /* ---------------------------------------------------------------- args */
 const argv = process.argv.slice(2);
@@ -1115,6 +1116,25 @@ async function main() {
       log(`  added ${filled} sentences`);
     }
   }
+  /* ---- 6a. recorded sentences for the Everyday expressions (CC BY / CC BY-SA recordings only) */
+  let exListen = {};
+  if (USE_TATOEBA && [...SAUD.values()].some(r => licOk(r.l))) {
+    try {
+      log('Expression listening (Tatoeba)');
+      const sj = await getSource('tatoeba-jpn', SOURCES.tatoeba.jpn, { required: false });
+      const se = sj && await getSource('tatoeba-eng', SOURCES.tatoeba.eng, { required: false });
+      const sl = se && await getSource('tatoeba-links', SOURCES.tatoeba.links, { required: false });
+      if (sj && se && sl) {
+        const link = new Map(), sents = [];
+        await eachLine(plainTextFile(sl.file), l => { const [a, b] = l.split('\t'); if (a && b && !link.has(a)) link.set(a, b); });
+        await eachLine(plainTextFile(sj.file), l => { const [id, , text] = l.split('\t'); const r = SAUD.get(id); if (text && r && licOk(r.l) && link.has(id) && text.length <= 40) sents.push({ id, text, en: '', au: r }); });
+        const want = new Map(sents.map(x => [link.get(x.id), x]));
+        await eachLine(plainTextFile(se.file), l => { const [id, , text] = l.split('\t'); const x = want.get(id); if (x && text) x.en = text; });
+        exListen = pickListening(loadExpressions(path.join(path.dirname(fileURLToPath(import.meta.url)), 'src/js/46-expr-data.js')), sents);
+        log(`  ${Object.keys(exListen).length} expressions with recorded sentences (${sents.length} licensed candidates)`);
+      }
+    } catch (e) { warn('expression listening: ' + e.message); exListen = {}; }
+  }
   /* ---- 6b. download the chosen sentences' recordings */
   if (SAUD.size) {
     log('Sentence audio (Tatoeba)');
@@ -1126,6 +1146,7 @@ async function main() {
       if (!seen.has(r.a)) { if (seen.size >= MAX_SAUD) continue; seen.add(r.a); jobs.push(r.a); }
       x.au = r.a; x.by = r.u; x.lic = r.l; if (r.url) x.al = r.url;
     }
+    for (const cs of Object.values(exListen)) for (const c of cs) if (!seen.has(c.a)) { seen.add(c.a); jobs.push(c.a); }
     const dir = path.join(CACHE, 'tatoeba-audio'), outDir = path.join(OUT, 'saudio');
     fs.mkdirSync(dir, { recursive: true }); fs.mkdirSync(outDir, { recursive: true });
     const ok = new Set(); let bytes = 0, fetched = 0, k = 0;
@@ -1148,12 +1169,17 @@ async function main() {
     await Promise.all(Array.from({ length: 6 }, async () => { while (k < jobs.length) { const id = jobs[k++]; await one(id); await new Promise(r => setTimeout(r, 60)); } }));
     await flushAudio('sentence');
     for (const e of order) for (const x of e.ex) if (x.au && !ok.has(x.au)) { delete x.au; delete x.by; delete x.lic; delete x.al; }
+    for (const id of Object.keys(exListen)) { exListen[id] = exListen[id].filter(c => ok.has(c.a)); if (!exListen[id].length) delete exListen[id]; }
     meta.counts.saudio = ok.size;
     meta.sources.sentenceAudio = 'Tatoeba recordings with a reuse licence' + (COMMERCIAL_ONLY ? ' (commercial-use licences only)' : '') + '; each credited in the app';
     log(`  ${ok.size} sentence recordings (${fetched} downloaded now, ${(bytes / 1e6).toFixed(1)} MB)`);
   }
   // furigana for every example sentence
   for (const e of examplePool) for (const x of e.ex) { x.j = sentenceFurigana(x.j); }
+  if (!SAUD.size) exListen = {};
+  for (const cs of Object.values(exListen)) for (const c of cs) c.j = sentenceFurigana(c.j);
+  fs.writeFileSync(path.join(OUT, 'expr-listen.json'), JSON.stringify(exListen));
+  meta.counts.exprListen = Object.keys(exListen).length;
 
   /* ---- 7. KANJIDIC2 + JLPT kanji levels */
   log('KANJIDIC2');
