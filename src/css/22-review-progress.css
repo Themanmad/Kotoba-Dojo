@@ -116,3 +116,24 @@ section.card:has(+ section.card){margin-bottom:14px}
 .cal,.cal-m{grid-template-columns:repeat(20,minmax(11px,20px));justify-content:start}
 .pg-c>h2:first-child,.pg-lv>h2:first-child,.pg-weak>h2:first-child,.pg-km h2,.rv-main>h2:first-child{margin-top:0}
 .pg-c{margin-bottom:14px}
+/* ---------- usage: collocations, mistakes, topics ---------- */
+.us-sec{margin:14px 0 4px;padding:12px 14px;border-radius:12px;background:var(--chip)}
+.us-h{font-size:12.5px;font-weight:700;color:var(--muted);margin-bottom:6px}
+.us-col{display:grid;grid-template-columns:minmax(0,auto) 1fr;gap:4px 12px;align-items:baseline;padding:4px 0;font-size:14px}
+.us-col .jp{font-size:17px;white-space:nowrap}
+@media (max-width:420px){.us-col{grid-template-columns:1fr}.us-col .jp{white-space:normal}}
+.us-note p{margin:0 0 8px;font-size:14px;line-height:1.5}
+.mk{display:grid;gap:4px}
+.mk>div{display:flex;gap:8px;align-items:baseline;font-size:16px;line-height:1.9}
+.mk b{flex:none;width:18px;text-align:center;font-size:14px}
+.mk-x b{color:var(--bad)}.mk-x .jp{color:var(--muted)}.mk-x .mk-s{text-decoration:line-through;text-decoration-color:color-mix(in srgb,var(--bad) 55%,transparent)}
+.mk-c{font-size:12.5px;color:var(--muted);margin:0 3px;font-family:var(--ff)}
+.mk-o b{color:var(--ok)}
+.us-mk{padding:10px 0;border-top:1px solid var(--line)}.us-mk:first-of-type{border-top:0}
+.us-mk p{margin:6px 0 0 26px;font-size:14px;color:var(--muted);line-height:1.5}
+.tp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px}
+.tp-tile{display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;padding:14px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;cursor:pointer;min-height:84px}
+.tp-tile b{font-size:15px}.tp-tile span{font-size:12.5px;color:var(--muted)}
+.tp-tile:hover,.tp-tile:focus-visible{border-color:var(--accent)}
+.tp-bar{display:block;width:100%;height:4px;border-radius:2px;background:var(--chip);margin-top:auto;overflow:hidden}
+.tp-bar em{display:block;height:100%;background:var(--ok)}

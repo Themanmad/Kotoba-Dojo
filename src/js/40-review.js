@@ -51,7 +51,7 @@ function rvEnsure() {
   if (DATA.mode !== 'full') return true;
   const need = LV.some(l => !isLoaded('vocab', l) && !DATA.failed['vocab' + l]) || (grammarFull() && LV.some(l => !isLoaded('grammar', l) && !DATA.failed['grammar' + l]));
   if (!need) return true;
-  if (!rvLoading) rvLoading = Promise.all([loadAllVocab(), grammarFull() ? loadGrammar(LV) : null]).catch(() => {}).then(() => { rvLoading = null; if (S.view === 'review' || S.view === 'progress') render(); });
+  if (!rvLoading) rvLoading = Promise.all([loadAllVocab(), grammarFull() ? loadGrammar(LV) : null]).catch(() => {}).then(() => { rvLoading = null; if (['review', 'progress', 'topics'].includes(S.view) && !S.session) render(); });
   return false;
 }
 function startReview(src = 'due', kind = 'all') {

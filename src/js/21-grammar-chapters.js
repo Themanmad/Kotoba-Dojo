@@ -251,12 +251,13 @@ function vGPoint(g) {
   const gk = gkpForGrammar(g);
   const see = ex.length || gk ? `<section class="gsec"><h3><span>${num()}</span>Examples</h3>${ex.map(e => gExample(e, g)).join('')}${gk}</section>` : '';
   const mix = sim.length ? `<section class="gsec"><h3><span>${num()}</span>Compare with similar patterns</h3><div class="gsim">${sim.map(x => `<button class="gsim-b" onclick="App.gOpen('${esc(x.id)}')"><span class="gr-p">${gPat(x)}</span><small>${esc(gGloss(x).join(' · ') || gPurpose(x))}</small></button>`).join('')}</div></section>` : '';
+  const mk = gMistakes(g).length ? gMistakesHtml(g, num()) : '';
   const T2 = S.gtry && S.gtry.id === g.id ? S.gtry : null;
   const tryIt = `<section class="gsec gtry" id="gtry"><h3><span>${num()}</span>Practice</h3>${T2 ? gTryHtml(T2) : `<p class="muted">Three quick questions on this pattern: one of them is a sentence to build.</p><button class="btn" onclick="App.gTry('${esc(g.id)}')">Start</button>`}</section>`;
   const nx = gNextAfter(g);
   const foot = `<div class="gp-foot"><span class="mini">${p ? `Your record: ${p.c} right · ${p.w} wrong` : 'Not studied yet'}${grammarFull() ? ' · from <a href="https://hanabira.org/" target="_blank" rel="noopener">hanabira.org</a>' : ''}</span>
     ${nx ? `<button class="btn sec sm" onclick="App.gOpen('${esc(nx.id)}', 1)">Next: ${gRev() ? esc(gGloss(nx)[0] || 'next point') : `<span class="jp">${esc(gPatText(nx))}</span>`} ›</button>` : ''}</div>`;
-  return back + top + build + more + see + mix + tryIt + foot;
+  return back + top + build + more + see + mix + mk + tryIt + foot;
 }
 function gNextAfter(g) { const all = gOrder(g.lvl).flatMap(c => c.pts), i = all.indexOf(g); return all.slice(i + 1).find(x => !progress[x.id]) || all[i + 1] || null; }
 

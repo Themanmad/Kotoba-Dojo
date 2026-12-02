@@ -11,7 +11,7 @@ function navFoot(st) {
 }
 /* ---------- the late bundle: Chat and Play load right after the first screen, from late.js ---------- */
 const LATE = { ready: false, failed: false };
-const LATE_VIEWS = ['chat', 'play'];
+const LATE_VIEWS = ['chat', 'play', 'topics'];
 function loadLate() {
   if (LATE.ready || LATE.loading) return; LATE.loading = true; LATE.failed = false;
   const sc = document.createElement('script'); sc.src = 'late.js?v=__LATE_V__'; sc.async = true;
@@ -24,7 +24,7 @@ function lateWait() {
   loadLate(); return `<div class="loading" role="status">読み込み中… loading</div>`;
 }
 function render() {
-  const navOf = v => ['path', 'lesson', 'place', 'books', 'learn'].includes(v) ? 'learn' : ['exam', 'conj', 'write', 'shadow', 'dquiz', 'practice', 'chat', 'play', 'explore'].includes(v) ? 'practice' : ['kana', 'vocab', 'kanji', 'grammar', 'read', 'library', 'lists'].includes(v) ? 'library' : v === 'anki' ? 'settings' : v;
+  const navOf = v => ['path', 'lesson', 'place', 'books', 'learn'].includes(v) ? 'learn' : ['exam', 'conj', 'write', 'shadow', 'dquiz', 'practice', 'chat', 'play', 'explore'].includes(v) ? 'practice' : ['kana', 'vocab', 'kanji', 'grammar', 'read', 'library', 'lists', 'topics'].includes(v) ? 'library' : v === 'anki' ? 'settings' : v;
   document.querySelectorAll('nav.tabs button').forEach(b => b.classList.toggle('on', b.dataset.v === navOf(S.view) || b.dataset.v === S.view));
   const st = streak(); $('#streak').innerHTML = (st ? `<span class="hst">${ICON.flame}${st}</span>` : '') + (gameOn() ? `<span class="hxp" title="${esc(beltOf(game.xp).name)}">⭐ ${fmtN(game.xp)}</span>` : '');
   const nf = $('#navfoot'); if (nf) nf.innerHTML = navFoot(st);
@@ -33,7 +33,7 @@ function render() {
   const page = S.session ? 'session' : S.view;
   document.body.classList.toggle('in-session', !!S.session);   // phones hide the bottom bar while you're answering
   if (S.view === 'path' && DATA.mode === 'full' && !S.pathLoading && (LV.some(l => !isLoaded('vocab', l)) || LV.some(l => !isLoaded('grammar', l)))) { S.pathLoading = true; loadPathData().then(() => { S.pathLoading = false; if (S.view === 'path') render(); }); }
-  $('#app').innerHTML = `<div class="page page-${page}">${S.session ? renderSession() : ({ home: vHome, path: vPath, lesson: vLesson, place: vPlace, library: vLibrary, kana: vKana, vocab: vVocab, kanji: vKanji, grammar: vGrammar, anki: vAnki, dquiz: vDquiz, chat: () => LATE.ready ? vChat() : lateWait(), play: () => LATE.ready ? vPlay() : lateWait(), exam: vExam, search: vSearch, settings: vSettings, books: vBooks, conj: vConj, read: vRead, write: vWrite, shadow: vShadow, learn: vLearn, practice: vPractice, explore: vExplore, review: vReview, progress: vProgress, lists: vLists })[S.view]()}</div>`;
+  $('#app').innerHTML = `<div class="page page-${page}">${S.session ? renderSession() : ({ home: vHome, path: vPath, lesson: vLesson, place: vPlace, library: vLibrary, kana: vKana, vocab: vVocab, kanji: vKanji, grammar: vGrammar, anki: vAnki, dquiz: vDquiz, chat: () => LATE.ready ? vChat() : lateWait(), play: () => LATE.ready ? vPlay() : lateWait(), exam: vExam, search: vSearch, settings: vSettings, books: vBooks, conj: vConj, read: vRead, write: vWrite, shadow: vShadow, learn: vLearn, practice: vPractice, explore: vExplore, review: vReview, progress: vProgress, lists: vLists, topics: vTopics })[S.view]()}</div>`;
   hydrate($('#app')); paintLevels($('#app')); comfortHydrate();
   { const nb = document.querySelector('.nav-extra[data-v="shadow"]'); if (nb) nb.hidden = !shAvailable(); }   // needs sentence recordings (full data)
   if (S.view === 'write' && !S.session) writeHydrate();

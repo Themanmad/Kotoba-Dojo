@@ -1709,6 +1709,27 @@ section.card:has(+ section.card){margin-bottom:14px}
 .cal,.cal-m{grid-template-columns:repeat(20,minmax(11px,20px));justify-content:start}
 .pg-c>h2:first-child,.pg-lv>h2:first-child,.pg-weak>h2:first-child,.pg-km h2,.rv-main>h2:first-child{margin-top:0}
 .pg-c{margin-bottom:14px}
+/* ---------- usage: collocations, mistakes, topics ---------- */
+.us-sec{margin:14px 0 4px;padding:12px 14px;border-radius:12px;background:var(--chip)}
+.us-h{font-size:12.5px;font-weight:700;color:var(--muted);margin-bottom:6px}
+.us-col{display:grid;grid-template-columns:minmax(0,auto) 1fr;gap:4px 12px;align-items:baseline;padding:4px 0;font-size:14px}
+.us-col .jp{font-size:17px;white-space:nowrap}
+@media (max-width:420px){.us-col{grid-template-columns:1fr}.us-col .jp{white-space:normal}}
+.us-note p{margin:0 0 8px;font-size:14px;line-height:1.5}
+.mk{display:grid;gap:4px}
+.mk>div{display:flex;gap:8px;align-items:baseline;font-size:16px;line-height:1.9}
+.mk b{flex:none;width:18px;text-align:center;font-size:14px}
+.mk-x b{color:var(--bad)}.mk-x .jp{color:var(--muted)}.mk-x .mk-s{text-decoration:line-through;text-decoration-color:color-mix(in srgb,var(--bad) 55%,transparent)}
+.mk-c{font-size:12.5px;color:var(--muted);margin:0 3px;font-family:var(--ff)}
+.mk-o b{color:var(--ok)}
+.us-mk{padding:10px 0;border-top:1px solid var(--line)}.us-mk:first-of-type{border-top:0}
+.us-mk p{margin:6px 0 0 26px;font-size:14px;color:var(--muted);line-height:1.5}
+.tp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px}
+.tp-tile{display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;padding:14px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;cursor:pointer;min-height:84px}
+.tp-tile b{font-size:15px}.tp-tile span{font-size:12.5px;color:var(--muted)}
+.tp-tile:hover,.tp-tile:focus-visible{border-color:var(--accent)}
+.tp-bar{display:block;width:100%;height:4px;border-radius:2px;background:var(--chip);margin-top:auto;overflow:hidden}
+.tp-bar em{display:block;height:100%;background:var(--ok)}
 </style>
 </head>
 <body>
@@ -2508,6 +2529,7 @@ function vLibrary() {
     { ic: 'book', t: 'Reading', d: 'Graded passages N5–N1 with questions', act: "App.go('read')", meta: String(READ.length) },
     { ic: 'book', t: 'Textbooks', d: 'Genki I & II and Basic Kanji Book, lesson by lesson', act: "App.go('books')" },
     { ic: 'chat', t: 'Everyday situations', d: 'Phrases for shops, stations, restaurants and more', act: "App.go('vocab','sit')" },
+    { ic: 'topics', t: 'Words by topic', d: 'Family, food, shopping, travel, work, feelings and more, picked by hand', act: "App.topicOpen('')" },
     { ic: 'star', t: 'My lists', d: 'Words and kanji you starred, words saved while reading, and difficult cards', act: "App.go('lists')", meta: String(lists.star.length + lists.saved.length) },
     { ic: 'deck', t: 'Anki decks', d: ANKI.decks.length ? 'Your imported decks and their words' : 'Import your own .apkg decks to study them here', act: "App.go('anki')", meta: ANKI.decks.length ? String(ANKI.decks.length) : '' }
   ];
@@ -2908,6 +2930,7 @@ function vDetail(x) {
       : `<div class="dmean">${esc(x.senses[0].g.join('; '))}</div>${x.senses[0].p && x.senses[0].p.length && DATA.meta ? `<div class="muted" style="font-size:13px">${esc(posLabel(x.senses[0].p))}</div>` : ''}`}
     ${x.dk ? `<div class="dnote"><b>In your deck${(x.dks || []).length > 1 ? 's' : ''}</b> ${esc((x.dks || []).map(id => (ANKI.decks.find(d => d.id === id) || {}).name).filter(Boolean).join(', ') || x.dk)}${x.dnote ? `<span>${esc(x.dnote)}</span>` : ''}</div>` : ''}
     ${pitchHtml(x)}
+    ${usageWordHtml(x)}
     ${x.ex.length ? `<div class="kc-hint">Tap an underlined kanji to look up its word or the kanji.</div>` : ''}${x.ex.map(exHtml).join('')}
     ${ks.length ? `<div class="mini">Kanji in this word</div><div class="kchips">${ks.map(c => `<button class="kchip" data-open="k:${esc(c)}"><b>${c}</b>${esc(KMAP[c].mean[0] || '')}<span class="muted">${KMAP[c].lvl}</span></button>`).join('')}</div>` : ''}
     <div class="mini d-foot"><span>${p ? `Your record: ${p.c} right · ${p.w} wrong · next review ${p.d > Date.now() ? 'in ' + fmtIv(p.d - Date.now()) : 'due now'}` : 'Not studied yet'}</span>${x.lvl !== 'ANKI' ? starBtn(x) : ''}</div>
@@ -4285,10 +4308,10 @@ function navFoot(st) {
 }
 /* ---------- the late bundle: Chat and Play load right after the first screen, from late.js ---------- */
 const LATE = { ready: false, failed: false };
-const LATE_VIEWS = ['chat', 'play'];
+const LATE_VIEWS = ['chat', 'play', 'topics'];
 function loadLate() {
   if (LATE.ready || LATE.loading) return; LATE.loading = true; LATE.failed = false;
-  const sc = document.createElement('script'); sc.src = 'late.js?v=790d8296f8'; sc.async = true;
+  const sc = document.createElement('script'); sc.src = 'late.js?v=8968473f35'; sc.async = true;
   sc.onload = () => { LATE.loading = false; LATE.ready = true; if (LATE_VIEWS.includes(S.view) && !S.session) render(); };
   sc.onerror = () => { LATE.loading = false; LATE.failed = true; sc.remove(); if (LATE_VIEWS.includes(S.view) && !S.session) render(); };
   document.head.appendChild(sc);
@@ -4298,7 +4321,7 @@ function lateWait() {
   loadLate(); return `<div class="loading" role="status">読み込み中… loading</div>`;
 }
 function render() {
-  const navOf = v => ['path', 'lesson', 'place', 'books', 'learn'].includes(v) ? 'learn' : ['exam', 'conj', 'write', 'shadow', 'dquiz', 'practice', 'chat', 'play', 'explore'].includes(v) ? 'practice' : ['kana', 'vocab', 'kanji', 'grammar', 'read', 'library', 'lists'].includes(v) ? 'library' : v === 'anki' ? 'settings' : v;
+  const navOf = v => ['path', 'lesson', 'place', 'books', 'learn'].includes(v) ? 'learn' : ['exam', 'conj', 'write', 'shadow', 'dquiz', 'practice', 'chat', 'play', 'explore'].includes(v) ? 'practice' : ['kana', 'vocab', 'kanji', 'grammar', 'read', 'library', 'lists', 'topics'].includes(v) ? 'library' : v === 'anki' ? 'settings' : v;
   document.querySelectorAll('nav.tabs button').forEach(b => b.classList.toggle('on', b.dataset.v === navOf(S.view) || b.dataset.v === S.view));
   const st = streak(); $('#streak').innerHTML = (st ? `<span class="hst">${ICON.flame}${st}</span>` : '') + (gameOn() ? `<span class="hxp" title="${esc(beltOf(game.xp).name)}">⭐ ${fmtN(game.xp)}</span>` : '');
   const nf = $('#navfoot'); if (nf) nf.innerHTML = navFoot(st);
@@ -4307,7 +4330,7 @@ function render() {
   const page = S.session ? 'session' : S.view;
   document.body.classList.toggle('in-session', !!S.session);   // phones hide the bottom bar while you're answering
   if (S.view === 'path' && DATA.mode === 'full' && !S.pathLoading && (LV.some(l => !isLoaded('vocab', l)) || LV.some(l => !isLoaded('grammar', l)))) { S.pathLoading = true; loadPathData().then(() => { S.pathLoading = false; if (S.view === 'path') render(); }); }
-  $('#app').innerHTML = `<div class="page page-${page}">${S.session ? renderSession() : ({ home: vHome, path: vPath, lesson: vLesson, place: vPlace, library: vLibrary, kana: vKana, vocab: vVocab, kanji: vKanji, grammar: vGrammar, anki: vAnki, dquiz: vDquiz, chat: () => LATE.ready ? vChat() : lateWait(), play: () => LATE.ready ? vPlay() : lateWait(), exam: vExam, search: vSearch, settings: vSettings, books: vBooks, conj: vConj, read: vRead, write: vWrite, shadow: vShadow, learn: vLearn, practice: vPractice, explore: vExplore, review: vReview, progress: vProgress, lists: vLists })[S.view]()}</div>`;
+  $('#app').innerHTML = `<div class="page page-${page}">${S.session ? renderSession() : ({ home: vHome, path: vPath, lesson: vLesson, place: vPlace, library: vLibrary, kana: vKana, vocab: vVocab, kanji: vKanji, grammar: vGrammar, anki: vAnki, dquiz: vDquiz, chat: () => LATE.ready ? vChat() : lateWait(), play: () => LATE.ready ? vPlay() : lateWait(), exam: vExam, search: vSearch, settings: vSettings, books: vBooks, conj: vConj, read: vRead, write: vWrite, shadow: vShadow, learn: vLearn, practice: vPractice, explore: vExplore, review: vReview, progress: vProgress, lists: vLists, topics: vTopics })[S.view]()}</div>`;
   hydrate($('#app')); paintLevels($('#app')); comfortHydrate();
   { const nb = document.querySelector('.nav-extra[data-v="shadow"]'); if (nb) nb.hidden = !shAvailable(); }   // needs sentence recordings (full data)
   if (S.view === 'write' && !S.session) writeHydrate();
@@ -6127,12 +6150,13 @@ function vGPoint(g) {
   const gk = gkpForGrammar(g);
   const see = ex.length || gk ? `<section class="gsec"><h3><span>${num()}</span>Examples</h3>${ex.map(e => gExample(e, g)).join('')}${gk}</section>` : '';
   const mix = sim.length ? `<section class="gsec"><h3><span>${num()}</span>Compare with similar patterns</h3><div class="gsim">${sim.map(x => `<button class="gsim-b" onclick="App.gOpen('${esc(x.id)}')"><span class="gr-p">${gPat(x)}</span><small>${esc(gGloss(x).join(' · ') || gPurpose(x))}</small></button>`).join('')}</div></section>` : '';
+  const mk = gMistakes(g).length ? gMistakesHtml(g, num()) : '';
   const T2 = S.gtry && S.gtry.id === g.id ? S.gtry : null;
   const tryIt = `<section class="gsec gtry" id="gtry"><h3><span>${num()}</span>Practice</h3>${T2 ? gTryHtml(T2) : `<p class="muted">Three quick questions on this pattern: one of them is a sentence to build.</p><button class="btn" onclick="App.gTry('${esc(g.id)}')">Start</button>`}</section>`;
   const nx = gNextAfter(g);
   const foot = `<div class="gp-foot"><span class="mini">${p ? `Your record: ${p.c} right · ${p.w} wrong` : 'Not studied yet'}${grammarFull() ? ' · from <a href="https://hanabira.org/" target="_blank" rel="noopener">hanabira.org</a>' : ''}</span>
     ${nx ? `<button class="btn sec sm" onclick="App.gOpen('${esc(nx.id)}', 1)">Next: ${gRev() ? esc(gGloss(nx)[0] || 'next point') : `<span class="jp">${esc(gPatText(nx))}</span>`} ›</button>` : ''}</div>`;
-  return back + top + build + more + see + mix + tryIt + foot;
+  return back + top + build + more + see + mix + mk + tryIt + foot;
 }
 function gNextAfter(g) { const all = gOrder(g.lvl).flatMap(c => c.pts), i = all.indexOf(g); return all.slice(i + 1).find(x => !progress[x.id]) || all[i + 1] || null; }
 
@@ -9060,7 +9084,7 @@ function rvEnsure() {
   if (DATA.mode !== 'full') return true;
   const need = LV.some(l => !isLoaded('vocab', l) && !DATA.failed['vocab' + l]) || (grammarFull() && LV.some(l => !isLoaded('grammar', l) && !DATA.failed['grammar' + l]));
   if (!need) return true;
-  if (!rvLoading) rvLoading = Promise.all([loadAllVocab(), grammarFull() ? loadGrammar(LV) : null]).catch(() => {}).then(() => { rvLoading = null; if (S.view === 'review' || S.view === 'progress') render(); });
+  if (!rvLoading) rvLoading = Promise.all([loadAllVocab(), grammarFull() ? loadGrammar(LV) : null]).catch(() => {}).then(() => { rvLoading = null; if (['review', 'progress', 'topics'].includes(S.view) && !S.session) render(); });
   return false;
 }
 function startReview(src = 'due', kind = 'all') {
@@ -9361,6 +9385,82 @@ Object.assign(App, {
     settings.setupDone = true; settings.levels = [l]; settings.glevels = [l]; saveSettings();
     Promise.all([loadSel(), loadGrammar()]).catch(() => {}).then(() => { toast(`Set to ${l}. Lessons and drills now use ${l}`); render(); });
   }
+});
+/* =====================================================================
+   USAGE: words by topic, collocations, and common mistakes.
+   The data (44-usage-data.js) is hand-written and loads just after the first screen,
+   with Chat and Play. Until it arrives these sections simply don't show.
+   ===================================================================== */
+Object.assign(ICON, { topics: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg>' });
+const usageReady = () => typeof TOPICS !== 'undefined';
+let SEQV = null, SEQN = -1;
+function seqIndex() {
+  if (SEQV && SEQN === V.length) return SEQV;
+  SEQV = new Map(); SEQN = V.length;
+  for (const x of V) if (x.kind === 'vocab' && x.seq && !SEQV.has(x.seq)) SEQV.set(x.seq, x);
+  return SEQV;
+}
+/** a reference [seq, 'spelling|reading'] matches item x */
+function refIs(ref, x) {
+  if (!x || x.kind !== 'vocab') return false;
+  if (ref[0]) return x.seq === ref[0];
+  const [k, r] = ref[1].includes('|') ? ref[1].split('|') : ['', ref[1]];
+  return x.r === r && (!k || x.w === k || x.alt === k || (x.alt && String(x.alt).split(/[、,;]/).includes(k)) || (x.w === r && !k));
+}
+/** the app's word for a reference, or null when that word isn't in the loaded levels */
+function refItem(ref) {
+  if (ref[0]) { const x = seqIndex().get(ref[0]); if (x) return x; }
+  return V.find(x => refIs([0, ref[1]], x)) || null;
+}
+
+/* ---------- on the word page ---------- */
+function usageWordHtml(x) {
+  if (!usageReady() || x.kind !== 'vocab') return '';
+  const col = COLLOC.filter(c => c[2].some(r => refIs(r, x)));
+  const notes = WNOTES.filter(n => refIs(n[0], x));
+  let h = '';
+  if (col.length) h += `<div class="us-sec"><div class="us-h">Used with</div>${col.map(([p, e]) => `<div class="us-col"><span class="jp">${ruby(p)}</span><span>${esc(e)}</span></div>`).join('')}</div>`;
+  if (notes.length) h += notes.map(([, n, a, b]) => `<div class="us-sec us-note"><div class="us-h">Watch out</div><p>${esc(n)}</p>${mistakePair(a, b)}</div>`).join('');
+  return h;
+}
+/** a sentence with its （notes） kept out of the strike-through */
+const mkSent = s => { const m = /^(.*?)((?:（[^）]*）)*)$/.exec(s), lead = /^（[^）]*）/.exec(m[1]);
+  const note = t => t ? `<small class="mk-c">${ruby(t)}</small>` : '';
+  return note(lead ? lead[0] : '') + `<span class="mk-s">${ruby(lead ? m[1].slice(lead[0].length) : m[1])}</span>` + note(m[2]); };
+const mistakePair = (a, b) => a ? `<div class="mk"><div class="mk-x"><b aria-label="Avoid">✗</b><span class="jp">${mkSent(a)}</span></div><div class="mk-o"><b aria-label="Better">✓</b><span class="jp">${mkSent(b)}</span></div></div>` : '';
+
+/* ---------- on the grammar page ---------- */
+function gMistakes(g) { return usageReady() ? GMISTAKES[g.t] || [] : []; }
+function gMistakesHtml(g, n) {
+  const ms = gMistakes(g); if (!ms.length) return '';
+  return `<section class="gsec"><h3><span>${n}</span>Common mistakes</h3>${ms.map(([a, b, why]) => `<div class="us-mk">${mistakePair(a, b)}<p>${esc(why)}</p></div>`).join('')}</section>`;
+}
+
+/* ---------- topics ---------- */
+function topicWords(t) { const out = []; for (const r of t.w) { const x = refItem(r); if (x && !out.includes(x)) out.push(x); } return out; }
+function vTopics() {
+  if (!usageReady()) return lateWait();
+  if (!rvEnsure()) return `<h1>Words by topic</h1><div class="card empty-state" role="status"><p>Loading words from every level…</p></div>`;
+  const t = S.topic && TOPICS.find(x => x.id === S.topic);
+  if (t) return vTopic(t);
+  return `<h1>Words by topic</h1><p class="sub">Everyday words grouped by theme, picked by hand from the JLPT lists. Learn a theme at a time, or use one before a trip or a conversation.</p>
+  <div class="tp-grid">${TOPICS.map(t => { const ws = topicWords(t), known = ws.filter(x => status(x.id) === 'known').length, started = ws.filter(x => status(x.id) !== 'new').length;
+    return `<button class="tp-tile" onclick="App.topicOpen('${t.id}')"><b>${esc(t.name)}</b><span>${ws.length} words${started ? ` · ${known} known` : ''}</span><i class="tp-bar" aria-hidden="true"><em style="width:${ws.length ? Math.round(known / ws.length * 100) : 0}%"></em></i></button>`; }).join('')}</div>`;
+}
+function vTopic(t) {
+  const ws = topicWords(t), byLv = LV.map(l => [l, ws.filter(x => x.lvl === l)]).filter(r => r[1].length), other = ws.filter(x => !LV.includes(x.lvl));
+  const row = x => `<button class="row" data-open="${esc(x.id)}"><i class="dot ${status(x.id)}"></i><span class="rw jp">${ruby(x.f || x.w)}</span><span class="rm">${esc(x.m || '')}</span></button>`;
+  const fresh = ws.filter(x => !progress[x.id]).length;
+  return `<button class="ghost back" onclick="App.topicOpen('')">‹ All topics</button><h1>${esc(t.name)}</h1>
+  <p class="sub">${ws.length} words. ${fresh ? `${fresh} you haven’t started.` : 'You’ve started all of them.'} Flashcards add new ones at your daily new-card limit; the quiz uses all of them.</p>
+  <div class="btnrow"><button class="btn" onclick="App.topicCards('${t.id}')">Flashcards</button>${ws.length >= 4 ? `<button class="btn sec" onclick="App.topicQuiz('${t.id}')">Quiz</button>` : ''}</div>
+  ${byLv.map(([l, xs]) => `<div class="label">${l} · ${xs.length}</div><div class="list">${xs.map(row).join('')}</div>`).join('')}
+  ${other.length ? `<div class="label">From your textbooks and decks · ${other.length}</div><div class="list">${other.map(row).join('')}</div>` : ''}`;
+}
+Object.assign(App, {
+  topicOpen(id) { S.topic = id || null; if (S.view !== 'topics') App.go('topics'); else { render(); window.scrollTo(0, 0); } },
+  topicCards(id) { const t = TOPICS.find(x => x.id === id); const ws = t && topicWords(t); if (!ws || ws.length < 2) return; S.back = { view: 'topics' }; startCards('vocab', false, ws); },
+  topicQuiz(id) { const t = TOPICS.find(x => x.id === id); const ws = t && topicWords(t); if (!ws || ws.length < 4) return; S.back = { view: 'topics' }; startLearn('vocab', null, ws); }
 });
 </script>
 </body>
