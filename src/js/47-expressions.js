@@ -82,6 +82,7 @@ function exprDetail(item) {
     ${alts.length ? `<div class="mini">Similar, but different</div><div class="xalts">${alts.map(a => `<button class="xalt" data-open="xr:${esc(a.id)}"><span class="jp">${ruby(a.f, true)}</span>${regPill(a.reg)}<small>${esc(a.nat)}</small></button>`).join('')}</div>` : ''}
     ${words.length ? `<div class="mini">Words in it</div><div class="xalts">${words.map(w => `<button class="xalt" data-open="${esc(w.id)}"><span class="jp">${ruby(w.f || w.w, true)}</span><small>${esc(String(w.m || '').split(/[;,]/)[0])}</small></button>`).join('')}</div>` : ''}
     <div class="btnrow">${status('xr:' + x.id) === 'new' ? `<button class="btn" onclick="App.exSave('${esc(x.id)}',this)">Add to my reviews</button>` : `<button class="btn" disabled>In your reviews</button>`}${starBtn({ id: 'xr:' + x.id })}${lesson && !(S.view === 'expr' && S.ex && S.ex.lesson === lesson.id) ? `<button class="btn line" onclick="App.exLesson('${lesson.id}')">Lesson: ${esc(lesson.t)}</button>` : ''}</div>
+    <div class="mini">${recLine(item.id)}</div>
     <p class="xsrc">${exChecked(x.id) ? `✓ Written for Kotoba Dojo and checked by a native speaker (${esc(exChecked(x.id))}).` : 'Written for Kotoba Dojo. Not yet checked by a native speaker.'} The dialogue has no recording${exClips(x.id).length ? ', but the sentences above do' : ''}. <a href="${esc(exReportUrl(x))}" target="_blank" rel="noopener">Report a problem with this expression</a> (opens GitHub).</p>
   </div>`;
 }

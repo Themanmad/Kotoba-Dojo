@@ -1908,6 +1908,45 @@ section.card:has(+ section.card){margin-bottom:14px}
 .sc-gate{display:flex;gap:6px;align-items:center}.sc-gate input{width:70px;padding:8px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit}
 @media (prefers-reduced-motion:reduce){.sc-opt{transition:none}}
 .sc-ro{font-size:20px;font-weight:700;color:var(--gc);letter-spacing:1px;margin-top:-6px}
+/* =====================================================================
+   WASHI — finishing touches for the Dojo design: paper texture, deep navy as the
+   second colour, a seigaiha (wave) band under the header and on the main next-step
+   card, and restrained gold for streaks and full marks. Tokens only where possible.
+   ===================================================================== */
+:root[data-skin="dojo"]{
+  --navy:#22304D;--on-navy:#F7F3EC;--navy-soft:#E6EAF2;
+  /* washi: long soft fibres and a faint grain, drawn once as an SVG */
+  --washi:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012 .09' numOctaves='3' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 .42 0 0 0 0 .36 0 0 0 0 .28 0 0 0 .32 -.13'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23f)'/%3E%3C/svg%3E");
+  --seigaiha:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='14' viewBox='0 0 28 14'%3E%3Cg fill='none' stroke='%23B4472F' stroke-opacity='.55' stroke-width='1'%3E%3Cpath d='M0 14a14 14 0 0 1 28 0M4 14a10 10 0 0 1 20 0M8 14a6 6 0 0 1 12 0M-14 7a14 14 0 0 1 28 0M14 7a14 14 0 0 1 28 0'/%3E%3C/g%3E%3C/svg%3E");
+}
+:root[data-skin="dojo"][data-theme="dark"]{--navy:#9FB3D9;--on-navy:#1B1A18;--navy-soft:#252C3A}
+@media (prefers-color-scheme: dark){:root[data-skin="dojo"]:not([data-theme="light"]){--navy:#9FB3D9;--on-navy:#1B1A18;--navy-soft:#252C3A}}
+:root[data-skin="dojo"] body{background-color:var(--bg);background-image:var(--washi);background-attachment:fixed}
+:root[data-skin="dojo"][data-theme="dark"] body{background-image:none}
+@media (prefers-color-scheme: dark){:root[data-skin="dojo"]:not([data-theme="light"]) body{background-image:none}}
+/* a thin band of waves under the header */
+:root[data-skin="dojo"] header.top{position:relative}
+:root[data-skin="dojo"] header.top::after{content:"";position:absolute;left:0;right:0;bottom:-7px;height:7px;background:var(--seigaiha) repeat-x 0 0/14px 7px;opacity:.35;pointer-events:none}
+/* the next-step card on Home carries the same pattern in its corner */
+:root[data-skin="dojo"] .card.cont{position:relative;overflow:hidden}
+:root[data-skin="dojo"] .card.cont::after{content:"";position:absolute;right:0;top:0;width:120px;height:56px;background:var(--seigaiha) repeat 0 0/28px 14px;opacity:.28;-webkit-mask-image:linear-gradient(225deg,#000 20%,transparent 75%);mask-image:linear-gradient(225deg,#000 20%,transparent 75%);pointer-events:none}
+/* navy: chosen modes and segmented controls, so red stays for the one main action */
+:root[data-skin="dojo"] .mode.on{background:var(--navy);border-color:var(--navy);color:var(--on-navy)}
+:root[data-skin="dojo"] .mode.on b{background:var(--accent)}
+:root[data-skin="dojo"] .seg button.on{box-shadow:inset 0 -2px 0 var(--navy),0 1px 2px rgba(0,0,0,.06)}
+:root[data-skin="dojo"] h2{color:var(--ink)}
+:root[data-skin="dojo"] .cont-k,:root[data-skin="dojo"] .sc-g-l{letter-spacing:.02em}
+/* gold, sparingly: the streak flame and full marks */
+:root[data-skin="dojo"] #streak{color:var(--gold)}
+:root[data-skin="dojo"] .sc-stars i.on{color:var(--gold)}
+/* small text buttons reach a comfortable touch size */
+.qnext{min-height:40px}
+.card-acts{display:inline-flex;flex-wrap:wrap;gap:2px 10px;margin-left:4px}
+.card-acts button{background:none;border:0;padding:6px 2px;min-height:32px;color:var(--muted);font:inherit;font-size:12.5px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.card-acts button:hover{color:var(--ink)}
+.card-acts button.warn{color:var(--bad)}
+.tag.sus{background:var(--chip);color:var(--muted)}
+@media (prefers-reduced-motion:reduce){:root[data-skin="dojo"] body{background-attachment:scroll}}
 </style>
 </head>
 <body>
@@ -2473,6 +2512,18 @@ const KNOWN_BOX = 4;
 const save = () => store.set('progress', progress);
 function box(p) { if (p.b !== undefined) return p.b; return p.c >= 3 && p.c >= p.w * 2 ? 3 : 1; }
 function status(id) { const p = progress[id]; if (!p) return 'new'; return box(p) >= KNOWN_BOX ? 'known' : 'learning'; }
+/* Suspended cards keep their history but leave the schedule: their due date is parked at the
+   end of time (so every "is it due?" check skips them) and the real one is kept in sd. Answering
+   a suspended card anywhere, or unsuspending it, puts it back on its old schedule. */
+const SUSP_D = 8.64e15;
+function wakeCard(id) { const p = progress[id]; if (p && p.sus) { p.d = p.sd || Date.now(); delete p.sus; delete p.sd; } }
+function suspendCard(id, on) { const p = progress[id]; if (!p) return; if (on && !p.sus) { p.sd = p.d || Date.now(); p.d = SUSP_D; p.sus = 1; } else if (!on) wakeCard(id); save(); }
+/** "Your record" line under an item, with Suspend / Reset for a studied card */
+function recLine(id, label = 'Your record') {
+  const p = progress[id]; if (!p) return 'Not studied yet';
+  const when = p.sus ? '<span class="tag sus">suspended</span>' : `next review ${p.d > Date.now() ? 'in ' + fmtIv(p.d - Date.now()) : 'due now'}`;
+  return `${label}: ${p.c} right · ${p.w} wrong · ${when}<span class="card-acts"><button onclick="App.cardSus('${esc(id)}')">${p.sus ? 'Unsuspend' : 'Suspend'}</button><button class="warn" onclick="App.cardReset('${esc(id)}',this)">Reset</button></span>`;
+}
 const isDue = (id, now = Date.now()) => { const p = progress[id]; return !!p && (p.d || 0) <= now; };
 /** r = reviews today; nv / nk = new flashcards introduced today (words / kanji). */
 function logAct(newCard, kind) { const d = today(); const e = actLog[d] || { r: 0 }; e.r = (e.r || 0) + 1; if (newCard) { const k = kind === 'kanji' || kind === 'kread' ? 'nk' : kind === 'grammar' ? 'ng' : kind === 'kana' ? 'na' : 'nv'; e[k] = (e[k] || 0) + 1; } actLog[d] = e; store.set('log', actLog); }
@@ -2575,6 +2626,7 @@ function skillNote(key, ok) {
 const noteLapse = (p, p0, ok, now) => { if (!ok && p0 && box(p0) >= KNOWN_BOX) { p.lp = (p.lp || 0) + 1; p.lx = now; } };
 /** Quiz / test answers. Correct answers only advance the schedule when the item is due (or new). */
 function rec(item, ok) {
+  wakeCard(item.id);
   const now = Date.now(), isNew = !progress[item.id];
   const p = progress[item.id] || { c: 0, w: 0, b: 0, d: 0 }, p0 = isNew ? null : { ...p };
   p.b = box(p); p.l = item.lvl; revNote(item, p0, ok, now); noteLapse(p, p0, ok, now);
@@ -2588,6 +2640,7 @@ function rec(item, ok) {
 function schedule(item, g, dry) {
   const now = Date.now(), p0 = progress[item.id], G = g + 1;
   if (dry) { const o = fPreview(fState(p0), now)[G]; return G === 1 ? 60e3 : o.days * DAY; }
+  wakeCard(item.id);
   const p = Object.assign({ c: 0, w: 0, b: 0, d: 0 }, p0 || {}); p.b = p0 ? box(p0) : 0;
   if (G === 1) p.w++; else p.c++;
   revNote(item, p0 || null, G > 1, now); noteLapse(p, p0, G > 1, now);
@@ -2612,7 +2665,7 @@ const S = {
   vf: { dir: 'jp2en' },
   kf: { order: 'freq', range: 0, jlpt: 'N5', qt: 'k2m' },
   tf: { deck: 'vocab', dir: 'mix', count: 10 },
-  browse: { sort: 'freq', limit: 100 },
+  browse: { sort: 'freq', limit: 100, st: 'all', wr: 'all' },
   search: { q: '', busy: false },
   gf: { q: '', limit: 100 }, open: {}, openAll: false, drew: false, gq: 'gfill', kanaQ: 'k2r', sit: null, back: null, examLv: null, examMode: 'full', examN: 10,
   session: null
@@ -2764,7 +2817,7 @@ function vHome() {
   </div><div class="home-side">
     ${gameCard()}
     ${dashOn('week') ? weekChart() : ''}
-    ${dashOn('trouble') ? troubleCard() : ''}${dashOn('wotd') ? wotdCard() : ''}
+    ${dashOn('trouble') ? troubleCard() : ''}${dashOn('recent') ? recentCard() : ''}${dashOn('wotd') ? wotdCard() : ''}
     ${dashOn('levels') ? `<div class="label">Your progress by level</div>
     <div class="card lines">${lineRows('vocab', 'Words')}${lineRows('kanji', 'Kanji')}<div><h3>Kana</h3>${kanaRows}</div>${lineRows('grammar', 'Grammar')}</div>
     <div class="legend"><span><i class="dot known"></i>Known: reviewed at 2+ week intervals</span><span><i class="dot learning"></i>Learning</span></div>` : ''}
@@ -2851,6 +2904,8 @@ function vVocab() {
   return `${head('Words', 'Tap any word for its full entry.')}
   ${optsBox('vbrowse', fsum, filters())}
   <div style="margin-top:12px">${seg([['freq', 'Most common'], ['level', 'Level'], ['kana', 'あいうえお']], S.browse.sort, 'App.bSort')}</div>
+  <div class="label">Show</div>${chips([['all', 'All'], ['new', 'New'], ['learning', 'Learning'], ['known', 'Known'], ['star', '★ Starred']], S.browse.st, 'App.bSt')}
+  <div class="label">Written with</div>${chips([['all', 'Any'], ['kanji', 'Kanji'], ['kana', 'Kana only']], S.browse.wr, 'App.bWr')}
   <div class="legend"><span><i class="dot"></i>New</span><span><i class="dot learning"></i>Learning</span><span><i class="dot known"></i>Known</span><span>${freqBadge(5, true)} how common</span></div>
   ${busy ? '<div class="loading">Loading words…</div>' : `<div class="list">${browseRows()}</div>`}`;
 }
@@ -2858,7 +2913,8 @@ function vRow(x, showLvl = true) {
   return `<button class="row" data-open="${esc(x.id)}"><i class="dot ${status(x.id)}"></i>${hasPic(x) ? wordPic(x, 'sm') : (anyPic() ? '<span class="pic sm none"></span>' : '')}<span class="rw jp">${ruby(x.f)}</span><span class="rm">${esc(x.m)}</span>${showLvl ? `<span class="lvl">${lvName(x.lvl)}</span>` : ''}${freqBadge(x.freq, true)}</button>`;
 }
 function browseRows() {
-  const rows = vSel().slice();
+  const st = S.browse.st || 'all', wr = S.browse.wr || 'all', starred = new Set(lists.star || []);
+  const rows = vSel().filter(x => (st === 'all' || (st === 'star' ? starred.has(x.id) : status(x.id) === st)) && (wr === 'all' || (wr === 'kanji') === /[一-鿿々]/.test(x.w)));
   if (S.browse.sort === 'freq') rows.sort((a, b) => b.freq - a.freq || LV.indexOf(a.lvl) - LV.indexOf(b.lvl));
   else if (S.browse.sort === 'level') rows.sort((a, b) => LV.indexOf(a.lvl) - LV.indexOf(b.lvl) || b.freq - a.freq);
   else rows.sort((a, b) => kata2hira(a.r).localeCompare(kata2hira(b.r), 'ja'));
@@ -3117,7 +3173,7 @@ function vDetail(x) {
     ${usageWordHtml(x)}${exForWord(x)}
     ${x.ex.length ? `<div class="kc-hint">Tap an underlined kanji to look up its word or the kanji.</div>` : ''}${x.ex.map(exHtml).join('')}
     ${ks.length ? `<div class="mini">Kanji in this word</div><div class="kchips">${ks.map(c => `<button class="kchip" data-open="k:${esc(c)}"><b>${c}</b>${esc(KMAP[c].mean[0] || '')}<span class="muted">${KMAP[c].lvl}</span></button>`).join('')}</div>` : ''}
-    <div class="mini d-foot"><span>${p ? `Your record: ${p.c} right · ${p.w} wrong · next review ${p.d > Date.now() ? 'in ' + fmtIv(p.d - Date.now()) : 'due now'}` : 'Not studied yet'}</span>${x.lvl !== 'ANKI' ? starBtn(x) : ''}</div>
+    <div class="mini d-foot"><span>${recLine(x.id)}</span>${x.lvl !== 'ANKI' ? starBtn(x) : ''}</div>
   </div>`;
 }
 /* ---------- how a kanji is built, and ways to remember it ---------- */
@@ -3198,7 +3254,7 @@ function kDetail0(k) {
       <p class="note" style="margin-top:6px">Compare the example words to see how each one is used.</p>` : ''; })()}
     ${words.length ? `<div class="mini">Words using ${k.k}</div><div class="exlist">${words.map(e => { const v = VMAP['v:' + e.w + '|' + e.r];
       return `<button class="exrow" ${v ? `data-open="${esc(v.id)}"` : ''}><span class="jp">${ruby(furi(e.w, e.r), true)}</span><span class="m">${esc(e.m)}</span>${e.l ? `<span class="lvl" style="font-size:11px;color:var(--accent);font-weight:600">${e.l}</span>` : ''}</button>`; }).join('')}</div>` : ''}
-    <div class="mini">${p ? `Your record: ${p.c} right · ${p.w} wrong · next review ${p.d > Date.now() ? 'in ' + fmtIv(p.d - Date.now()) : 'due now'}` : 'Not studied yet'}${DATA.mode === 'full' ? ' · Stroke order: KanjiVG' : ''}</div>
+    <div class="mini">${recLine(k.id)}${DATA.mode === 'full' ? ' · Stroke order: KanjiVG' : ''}</div>
   </div>`;
 }
 const detail = item => item.kind === 'expr' ? exprDetail(item) : item.kind === 'kread' ? kDetail(item.kj) : item.kind === 'vocab' ? vDetail(item) : item.kind === 'grammar' ? gDetail(item) : item.kind === 'kana' ? kanaDetail(item) : kDetail(item);
@@ -3468,7 +3524,7 @@ function makeQ(kind, item, dir) {
 const ROUND = 20;
 const basePool = kind => kind === 'kanji' ? kSelection() : kind === 'grammar' ? gSel() : kind === 'kana' ? kanaSel() : vSel().concat(bookStudied());
 function learnDeck(kind, exclude, custom) {
-  const all = (custom || basePool(kind)).filter(x => !exclude.has(x.id));
+  const all = (custom || basePool(kind)).filter(x => !exclude.has(x.id) && !(progress[x.id] && progress[x.id].sus));
   const now = Date.now(), byDue = (a, b) => (progress[a.id].d || 0) - (progress[b.id].d || 0);
   const learning = all.filter(x => progress[x.id] && status(x.id) !== 'known').sort(byDue);
   const knownDue = all.filter(x => status(x.id) === 'known' && (progress[x.id].d || 0) <= now).sort(byDue);
@@ -3786,7 +3842,7 @@ function gDetail0(g) {
     ${g.fm ? `<div class="gform"><b>Formation</b>${gFormHtml(g.fm)}</div>` : ''}
     ${g.x ? `<div class="gexpl">${gExplHtml(g.x)}</div>` : ''}
     ${g.ex.length ? `<div class="mini">Examples</div><div class="kc-hint">Tap an underlined kanji to look up its word or the kanji.</div>${g.ex.map(e => exHtml(e, g)).join('')}` : ''}
-    <div class="mini">${p ? `Your record: ${p.c} right · ${p.w} wrong · next review ${p.d > Date.now() ? 'in ' + fmtIv(p.d - Date.now()) : 'due now'}` : 'Not studied yet'}${grammarFull() ? ' · Grammar from <a href="https://hanabira.org/" target="_blank" rel="noopener">hanabira.org</a>' : ''}</div>
+    <div class="mini">${recLine(g.id)}${grammarFull() ? ' · Grammar from <a href="https://hanabira.org/" target="_blank" rel="noopener">hanabira.org</a>' : ''}</div>
   </div>`;
 }
 function gRow(g) {
@@ -4325,7 +4381,7 @@ function kanaDetail(x) {
     <div class="frames" data-frames="${esc(x.ch)}"></div>
     ${looks.length ? `<div class="mini">Don't confuse with</div><div class="kchips">${looks.map(l => `<button class="kchip" data-open="a:${esc(l.ch)}"><b>${esc(l.ch)}</b>${esc(l.ro)}</button>`).join('')}</div>` : ''}
     ${words.length ? `<div class="mini">Words using ${esc(x.ch)}</div><div class="exlist">${words.map(v => `<button class="exrow" data-open="${esc(v.id)}"><span class="jp">${ruby(v.f, true)}</span><span class="m">${esc(v.m.split('; ')[0])}</span>${hasRec(v.au) ? '<span class="lvl" title="Native recording">🔊</span>' : ''}</button>`).join('')}</div>` : ''}
-    <div class="mini">${p ? `Your record: ${p.c} right · ${p.w} wrong · next review ${p.d > Date.now() ? 'in ' + fmtIv(p.d - Date.now()) : 'due now'}` : 'Not studied yet'}${DATA.mode === 'full' ? ' · Stroke order: KanjiVG' : ''}</div>
+    <div class="mini">${recLine(x.id)}${DATA.mode === 'full' ? ' · Stroke order: KanjiVG' : ''}</div>
   </div>`;
 }
 function makeKanaQ(item, dir) {
@@ -4515,7 +4571,7 @@ function render() {
   const page = S.session ? 'session' : S.view;
   document.body.classList.toggle('in-session', !!S.session);   // phones hide the bottom bar while you're answering
   if (S.view === 'path' && DATA.mode === 'full' && !S.pathLoading && (LV.some(l => !isLoaded('vocab', l)) || LV.some(l => !isLoaded('grammar', l)))) { S.pathLoading = true; loadPathData().then(() => { S.pathLoading = false; if (S.view === 'path') render(); }); }
-  $('#app').innerHTML = `<div class="page page-${page}">${S.session ? renderSession() : ({ home: vHome, path: vPath, lesson: vLesson, place: vPlace, library: vLibrary, kana: vKana, vocab: vVocab, kanji: vKanji, grammar: vGrammar, anki: vAnki, dquiz: vDquiz, chat: () => settings.kid ? kidLocked() : LATE.ready ? vChat() : lateWait(), school: () => vSchool(), expr: () => LATE.ready ? vExpr() : lateWait(), play: () => LATE.ready ? vPlay() : lateWait(), exam: vExam, search: vSearch, settings: vSettings, books: vBooks, conj: vConj, read: vRead, write: vWrite, shadow: vShadow, learn: vLearn, practice: vPractice, explore: vExplore, review: vReview, progress: vProgress, lists: vLists, topics: vTopics })[S.view]()}</div>`;
+  $('#app').innerHTML = `<div class="page page-${page}">${S.session ? renderSession() : (({ home: vHome, path: vPath, lesson: vLesson, place: vPlace, library: vLibrary, kana: vKana, vocab: vVocab, kanji: vKanji, grammar: vGrammar, anki: vAnki, dquiz: vDquiz, chat: () => settings.kid ? kidLocked() : LATE.ready ? vChat() : lateWait(), school: () => vSchool(), expr: () => LATE.ready ? vExpr() : lateWait(), play: () => LATE.ready ? vPlay() : lateWait(), exam: vExam, search: vSearch, settings: vSettings, books: vBooks, conj: vConj, read: vRead, write: vWrite, shadow: vShadow, learn: vLearn, practice: vPractice, explore: vExplore, review: vReview, progress: vProgress, lists: vLists, topics: vTopics })[S.view] || (S.view = 'home', vHome))()}</div>`;   // an unknown view (an old link) goes home
   hydrate($('#app')); paintLevels($('#app')); comfortHydrate();
   { const nb = document.querySelector('.nav-extra[data-v="shadow"]'); if (nb) nb.hidden = !shAvailable(); }   // needs sentence recordings (full data)
   if (S.view === 'write' && !S.session) writeHydrate();
@@ -6458,7 +6514,7 @@ function gDetail(g) {
     ${gkpForGrammar(g)}${typeof exForGrammar === 'function' ? exForGrammar(g) : ''}
     ${sim.length ? `<div class="mini">Don’t mix it up with</div><div class="gsim">${sim.map(x => `<button class="gsim-b" data-open="${esc(x.id)}"><span class="gr-p">${gPat(x)}</span><small>${esc(gGloss(x).join(' · ') || gPurpose(x))}</small></button>`).join('')}</div>` : ''}
     <div class="btnrow"><button class="btn sec" onclick="App.gOpen('${esc(g.id)}')">Open the lesson ›</button></div>
-    <div class="mini">${p ? `Your record: ${p.c} right · ${p.w} wrong · next review ${p.d > Date.now() ? 'in ' + fmtIv(p.d - Date.now()) : 'due now'}` : 'Not studied yet'}${grammarFull() ? ' · Grammar from <a href="https://hanabira.org/" target="_blank" rel="noopener">hanabira.org</a>' : ''}</div>
+    <div class="mini">${recLine(g.id)}${grammarFull() ? ' · Grammar from <a href="https://hanabira.org/" target="_blank" rel="noopener">hanabira.org</a>' : ''}</div>
   </div>`;
 }
 
@@ -7025,7 +7081,7 @@ function kDetail(k) {
       <p class="note" style="margin-top:6px">Different kanji with a similar meaning. Compare their example words to see how each one is used.</p>` : '';
   return `<div class="detail force kdet">${head}${DATA.mode === 'full' ? kSkillStrip(k) : ''}
     ${kTabs(k, [['read', 'Readings & words', kReadings(k)], ['mem', 'Remember it', `${artStrip(k.k)}${kpdCard(k)}${kBuild(k)}${kRemember(k)}`], ['write', 'Writing', `<div class="frames kfr" data-frames="${esc(k.k)}"></div><p class="note">Stroke by stroke. Tap the big kanji at the top to watch it being written.</p>${DATA.mode === 'full' ? `<button class="btn wr-open" onclick="App.writeKanji('${esc(k.k)}')">✍ Practise writing it</button>` : ''}`], ['sim', 'Similar meaning', simTab]])}
-    <div class="mini d-foot"><span>${p ? `Meaning: ${p.c} right · ${p.w} wrong · next review ${p.d > Date.now() ? 'in ' + fmtIv(p.d - Date.now()) : 'due now'}` : 'Not studied yet'}${DATA.mode === 'full' ? ' · Stroke order: KanjiVG' : ''}</span>${starBtn(k)}</div>
+    <div class="mini d-foot"><span>${recLine(k.id, 'Meaning')}${DATA.mode === 'full' ? ' · Stroke order: KanjiVG' : ''}</span>${starBtn(k)}</div>
   </div>`;
 }
 
@@ -8060,6 +8116,8 @@ const App = {
   vfDir(d) { S.vf.dir = d; render(); },
   tfDeck(d) { S.tf.deck = d; S.tf.dir = 'mix'; render(); if (d === 'grammar') loadGrammar(LV.filter(l => settings.levels.includes(l) && levelTotal('grammar', l))).then(render, render); }, tfDir(d) { S.tf.dir = d; render(); }, tfCount(c) { S.tf.count = +c; render(); },
   bSort(s) { S.browse.sort = s; S.browse.limit = 100; render(); },
+  bSt(s) { S.browse.st = s; S.browse.limit = 100; render(); },
+  bWr(s) { S.browse.wr = s; S.browse.limit = 100; render(); },
   more() { S.browse.limit += 200; render(); },
   kOrder(o) { S.kf.order = o; render(); }, kRange(r) { S.kf.range = r === 'all' ? 'all' : +r; render(); },
   kLv(l) { S.kf.jlpt = l; render(); }, kQt(q) { S.kf.qt = q; render(); },
@@ -9072,7 +9130,18 @@ function profileCard() {
 
 /* ---------- Home customisation: which sections the dashboard shows ---------- */
 const DASH_PARTS = [['stats', 'Statistics', 'Streak, words, kanji and study time'], ['plan', 'Today’s plan', 'The list of things to do today'], ['quick', 'Quick access', 'Shortcut buttons'], ['week', 'This week', 'The chart of your study time'],
-  ['trouble', 'Trouble spots', 'Items you keep missing'], ['wotd', 'Word of the day', ''], ['levels', 'Progress by level', 'Bars for every JLPT level'], ['quote', 'Quote of the day', '']];
+  ['trouble', 'Trouble spots', 'Items you keep missing'], ['recent', 'Studied recently', 'What you practised in the last three days'], ['wotd', 'Word of the day', ''], ['levels', 'Progress by level', 'Bars for every JLPT level'], ['quote', 'Quote of the day', '']];
+/** what you practised in the last three days, newest first (from your own answers) */
+function recentCard() {
+  const since = Date.now() - 3 * DAY, list = [];
+  for (const id in progress) { const p = progress[id]; if ((p.t || 0) >= since && !p.sus) list.push([p.t, id]); }
+  if (!list.length) return '';
+  list.sort((a, b) => b[0] - a[0]);
+  const items = list.map(([, id]) => itemById(id)).filter(Boolean).slice(0, 16);
+  if (!items.length) return '';
+  return `<div class="card trouble recent"><div class="tr-h"><b>Studied recently</b><span>${fmtN(list.length)} item${list.length === 1 ? '' : 's'} in the last three days, newest first. Tap one to look at it again.</span></div>
+    <div class="tr-items">${items.map(x => `<button class="tr-i jp" data-open="${esc(x.id)}" title="${esc(x.m || '')}">${esc(itemLabel(x))}</button>`).join('')}</div></div>`;
+}
 const dashOn = k => !(settings.dash && settings.dash[k] === false);
 function dashCard() {
   return `<div class="label">Home screen</div><div class="card"><p class="dash-note">Choose what Home shows. The next lesson always stays at the top.</p>
@@ -9232,7 +9301,7 @@ let rvLoading = null;
 /** every card in the store that still maps to an item */
 function allCards() {
   const out = [];
-  for (const id in progress) { const item = itemById(id); if (item) out.push({ id, p: progress[id], item }); }
+  for (const id in progress) { if (progress[id].sus) continue; const item = itemById(id); if (item) out.push({ id, p: progress[id], item }); }
   return out;
 }
 const rvDone = () => (revLog[today()] || {}).n || 0;
@@ -9312,7 +9381,16 @@ function vReview() {
   ${fixCard('Difficult', 'Cards you’ve missed at least three times, and more often than you’ve got them right.', hard, 'hard')}
   ${fixCard('Forgotten lately', 'Cards you knew well but missed in the last two weeks. A quick pass now puts them back on track.', lapsed, 'lapsed')}
   ${cards.length ? customCard() : ''}
+  ${susCard()}
   ${limitsCard()}`;
+}
+/** suspended cards: listed so they can be brought back */
+function susCard() {
+  const sus = []; for (const id in progress) if (progress[id].sus) { const item = itemById(id); if (item) sus.push(item); }
+  if (!sus.length) return '';
+  return `<section class="card rv-fix"><h2>Suspended <span class="muted">${sus.length}</span></h2><p>Cards you’ve taken out of your reviews. Their history is kept; tap one to see it, or bring them all back on their old schedule.</p>
+    <div class="tr-items">${sus.slice(0, 30).map(x => `<button class="tr-i jp" data-open="${esc(x.id)}">${esc(itemLabel(x))}</button>`).join('')}${sus.length > 30 ? `<span class="tr-more">+${sus.length - 30}</span>` : ''}</div>
+    <button class="btn line sm" onclick="App.cardUnsusAll()">Unsuspend all</button></section>`;
 }
 function forecastCard() {
   const f = forecast(14), max = Math.max(5, ...f), d0 = new Date(), day = i => { const d = new Date(d0); d.setDate(d.getDate() + i); return i === 0 ? 'Today' : i === 1 ? 'Tmrw' : ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][d.getDay()]; };
@@ -9337,6 +9415,22 @@ Object.assign(App, {
   revStart(src, kind) { startReview(src, kind); },
   rvcSrc(v) { S.rvc.src = v; render(); }, rvcKind(v) { S.rvc.kind = v; render(); },
   revLimit(v) { settings.revLimit = +v; saveSettings(); render(); }
+});
+Object.assign(App, {
+  cardSus(id) {
+    const p = progress[id]; if (!p) return;
+    const on = !p.sus; suspendCard(id, on);
+    toast(on ? 'Suspended: it won’t come up in reviews' : 'Back in your reviews');
+    if (typeof renderSheet === 'function' && sheetStack.length) renderSheet(); render();
+  },
+  /** two taps: the first arms the button, the second (within 4 seconds) resets the card */
+  cardReset(id, btn) {
+    if (!progress[id]) return;
+    if (btn && !btn.dataset.armed) { btn.dataset.armed = '1'; btn.textContent = 'Tap again to reset'; setTimeout(() => { if (btn.isConnected) { delete btn.dataset.armed; btn.textContent = 'Reset'; } }, 4000); return; }
+    delete progress[id]; save(); toast('Reset: it starts again as new');
+    if (typeof renderSheet === 'function' && sheetStack.length) renderSheet(); render();
+  },
+  cardUnsusAll() { let n = 0; for (const id in progress) if (progress[id].sus) { wakeCard(id); n++; } save(); toast(`${n} card${n === 1 ? '' : 's'} back in your reviews`); render(); }
 });
 /* =====================================================================
    PROGRESS: what you actually remember, not points.
@@ -9736,6 +9830,7 @@ function exprDetail(item) {
     ${alts.length ? `<div class="mini">Similar, but different</div><div class="xalts">${alts.map(a => `<button class="xalt" data-open="xr:${esc(a.id)}"><span class="jp">${ruby(a.f, true)}</span>${regPill(a.reg)}<small>${esc(a.nat)}</small></button>`).join('')}</div>` : ''}
     ${words.length ? `<div class="mini">Words in it</div><div class="xalts">${words.map(w => `<button class="xalt" data-open="${esc(w.id)}"><span class="jp">${ruby(w.f || w.w, true)}</span><small>${esc(String(w.m || '').split(/[;,]/)[0])}</small></button>`).join('')}</div>` : ''}
     <div class="btnrow">${status('xr:' + x.id) === 'new' ? `<button class="btn" onclick="App.exSave('${esc(x.id)}',this)">Add to my reviews</button>` : `<button class="btn" disabled>In your reviews</button>`}${starBtn({ id: 'xr:' + x.id })}${lesson && !(S.view === 'expr' && S.ex && S.ex.lesson === lesson.id) ? `<button class="btn line" onclick="App.exLesson('${lesson.id}')">Lesson: ${esc(lesson.t)}</button>` : ''}</div>
+    <div class="mini">${recLine(item.id)}</div>
     <p class="xsrc">${exChecked(x.id) ? `✓ Written for Kotoba Dojo and checked by a native speaker (${esc(exChecked(x.id))}).` : 'Written for Kotoba Dojo. Not yet checked by a native speaker.'} The dialogue has no recording${exClips(x.id).length ? ', but the sentences above do' : ''}. <a href="${esc(exReportUrl(x))}" target="_blank" rel="noopener">Report a problem with this expression</a> (opens GitHub).</p>
   </div>`;
 }

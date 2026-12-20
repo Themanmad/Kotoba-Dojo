@@ -109,7 +109,7 @@ function gDetail0(g) {
     ${g.fm ? `<div class="gform"><b>Formation</b>${gFormHtml(g.fm)}</div>` : ''}
     ${g.x ? `<div class="gexpl">${gExplHtml(g.x)}</div>` : ''}
     ${g.ex.length ? `<div class="mini">Examples</div><div class="kc-hint">Tap an underlined kanji to look up its word or the kanji.</div>${g.ex.map(e => exHtml(e, g)).join('')}` : ''}
-    <div class="mini">${p ? `Your record: ${p.c} right · ${p.w} wrong · next review ${p.d > Date.now() ? 'in ' + fmtIv(p.d - Date.now()) : 'due now'}` : 'Not studied yet'}${grammarFull() ? ' · Grammar from <a href="https://hanabira.org/" target="_blank" rel="noopener">hanabira.org</a>' : ''}</div>
+    <div class="mini">${recLine(g.id)}${grammarFull() ? ' · Grammar from <a href="https://hanabira.org/" target="_blank" rel="noopener">hanabira.org</a>' : ''}</div>
   </div>`;
 }
 function gRow(g) {

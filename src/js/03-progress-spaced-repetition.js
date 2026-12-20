@@ -11,6 +11,18 @@ const KNOWN_BOX = 4;
 const save = () => store.set('progress', progress);
 function box(p) { if (p.b !== undefined) return p.b; return p.c >= 3 && p.c >= p.w * 2 ? 3 : 1; }
 function status(id) { const p = progress[id]; if (!p) return 'new'; return box(p) >= KNOWN_BOX ? 'known' : 'learning'; }
+/* Suspended cards keep their history but leave the schedule: their due date is parked at the
+   end of time (so every "is it due?" check skips them) and the real one is kept in sd. Answering
+   a suspended card anywhere, or unsuspending it, puts it back on its old schedule. */
+const SUSP_D = 8.64e15;
+function wakeCard(id) { const p = progress[id]; if (p && p.sus) { p.d = p.sd || Date.now(); delete p.sus; delete p.sd; } }
+function suspendCard(id, on) { const p = progress[id]; if (!p) return; if (on && !p.sus) { p.sd = p.d || Date.now(); p.d = SUSP_D; p.sus = 1; } else if (!on) wakeCard(id); save(); }
+/** "Your record" line under an item, with Suspend / Reset for a studied card */
+function recLine(id, label = 'Your record') {
+  const p = progress[id]; if (!p) return 'Not studied yet';
+  const when = p.sus ? '<span class="tag sus">suspended</span>' : `next review ${p.d > Date.now() ? 'in ' + fmtIv(p.d - Date.now()) : 'due now'}`;
+  return `${label}: ${p.c} right · ${p.w} wrong · ${when}<span class="card-acts"><button onclick="App.cardSus('${esc(id)}')">${p.sus ? 'Unsuspend' : 'Suspend'}</button><button class="warn" onclick="App.cardReset('${esc(id)}',this)">Reset</button></span>`;
+}
 const isDue = (id, now = Date.now()) => { const p = progress[id]; return !!p && (p.d || 0) <= now; };
 /** r = reviews today; nv / nk = new flashcards introduced today (words / kanji). */
 function logAct(newCard, kind) { const d = today(); const e = actLog[d] || { r: 0 }; e.r = (e.r || 0) + 1; if (newCard) { const k = kind === 'kanji' || kind === 'kread' ? 'nk' : kind === 'grammar' ? 'ng' : kind === 'kana' ? 'na' : 'nv'; e[k] = (e[k] || 0) + 1; } actLog[d] = e; store.set('log', actLog); }
@@ -113,6 +125,7 @@ function skillNote(key, ok) {
 const noteLapse = (p, p0, ok, now) => { if (!ok && p0 && box(p0) >= KNOWN_BOX) { p.lp = (p.lp || 0) + 1; p.lx = now; } };
 /** Quiz / test answers. Correct answers only advance the schedule when the item is due (or new). */
 function rec(item, ok) {
+  wakeCard(item.id);
   const now = Date.now(), isNew = !progress[item.id];
   const p = progress[item.id] || { c: 0, w: 0, b: 0, d: 0 }, p0 = isNew ? null : { ...p };
   p.b = box(p); p.l = item.lvl; revNote(item, p0, ok, now); noteLapse(p, p0, ok, now);
@@ -126,6 +139,7 @@ function rec(item, ok) {
 function schedule(item, g, dry) {
   const now = Date.now(), p0 = progress[item.id], G = g + 1;
   if (dry) { const o = fPreview(fState(p0), now)[G]; return G === 1 ? 60e3 : o.days * DAY; }
+  wakeCard(item.id);
   const p = Object.assign({ c: 0, w: 0, b: 0, d: 0 }, p0 || {}); p.b = p0 ? box(p0) : 0;
   if (G === 1) p.w++; else p.c++;
   revNote(item, p0 || null, G > 1, now); noteLapse(p, p0, G > 1, now);

@@ -198,6 +198,8 @@ const App = {
   vfDir(d) { S.vf.dir = d; render(); },
   tfDeck(d) { S.tf.deck = d; S.tf.dir = 'mix'; render(); if (d === 'grammar') loadGrammar(LV.filter(l => settings.levels.includes(l) && levelTotal('grammar', l))).then(render, render); }, tfDir(d) { S.tf.dir = d; render(); }, tfCount(c) { S.tf.count = +c; render(); },
   bSort(s) { S.browse.sort = s; S.browse.limit = 100; render(); },
+  bSt(s) { S.browse.st = s; S.browse.limit = 100; render(); },
+  bWr(s) { S.browse.wr = s; S.browse.limit = 100; render(); },
   more() { S.browse.limit += 200; render(); },
   kOrder(o) { S.kf.order = o; render(); }, kRange(r) { S.kf.range = r === 'all' ? 'all' : +r; render(); },
   kLv(l) { S.kf.jlpt = l; render(); }, kQt(q) { S.kf.qt = q; render(); },

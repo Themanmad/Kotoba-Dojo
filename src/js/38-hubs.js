@@ -151,7 +151,18 @@ function profileCard() {
 
 /* ---------- Home customisation: which sections the dashboard shows ---------- */
 const DASH_PARTS = [['stats', 'Statistics', 'Streak, words, kanji and study time'], ['plan', 'Today’s plan', 'The list of things to do today'], ['quick', 'Quick access', 'Shortcut buttons'], ['week', 'This week', 'The chart of your study time'],
-  ['trouble', 'Trouble spots', 'Items you keep missing'], ['wotd', 'Word of the day', ''], ['levels', 'Progress by level', 'Bars for every JLPT level'], ['quote', 'Quote of the day', '']];
+  ['trouble', 'Trouble spots', 'Items you keep missing'], ['recent', 'Studied recently', 'What you practised in the last three days'], ['wotd', 'Word of the day', ''], ['levels', 'Progress by level', 'Bars for every JLPT level'], ['quote', 'Quote of the day', '']];
+/** what you practised in the last three days, newest first (from your own answers) */
+function recentCard() {
+  const since = Date.now() - 3 * DAY, list = [];
+  for (const id in progress) { const p = progress[id]; if ((p.t || 0) >= since && !p.sus) list.push([p.t, id]); }
+  if (!list.length) return '';
+  list.sort((a, b) => b[0] - a[0]);
+  const items = list.map(([, id]) => itemById(id)).filter(Boolean).slice(0, 16);
+  if (!items.length) return '';
+  return `<div class="card trouble recent"><div class="tr-h"><b>Studied recently</b><span>${fmtN(list.length)} item${list.length === 1 ? '' : 's'} in the last three days, newest first. Tap one to look at it again.</span></div>
+    <div class="tr-items">${items.map(x => `<button class="tr-i jp" data-open="${esc(x.id)}" title="${esc(x.m || '')}">${esc(itemLabel(x))}</button>`).join('')}</div></div>`;
+}
 const dashOn = k => !(settings.dash && settings.dash[k] === false);
 function dashCard() {
   return `<div class="label">Home screen</div><div class="card"><p class="dash-note">Choose what Home shows. The next lesson always stays at the top.</p>

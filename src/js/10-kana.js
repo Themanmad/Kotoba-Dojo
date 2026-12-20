@@ -79,7 +79,7 @@ function kanaDetail(x) {
     <div class="frames" data-frames="${esc(x.ch)}"></div>
     ${looks.length ? `<div class="mini">Don't confuse with</div><div class="kchips">${looks.map(l => `<button class="kchip" data-open="a:${esc(l.ch)}"><b>${esc(l.ch)}</b>${esc(l.ro)}</button>`).join('')}</div>` : ''}
     ${words.length ? `<div class="mini">Words using ${esc(x.ch)}</div><div class="exlist">${words.map(v => `<button class="exrow" data-open="${esc(v.id)}"><span class="jp">${ruby(v.f, true)}</span><span class="m">${esc(v.m.split('; ')[0])}</span>${hasRec(v.au) ? '<span class="lvl" title="Native recording">🔊</span>' : ''}</button>`).join('')}</div>` : ''}
-    <div class="mini">${p ? `Your record: ${p.c} right · ${p.w} wrong · next review ${p.d > Date.now() ? 'in ' + fmtIv(p.d - Date.now()) : 'due now'}` : 'Not studied yet'}${DATA.mode === 'full' ? ' · Stroke order: KanjiVG' : ''}</div>
+    <div class="mini">${recLine(x.id)}${DATA.mode === 'full' ? ' · Stroke order: KanjiVG' : ''}</div>
   </div>`;
 }
 function makeKanaQ(item, dir) {

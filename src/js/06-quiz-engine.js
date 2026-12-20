@@ -75,7 +75,7 @@ function makeQ(kind, item, dir) {
 const ROUND = 20;
 const basePool = kind => kind === 'kanji' ? kSelection() : kind === 'grammar' ? gSel() : kind === 'kana' ? kanaSel() : vSel().concat(bookStudied());
 function learnDeck(kind, exclude, custom) {
-  const all = (custom || basePool(kind)).filter(x => !exclude.has(x.id));
+  const all = (custom || basePool(kind)).filter(x => !exclude.has(x.id) && !(progress[x.id] && progress[x.id].sus));
   const now = Date.now(), byDue = (a, b) => (progress[a.id].d || 0) - (progress[b.id].d || 0);
   const learning = all.filter(x => progress[x.id] && status(x.id) !== 'known').sort(byDue);
   const knownDue = all.filter(x => status(x.id) === 'known' && (progress[x.id].d || 0) <= now).sort(byDue);

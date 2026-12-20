@@ -11,7 +11,7 @@ let rvLoading = null;
 /** every card in the store that still maps to an item */
 function allCards() {
   const out = [];
-  for (const id in progress) { const item = itemById(id); if (item) out.push({ id, p: progress[id], item }); }
+  for (const id in progress) { if (progress[id].sus) continue; const item = itemById(id); if (item) out.push({ id, p: progress[id], item }); }
   return out;
 }
 const rvDone = () => (revLog[today()] || {}).n || 0;
@@ -91,7 +91,16 @@ function vReview() {
   ${fixCard('Difficult', 'Cards you’ve missed at least three times, and more often than you’ve got them right.', hard, 'hard')}
   ${fixCard('Forgotten lately', 'Cards you knew well but missed in the last two weeks. A quick pass now puts them back on track.', lapsed, 'lapsed')}
   ${cards.length ? customCard() : ''}
+  ${susCard()}
   ${limitsCard()}`;
+}
+/** suspended cards: listed so they can be brought back */
+function susCard() {
+  const sus = []; for (const id in progress) if (progress[id].sus) { const item = itemById(id); if (item) sus.push(item); }
+  if (!sus.length) return '';
+  return `<section class="card rv-fix"><h2>Suspended <span class="muted">${sus.length}</span></h2><p>Cards you’ve taken out of your reviews. Their history is kept; tap one to see it, or bring them all back on their old schedule.</p>
+    <div class="tr-items">${sus.slice(0, 30).map(x => `<button class="tr-i jp" data-open="${esc(x.id)}">${esc(itemLabel(x))}</button>`).join('')}${sus.length > 30 ? `<span class="tr-more">+${sus.length - 30}</span>` : ''}</div>
+    <button class="btn line sm" onclick="App.cardUnsusAll()">Unsuspend all</button></section>`;
 }
 function forecastCard() {
   const f = forecast(14), max = Math.max(5, ...f), d0 = new Date(), day = i => { const d = new Date(d0); d.setDate(d.getDate() + i); return i === 0 ? 'Today' : i === 1 ? 'Tmrw' : ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][d.getDay()]; };
@@ -116,4 +125,20 @@ Object.assign(App, {
   revStart(src, kind) { startReview(src, kind); },
   rvcSrc(v) { S.rvc.src = v; render(); }, rvcKind(v) { S.rvc.kind = v; render(); },
   revLimit(v) { settings.revLimit = +v; saveSettings(); render(); }
+});
+Object.assign(App, {
+  cardSus(id) {
+    const p = progress[id]; if (!p) return;
+    const on = !p.sus; suspendCard(id, on);
+    toast(on ? 'Suspended: it won’t come up in reviews' : 'Back in your reviews');
+    if (typeof renderSheet === 'function' && sheetStack.length) renderSheet(); render();
+  },
+  /** two taps: the first arms the button, the second (within 4 seconds) resets the card */
+  cardReset(id, btn) {
+    if (!progress[id]) return;
+    if (btn && !btn.dataset.armed) { btn.dataset.armed = '1'; btn.textContent = 'Tap again to reset'; setTimeout(() => { if (btn.isConnected) { delete btn.dataset.armed; btn.textContent = 'Reset'; } }, 4000); return; }
+    delete progress[id]; save(); toast('Reset: it starts again as new');
+    if (typeof renderSheet === 'function' && sheetStack.length) renderSheet(); render();
+  },
+  cardUnsusAll() { let n = 0; for (const id in progress) if (progress[id].sus) { wakeCard(id); n++; } save(); toast(`${n} card${n === 1 ? '' : 's'} back in your reviews`); render(); }
 });

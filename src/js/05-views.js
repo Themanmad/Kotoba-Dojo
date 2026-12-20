@@ -124,7 +124,7 @@ function vHome() {
   </div><div class="home-side">
     ${gameCard()}
     ${dashOn('week') ? weekChart() : ''}
-    ${dashOn('trouble') ? troubleCard() : ''}${dashOn('wotd') ? wotdCard() : ''}
+    ${dashOn('trouble') ? troubleCard() : ''}${dashOn('recent') ? recentCard() : ''}${dashOn('wotd') ? wotdCard() : ''}
     ${dashOn('levels') ? `<div class="label">Your progress by level</div>
     <div class="card lines">${lineRows('vocab', 'Words')}${lineRows('kanji', 'Kanji')}<div><h3>Kana</h3>${kanaRows}</div>${lineRows('grammar', 'Grammar')}</div>
     <div class="legend"><span><i class="dot known"></i>Known: reviewed at 2+ week intervals</span><span><i class="dot learning"></i>Learning</span></div>` : ''}
@@ -211,6 +211,8 @@ function vVocab() {
   return `${head('Words', 'Tap any word for its full entry.')}
   ${optsBox('vbrowse', fsum, filters())}
   <div style="margin-top:12px">${seg([['freq', 'Most common'], ['level', 'Level'], ['kana', 'あいうえお']], S.browse.sort, 'App.bSort')}</div>
+  <div class="label">Show</div>${chips([['all', 'All'], ['new', 'New'], ['learning', 'Learning'], ['known', 'Known'], ['star', '★ Starred']], S.browse.st, 'App.bSt')}
+  <div class="label">Written with</div>${chips([['all', 'Any'], ['kanji', 'Kanji'], ['kana', 'Kana only']], S.browse.wr, 'App.bWr')}
   <div class="legend"><span><i class="dot"></i>New</span><span><i class="dot learning"></i>Learning</span><span><i class="dot known"></i>Known</span><span>${freqBadge(5, true)} how common</span></div>
   ${busy ? '<div class="loading">Loading words…</div>' : `<div class="list">${browseRows()}</div>`}`;
 }
@@ -218,7 +220,8 @@ function vRow(x, showLvl = true) {
   return `<button class="row" data-open="${esc(x.id)}"><i class="dot ${status(x.id)}"></i>${hasPic(x) ? wordPic(x, 'sm') : (anyPic() ? '<span class="pic sm none"></span>' : '')}<span class="rw jp">${ruby(x.f)}</span><span class="rm">${esc(x.m)}</span>${showLvl ? `<span class="lvl">${lvName(x.lvl)}</span>` : ''}${freqBadge(x.freq, true)}</button>`;
 }
 function browseRows() {
-  const rows = vSel().slice();
+  const st = S.browse.st || 'all', wr = S.browse.wr || 'all', starred = new Set(lists.star || []);
+  const rows = vSel().filter(x => (st === 'all' || (st === 'star' ? starred.has(x.id) : status(x.id) === st)) && (wr === 'all' || (wr === 'kanji') === /[一-鿿々]/.test(x.w)));
   if (S.browse.sort === 'freq') rows.sort((a, b) => b.freq - a.freq || LV.indexOf(a.lvl) - LV.indexOf(b.lvl));
   else if (S.browse.sort === 'level') rows.sort((a, b) => LV.indexOf(a.lvl) - LV.indexOf(b.lvl) || b.freq - a.freq);
   else rows.sort((a, b) => kata2hira(a.r).localeCompare(kata2hira(b.r), 'ja'));
@@ -477,7 +480,7 @@ function vDetail(x) {
     ${usageWordHtml(x)}${exForWord(x)}
     ${x.ex.length ? `<div class="kc-hint">Tap an underlined kanji to look up its word or the kanji.</div>` : ''}${x.ex.map(exHtml).join('')}
     ${ks.length ? `<div class="mini">Kanji in this word</div><div class="kchips">${ks.map(c => `<button class="kchip" data-open="k:${esc(c)}"><b>${c}</b>${esc(KMAP[c].mean[0] || '')}<span class="muted">${KMAP[c].lvl}</span></button>`).join('')}</div>` : ''}
-    <div class="mini d-foot"><span>${p ? `Your record: ${p.c} right · ${p.w} wrong · next review ${p.d > Date.now() ? 'in ' + fmtIv(p.d - Date.now()) : 'due now'}` : 'Not studied yet'}</span>${x.lvl !== 'ANKI' ? starBtn(x) : ''}</div>
+    <div class="mini d-foot"><span>${recLine(x.id)}</span>${x.lvl !== 'ANKI' ? starBtn(x) : ''}</div>
   </div>`;
 }
 /* ---------- how a kanji is built, and ways to remember it ---------- */
@@ -558,7 +561,7 @@ function kDetail0(k) {
       <p class="note" style="margin-top:6px">Compare the example words to see how each one is used.</p>` : ''; })()}
     ${words.length ? `<div class="mini">Words using ${k.k}</div><div class="exlist">${words.map(e => { const v = VMAP['v:' + e.w + '|' + e.r];
       return `<button class="exrow" ${v ? `data-open="${esc(v.id)}"` : ''}><span class="jp">${ruby(furi(e.w, e.r), true)}</span><span class="m">${esc(e.m)}</span>${e.l ? `<span class="lvl" style="font-size:11px;color:var(--accent);font-weight:600">${e.l}</span>` : ''}</button>`; }).join('')}</div>` : ''}
-    <div class="mini">${p ? `Your record: ${p.c} right · ${p.w} wrong · next review ${p.d > Date.now() ? 'in ' + fmtIv(p.d - Date.now()) : 'due now'}` : 'Not studied yet'}${DATA.mode === 'full' ? ' · Stroke order: KanjiVG' : ''}</div>
+    <div class="mini">${recLine(k.id)}${DATA.mode === 'full' ? ' · Stroke order: KanjiVG' : ''}</div>
   </div>`;
 }
 const detail = item => item.kind === 'expr' ? exprDetail(item) : item.kind === 'kread' ? kDetail(item.kj) : item.kind === 'vocab' ? vDetail(item) : item.kind === 'grammar' ? gDetail(item) : item.kind === 'kana' ? kanaDetail(item) : kDetail(item);

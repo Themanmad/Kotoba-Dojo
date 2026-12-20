@@ -6,7 +6,7 @@ const S = {
   vf: { dir: 'jp2en' },
   kf: { order: 'freq', range: 0, jlpt: 'N5', qt: 'k2m' },
   tf: { deck: 'vocab', dir: 'mix', count: 10 },
-  browse: { sort: 'freq', limit: 100 },
+  browse: { sort: 'freq', limit: 100, st: 'all', wr: 'all' },
   search: { q: '', busy: false },
   gf: { q: '', limit: 100 }, open: {}, openAll: false, drew: false, gq: 'gfill', kanaQ: 'k2r', sit: null, back: null, examLv: null, examMode: 'full', examN: 10,
   session: null
