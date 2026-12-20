@@ -84,6 +84,7 @@ function vLearn() {
     { ic: 'plane', t: 'Travel Japanese', d: `Airport, trains, hotels, restaurants. Next: ${esc(tu.t)}`, act: "S.ptab='travel';App.go('path')" },
     { ic: 'book', t: 'Textbooks', d: 'Follow Genki I & II or Basic Kanji Book, lesson by lesson', act: "App.go('books')", meta: settings.book && settings.book.id ? `Lesson ${settings.book.L}` : '' },
     { ic: 'chat', t: 'Everyday situations', d: 'The words and phrases for shops, stations, doctors and more', act: "App.go('vocab','sit')" },
+    { ic: 'town', t: 'School', d: 'Start like a child with picture games, then move up grade by grade to university level', act: "App.go('school')" },
     { ic: 'chat', t: 'Everyday expressions', d: 'How people really talk: reacting, agreeing, saying no politely, and who you can say what to', act: "App.exLesson(null);App.go('expr')" },
     ...(ANKI.decks.length ? [{ ic: 'deck', t: 'My Anki decks', d: 'Lessons built from the decks you imported', act: "S.ptab='anki';App.go('path')", meta: `${ANKI.decks.length} deck${ANKI.decks.length === 1 ? '' : 's'}` }] : [])
   ];
@@ -119,7 +120,8 @@ function vPractice() {
     ...(ANKI.decks.length ? [{ ic: 'deck', t: 'Deck quiz', d: 'Test yourself on everything in your Anki decks', act: 'App.dquiz()' }] : [])
   ];
   const use = [
-    { ic: 'chat', t: 'Chat with Yui', d: 'Hold a conversation at your level, with corrections explained in English', act: "App.go('chat')" },
+    ...(settings.kid ? [] : [{ ic: 'chat', t: 'Chat with Yui', d: 'Hold a conversation at your level, with corrections explained in English', act: "App.go('chat')" }]),
+    { ic: 'town', t: 'School', d: 'Games for kids and beginners, then grade by grade up to university level', act: "App.go('school')" },
     { ic: 'town', t: 'Play: the town', d: 'Talk your way through shops, trains and cafés', act: "App.go('play')" }
   ];
   return `<h1>Practice</h1><p class="sub">Keep what you’ve learned. Start with what’s due, then drill a skill.</p>
@@ -132,7 +134,7 @@ function vPractice() {
 /* ---------- Explore ---------- */
 function vExplore() {
   const tiles = [
-    { ic: 'chat', t: 'Chat with Yui', d: 'Practise real conversation in Japanese at your level, with corrections', act: "App.go('chat')" },
+    ...(settings.kid ? [] : [{ ic: 'chat', t: 'Chat with Yui', d: 'Practise real conversation in Japanese at your level, with corrections', act: "App.go('chat')" }]),
     { ic: 'town', t: 'Play: the town', d: 'Walk around a Japanese town and talk your way through shops, trains and cafés', act: "App.go('play')" }
   ];
   return `<h1>Explore</h1><p class="sub">Use your Japanese in freer settings, once the lessons feel comfortable.</p>

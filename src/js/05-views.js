@@ -69,6 +69,7 @@ function vLibrary() {
     { ic: 'book', t: 'Reading', d: 'Graded passages N5–N1 with questions', act: "App.go('read')", meta: String(READ.length) },
     { ic: 'book', t: 'Textbooks', d: 'Genki I & II and Basic Kanji Book, lesson by lesson', act: "App.go('books')" },
     { ic: 'chat', t: 'Everyday situations', d: 'Phrases for shops, stations, restaurants and more', act: "App.go('vocab','sit')" },
+    { ic: 'town', t: 'School', d: 'Learn like a child, then grow up: preschool picture games to university-level seminars', act: "App.go('school')" },
     { ic: 'chat', t: 'Everyday expressions', d: 'What people actually say: reactions, agreeing, saying no, fillers, slang', act: "App.exLesson(null);App.go('expr')" },
     { ic: 'topics', t: 'Words by topic', d: 'Family, food, shopping, travel, work, feelings and more, picked by hand', act: "App.topicOpen('')" },
     { ic: 'star', t: 'My lists', d: 'Words and kanji you starred, words saved while reading, and difficult cards', act: "App.go('lists')", meta: String(lists.star.length + lists.saved.length) },
@@ -314,6 +315,7 @@ function vSettings() {
     <div class="set" style="display:block"><b>Appearance</b><span>${settings.skin === 'terminal' ? 'The Terminal design is always dark' : 'System follows your phone or computer setting'}</span>
       ${settings.skin === 'terminal' ? '' : `<div style="margin-top:10px">${seg([['system', 'System'], ['light', '☀️ Light'], ['dark', '🌙 Dark']], settings.theme, 'App.theme')}</div>`}</div>
     <div class="set"><div><b>Pictures</b><span>Show pictures on words and kanji. Pictures from your Anki decks come first</span></div><label class="sw"><input type="checkbox" ${settings.pics ? 'checked' : ''} onchange="App.set('pics',this.checked)"><span></span></label></div>
+    ${kidSettingHtml()}
     <div class="set"><div><b>Learning style</b><span>Game adds belts, XP, stars, badges and celebrations. Normal keeps it calm.</span></div>${seg([['normal', 'Normal'], ['game', 'Game']], settings.style === 'game' ? 'game' : 'normal', 'App.styleSet')}</div>
     ${focusRow()}
     <div class="set"><div><b>Daily goal</b><span>Minutes of study a day. Counts time in lessons, quizzes and reviews</span></div>${seg([['10', '10 min'], ['15', '15 min'], ['20', '20 min'], ['30', '30 min']], String(settings.goalMin || 15), 'App.goalSet')}</div>

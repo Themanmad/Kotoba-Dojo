@@ -223,7 +223,7 @@ const App = {
   startLearn: kind => { S.back = null; startLearn(kind); }, learnMore() { const s = S.session; if (s && s.mode === 'learn') startLearn(s.kind, { used: s.used, round: s.round, custom: s.custom, back: s.back }); },
   startTest: () => startTest(), answer, next,
   startCards: kind => { S.back = null; startCards(kind); }, cram: kind => { S.back = null; startCards(kind, true); }, flip, rate, back,
-  retry() { const s = S.session; const items = shuffle(s.results.filter(r => !r.ok).map(r => r.item)); S.session = { mode: 'test', kind: s.kind, pool: s.pool, queue: items, idx: 0, dir: s.dir, results: [] }; nextQ(); },
+  retry() { const s = S.session; const items = shuffle(s.results.filter(r => !r.ok).map(r => r.item)); S.session = { mode: 'test', kind: s.kind, pool: s.pool, queue: items, idx: 0, dir: s.dir, results: [], back: s.back }; nextQ(); },
   newTest() { S.session = null; S.view = 'vocab'; S.vtab = 'test'; render(); },
   endSession() {
     const s = S.session; if (!App.leaveExam()) return; S.session = null;

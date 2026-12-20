@@ -52,7 +52,7 @@ function rvEnsure() {
   const late = !LATE.ready && !LATE.failed && hasExprCards();   // expression cards need late.js
   const need = DATA.mode === 'full' && (LV.some(l => !isLoaded('vocab', l) && !DATA.failed['vocab' + l]) || (grammarFull() && LV.some(l => !isLoaded('grammar', l) && !DATA.failed['grammar' + l])));
   if (!need && !late) return true;
-  if (!rvLoading) rvLoading = Promise.all([need ? loadAllVocab() : null, need && grammarFull() ? loadGrammar(LV) : null, late ? lateReady() : null]).catch(() => {}).then(() => { rvLoading = null; if (['review', 'progress', 'topics'].includes(S.view) && !S.session) render(); });
+  if (!rvLoading) rvLoading = Promise.all([need ? loadAllVocab() : null, need && grammarFull() ? loadGrammar(LV) : null, late ? lateReady() : null]).catch(() => {}).then(() => { rvLoading = null; if (['review', 'progress', 'topics', 'school'].includes(S.view) && !S.session) render(); });
   return false;
 }
 function startReview(src = 'due', kind = 'all') {

@@ -116,9 +116,10 @@ function nextQ() {
   if (s.idx >= list.length) { s.done = true; render(); window.scrollTo(0, 0); return; }
   item = list[s.idx];
   let dir = s.dir;
+  const kind = s.kind === 'mix' ? item.kind : s.kind;   // a mixed exam: each question in its own kind
   if (dir === 'kread') dir = pick([...(item.on.length ? ['k2on'] : []), ...(item.kun.length ? ['k2kun'] : []), 'kctx']);
-  if (dir === 'mix') dir = pick(s.kind === 'vocab' ? ['jp2en', 'en2jp', ...(picAsk(item) ? ['p2w'] : []), ...(item.au ? ['hear'] : [])] : s.kind === 'grammar' ? ['gfill', 'gfill', 'g2m', 'm2g'] : s.kind === 'kana' ? ['k2r', 'r2k', 'pair'] : ['k2m', 'm2k', ...(item.on.length ? ['k2on'] : []), ...(item.kun.length ? ['k2kun'] : []), ...(item.pic && settings.pics ? ['p2k'] : [])]);
-  s.q = makeQ(s.kind, item, dir); s.answered = false; s.chosen = -1; s.undo = null;
+  if (dir === 'mix') dir = pick(kind === 'vocab' ? ['jp2en', 'en2jp', ...(picAsk(item) ? ['p2w'] : []), ...(item.au ? ['hear'] : [])] : kind === 'grammar' ? ['gfill', 'gfill', 'g2m', 'm2g'] : kind === 'kana' ? ['k2r', 'r2k', 'pair'] : ['k2m', 'm2k', ...(item.on.length ? ['k2on'] : []), ...(item.kun.length ? ['k2kun'] : []), ...(item.pic && settings.pics ? ['p2k'] : [])]);
+  s.q = makeQ(kind, item, dir); s.answered = false; s.chosen = -1; s.undo = null;
   render(); window.scrollTo(0, 0); if (s.q.type) typeFocus();
   if (s.q.autoplay) setTimeout(() => { if (S.session === s && !s.answered) playAudio(s.q.autoplay); }, 250);
   else if (settings.autoSpeak && s.q.jp) playAudio(s.q.au);
@@ -230,7 +231,7 @@ function renderSession() {
   if (s.done) return s.mode === 'learn' ? renderLearnDone() : renderResults();
   const q = s.q, test = s.mode === 'test', list = test ? s.queue : s.deck;
   const retry = !test && s.first.has(q.item.id) && !s.answered;
-  const kindL = { vocab: 'Words', kanji: 'Kanji', grammar: 'Grammar', kana: 'Kana' }[s.kind] || '';
+  const kindL = s.school ? (s.school.exam ? 'Graduation exam' : 'Class') : ({ vocab: 'Words', kanji: 'Kanji', grammar: 'Grammar', kana: 'Kana' }[s.kind] || '');
   const pos = test ? `${s.idx + 1} of ${s.queue.length}` : `${Math.min(s.first.size + (s.first.has(q.item.id) ? 0 : 1), s.unique)} of ${s.unique}`;
   const head = `<span class="qtitle">${test ? 'Test' : 'Learn'} · ${kindL} · ${pos}${retry ? ' · try again' : ''}</span>${s.mode === 'learn' && s.streak >= 2 ? `<span class="combo${s.answered && q.opts[s.chosen].ok ? ' bump' : ''}">×${s.streak}</span>` : '<span style="width:34px"></span>'}`;
   // route-style progress: one stop per question, filled green / red as you go
@@ -272,12 +273,12 @@ function renderResults() {
   const s = S.session, n = s.results.length, ok = s.results.filter(r => r.ok).length, pct = n ? Math.round(ok / n * 100) : 0;
   const msg = pct >= 90 ? '素晴らしい! Excellent' : pct >= 70 ? 'いいね! Good work' : pct >= 50 ? 'もう少し! Getting there' : 'がんばって! Keep practising';
   const missed = s.results.filter(r => !r.ok);
-  const rows = missed.map(({ item: x }) => x.kind === 'kana' ? `<button class="row" data-open="${esc(x.id)}"><span class="rw jp" style="font-size:28px;min-width:44px">${esc(x.ch)}</span><span class="rm">${esc(x.ro)}</span></button>` : x.kind === 'vocab' ? vRow(x)
+  const rows = missed.map(({ item: x }) => x.kind === 'grammar' ? gRow(x) : x.kind === 'kana' ? `<button class="row" data-open="${esc(x.id)}"><span class="rw jp" style="font-size:28px;min-width:44px">${esc(x.ch)}</span><span class="rm">${esc(x.ro)}</span></button>` : x.kind === 'vocab' ? vRow(x)
     : `<button class="row" data-open="${esc(x.id)}"><span class="rw jp" style="font-size:28px;min-width:44px">${x.k}</span><span class="rm">${esc(x.m)} · <span class="jp">${esc(kRead(x))}</span></span>${freqBadge(x.freq, true)}</button>`).join('');
-  return `<div class="card score"><div class="muted">Your score</div><div class="big">${pct}%</div><div>${ok} of ${n} correct</div><div style="margin-top:6px;font-weight:600">${msg}</div></div>
+  return `${s.school ? schoolAfter(s) : ''}<div class="card score"><div class="muted">Your score</div><div class="big">${pct}%</div><div>${ok} of ${n} correct</div><div style="margin-top:6px;font-weight:600">${msg}</div></div>
   ${missed.length ? `<div class="label">To review (${missed.length}) — tap for details</div><div class="list force">${rows}</div>
   <button class="btn" onclick="App.retry()">Retest my mistakes</button>` : `<p class="note" style="text-align:center">Perfect run — nothing to review.</p>`}
-  <button class="btn sec" onclick="App.newTest()">New test</button>
+  ${s.school ? '' : '<button class="btn sec" onclick="App.newTest()">New test</button>'}
   <button class="btn line" onclick="App.endSession()">Done</button>`;
 }
 
