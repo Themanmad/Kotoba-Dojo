@@ -316,7 +316,7 @@ function vSettings() {
         <div class="pv" style="background:${k.bg};font-family:${k.font}"><b style="color:${k.ink}">${k.sample}</b><i style="background:${k.accent};width:70%;box-shadow:${k.glow}"></i><i style="background:${k.line};width:45%"></i></div>
         <span>${k.name}<br><small>${k.desc}</small></span></button>`).join('')}</div></div>
     <div class="set" style="display:block"><b>Appearance</b><span>${settings.skin === 'terminal' ? 'The Terminal design is always dark' : 'System follows your phone or computer setting'}</span>
-      ${settings.skin === 'terminal' ? '' : `<div style="margin-top:10px">${seg([['system', 'System'], ['light', '☀️ Light'], ['dark', '🌙 Dark']], settings.theme, 'App.theme')}</div>`}</div>
+      ${settings.skin === 'terminal' ? '' : `<div style="margin-top:10px">${seg([['system', 'System'], ['light', `<span class="seg-ic">${ICON.sun}</span>Light`], ['dark', `<span class="seg-ic">${ICON.moon}</span>Dark`]], settings.theme, 'App.theme')}</div>`}</div>
     <div class="set"><div><b>Pictures</b><span>Show pictures on words and kanji. Pictures from your Anki decks come first</span></div><label class="sw"><input type="checkbox" ${settings.pics ? 'checked' : ''} onchange="App.set('pics',this.checked)"><span></span></label></div>
     ${kidSettingHtml()}
     <div class="set"><div><b>Learning style</b><span>Game adds belts, XP, stars, badges and celebrations. Normal keeps it calm.</span></div>${seg([['normal', 'Normal'], ['game', 'Game']], settings.style === 'game' ? 'game' : 'normal', 'App.styleSet')}</div>

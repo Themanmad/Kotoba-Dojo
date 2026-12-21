@@ -126,3 +126,20 @@ The default Dojo design (ivory, charcoal ink and muted vermilion, with Shippori 
 ## 8. Deployment
 
 The project builds and deploys on GitHub Pages through the existing workflow, with no backend, no new dependencies and relative paths. Existing progress, settings and backups are untouched.
+
+## Addendum: UI/UX review (ui-ux-pro-max checklist), 21 Dec 2026
+
+Every main view was measured at 390 px as a touch device, in light and dark mode. The checks covered touch targets, text contrast, text under 12 px, and emoji used as icons.
+
+- **Touch targets:** on touch screens, the header buttons (search, theme, profile, logo) were 34 px; they are now 44 px. Segmented controls, chips, small buttons and the grammar level tabs are also at least 44 px tall.
+- **Furigana:** never smaller than 10 px. It was 8.8–9.4 px in sentences on phones.
+- **Small text:** labels at 10.5–11.5 px (week days, calendar key, tile meanings, chip counts, mode labels) are now 12 px.
+- **Contrast:**
+  - School grade names were written in the grade colour (orange on ivory, 2.0:1). They are now mixed toward the ink colour to pass in both themes.
+  - The station-sign banner had white text on the light line colours in dark mode (2.1:1). It now uses dark text.
+- **Emoji as icons replaced:**
+  - The theme switch uses SVG sun and moon icons.
+  - Grammar chapters show a seal with the chapter's first character (基, 時, 理…) instead of 🧱 💭 🧭.
+  - School uses SVG lock and graduation-cap icons, and a drawn はなまる instead of 💮.
+  - Emoji inside chat messages and the kanji part pictures are content, so they stay.
+- **Not adopted:** the tool's generic design system for "education apps" (indigo, claymorphism, Comic Neue, a testimonials landing page) contradicts the brief's direction (washi, navy, muted red, no generic look) and doesn't fit a study app, so it wasn't applied.

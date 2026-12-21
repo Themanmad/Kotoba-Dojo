@@ -115,6 +115,7 @@ const starsOf = id => school.done[id] || 0;
 const starRow = n => `<span class="sc-stars" aria-label="${n} of 3 stars">${[1, 2, 3].map(i => `<i class="${i <= n ? 'on' : ''}">★</i>`).join('')}</span>`;
 
 /* ---------- views ---------- */
+const HANAMARU = '<svg class="hanamaru" viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke="#D2353A" stroke-width="2.4" stroke-linecap="round"><path d="M20 9c5 0 9 4.5 8.6 9.5-.4 4.7-4.8 8-9.3 7.5-4.2-.5-7-4.4-6.3-8.3.6-3.4 3.9-5.6 7.1-5 2.8.5 4.6 3.2 4 5.8"/><path d="M20 3.5c3.5 0 5.4 2.6 5.9 4.4 2.2-1.6 6-1.8 8.3.8 2 2.3 1.6 5.6.6 7.2 2.3.9 4.3 3.6 3.4 6.8-.8 3-3.8 4.4-5.6 4.4.8 2.4.2 5.8-2.6 7.4-2.7 1.6-5.8.6-7.2-.8-1.3 2-4.3 3.6-7.4 2.4-2.9-1.1-3.9-4.1-3.6-6.1-2.4.3-5.6-.9-6.7-3.9-1.1-3.1.8-6 2.8-7-1.6-1.8-2.3-5.4.2-7.9 2.4-2.4 5.9-1.8 7.6-.6.6-2.3 2.9-4.3 6.3-4.3z"/></g></svg>';
 const SCH = () => S.sch || (S.sch = { g: null, run: null, subj: null });
 function vSchool() {
   if (!LATE.ready) { loadLate(); return lateWait(); }
@@ -128,7 +129,7 @@ function vSchool() {
     const lock = i > open, C = schoolClasses()[g.id], done = C.filter(c => starsOf(c.id)).length;
     return `<button class="sc-grade${lock ? ' lock' : ''}${i === place && !school.passed[g.id] ? ' here' : ''}" style="--gc:${g.c}" ${lock ? 'disabled aria-disabled="true"' : `onclick="App.scGrade('${g.id}')"`}>
       <span class="sc-g-jp jp">${g.jp}</span><span class="sc-g-n">${g.name}</span><span class="sc-g-l">${esc(g.lv)} · ${esc(g.age)}</span>
-      <span class="sc-g-s">${lock ? `🔒 Pass the ${esc(GRADES[i - 1].name)} graduation exam` : school.passed[g.id] ? `🎓 Graduated · ${done} of ${C.length} classes` : i === place ? `Your level · ${done} of ${C.length} classes` : `${done} of ${C.length} classes`}</span></button>`;
+      <span class="sc-g-s">${lock ? `<span class="sc-ic">${ICON.lock}</span>Pass the ${esc(GRADES[i - 1].name)} graduation exam` : school.passed[g.id] ? `<span class="sc-ic">${ICON.cap}</span>Graduated · ${done} of ${C.length} classes` : i === place ? `Your level · ${done} of ${C.length} classes` : `${done} of ${C.length} classes`}</span></button>`;
   }).join('')}</div>
   <p class="xsrc">You start in the grade that matches what you’ve already learned. Grades below yours stay open. ${settings.kid ? 'Child-friendly mode is on: chat is hidden. A grown-up can turn it off in Settings.' : ''}</p>`;
 }
@@ -139,7 +140,7 @@ function gradeView(g) {
   const subs = [...new Set(C.map(c => c.subj))];
   const nextOf = list => list.find(c => !starsOf(c.id)) || list[0];
   const body = kid
-    ? subs.map(s => { const list = C.filter(c => c.subj === s); return `<h2 class="sc-sub">${esc(s)}</h2><div class="sc-classes">${list.map(c => `<button class="sc-class${starsOf(c.id) === 3 ? ' gold' : ''}" onclick="App.scStart('${c.id}')"><span class="sc-c-t jp">${esc(c.t)}</span><span class="sc-c-s jp">${esc(c.sub)}</span>${starsOf(c.id) ? (starsOf(c.id) === 3 ? '<span class="sc-hana" aria-label="3 stars: はなまる">💮</span>' : starRow(starsOf(c.id))) : '<span class="sc-new">New</span>'}</button>`).join('')}</div>`; }).join('')
+    ? subs.map(s => { const list = C.filter(c => c.subj === s); return `<h2 class="sc-sub">${esc(s)}</h2><div class="sc-classes">${list.map(c => `<button class="sc-class${starsOf(c.id) === 3 ? ' gold' : ''}" onclick="App.scStart('${c.id}')"><span class="sc-c-t jp">${esc(c.t)}</span><span class="sc-c-s jp">${esc(c.sub)}</span>${starsOf(c.id) ? (starsOf(c.id) === 3 ? `<span class="sc-hana" role="img" aria-label="3 stars: はなまる">${HANAMARU}</span>` : starRow(starsOf(c.id))) : '<span class="sc-new">New</span>'}</button>`).join('')}</div>`; }).join('')
     : `<div class="sc-tt">${subs.map(s => { const list = C.filter(c => c.subj === s), d = list.filter(c => starsOf(c.id)).length, nx = nextOf(list), open = st.subj === s;
         return `<section class="card sc-subj"><div class="sc-subj-h"><div><h2>${esc(s)}</h2><span class="muted">${d} of ${list.length} classes</span></div><i class="xbar"><b style="width:${Math.round(100 * d / list.length)}%"></b></i></div>
           <button class="btn" onclick="App.scStart('${nx.id}')">${d ? (d === list.length ? 'Revise' : 'Next class') : 'First class'}: ${esc(nx.t)}</button>
@@ -151,7 +152,7 @@ function gradeView(g) {
   <div class="sc-head" style="--gc:${g.c}"><span class="sc-g-jp jp">${g.jp}</span><h1>${g.name}</h1><p class="sub">${esc(g.lv)}. ${esc(g.style)}</p></div>
   ${teacherHtml(g)}${ask}
   ${C.length ? body : `<div class="card empty-state"><p>The classes for this grade need the full word lists, which load with the app’s data.</p></div>`}
-  <section class="card sc-exam" style="--gc:${g.c}"><h2>${passed ? '🎓 Graduated' : 'Graduation exam'}</h2>
+  <section class="card sc-exam" style="--gc:${g.c}"><h2>${passed ? `<span class="sc-ic">${ICON.cap}</span>Graduated` : 'Graduation exam'}</h2>
     <p>${passed ? `You passed on ${esc(passed)}.${next ? ` ${esc(next.name)} is open.` : ''}` : `${kid ? '12' : '20'} questions from everything in ${esc(g.name)}. Get 80% to graduate${next ? ` and move up to ${esc(next.name)}` : ''}. You can take it any time, even before the classes.`}</p>
     <button class="btn${passed ? ' line' : ''}" onclick="App.scExam('${g.id}')" ${C.length ? '' : 'disabled'}>${passed ? 'Take it again' : 'Take the exam'}</button>
     <p class="muted sc-done">${done} of ${C.length} classes done</p></section>`;
@@ -228,7 +229,7 @@ function kidDone() {
   const s = acc >= .9 ? 3 : acc >= .7 ? 2 : 1;
   const passed = r.exam && acc >= .8;
   return `<div class="card score sc-end" style="--gc:${g.c}">${teacherHtml(g, r.exam ? (passed ? 'そつぎょう おめでとう！' : 'もういちど がんばろう！') : s === 3 ? 'よくできました！' : s === 2 ? 'じょうず！' : 'がんばったね！', r.exam ? (passed ? 'Congratulations on graduating!' : 'Let’s try again soon!') : s === 3 ? 'Very well done!' : s === 2 ? 'Nicely done!' : 'You worked hard!')}
-    ${r.exam ? `<div class="big">${Math.round(acc * 100)}%</div><div>${ok} of ${n} right first time · ${passed ? '🎓 Passed' : 'You need 80% to graduate'}</div>` : `<div class="sc-stamp" aria-label="${s} stars">${s === 3 ? '<span class="sc-hana big">💮</span><b class="jp">よくできました</b>' : starRow(s)}</div><div>${ok} of ${n} right first time</div>`}</div>
+    ${r.exam ? `<div class="big">${Math.round(acc * 100)}%</div><div>${ok} of ${n} right first time · ${passed ? 'Passed' : 'You need 80% to graduate'}</div>` : `<div class="sc-stamp" aria-label="${s} stars">${s === 3 ? `<span class="sc-hana big">${HANAMARU}</span><b class="jp">よくできました</b>` : starRow(s)}</div><div>${ok} of ${n} right first time</div>`}</div>
     <button class="btn" onclick="App.scQuit()">Back to ${esc(g.name)}</button>${r.exam ? '' : `<button class="btn line" onclick="App.scStart('${r.cid}')">Play again</button>`}`;
 }
 
@@ -246,7 +247,7 @@ function schoolAfter(s) {
     if (m.exam) { if (acc >= .8) { const first = !school.passed[m.g]; school.passed[m.g] = today(); saveSchool(); if (first) setTimeout(() => celebrate(`You graduated from ${g.name}!`, '卒業おめでとう！'), 300); } }
     else { school.done[m.cid] = Math.max(starsOf(m.cid), acc >= .9 ? 3 : acc >= .7 ? 2 : 1); saveSchool(); }
   }
-  return m.exam ? `<div class="card sc-exam" style="--gc:${g.c}"><h2>${acc >= .8 ? '🎓 You graduated' : 'Not yet'}</h2><p>${acc >= .8 ? `${esc(g.name)} is complete.${GRADES[gradeIx(m.g) + 1] ? ` ${esc(GRADES[gradeIx(m.g) + 1].name)} is now open.` : ''}` : 'You need 80% to graduate. Go over the classes you found hard, then try again.'}</p></div>`
+  return m.exam ? `<div class="card sc-exam" style="--gc:${g.c}"><h2>${acc >= .8 ? `<span class="sc-ic">${ICON.cap}</span>You graduated` : 'Not yet'}</h2><p>${acc >= .8 ? `${esc(g.name)} is complete.${GRADES[gradeIx(m.g) + 1] ? ` ${esc(GRADES[gradeIx(m.g) + 1].name)} is now open.` : ''}` : 'You need 80% to graduate. Go over the classes you found hard, then try again.'}</p></div>`
     : `<div class="card sc-exam" style="--gc:${g.c}"><h2>Class done ${starRow(school.done[m.cid])}</h2><p class="muted">3 stars: 90% or more. 2 stars: 70% or more.</p></div>`;
 }
 function schoolExam(gid) {

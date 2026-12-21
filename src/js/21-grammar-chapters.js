@@ -191,7 +191,7 @@ function vGrammar() {
   const pct = pts.length ? Math.round(((known + learning * 0.5) / pts.length) * 100) : 0;
   const hero = `<div class="card ghero">
       <div class="gh-prog"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15.9" class="gp-bg"/><circle cx="18" cy="18" r="15.9" class="gp-fg" style="stroke-dasharray:${pct} 100"/></svg><b>${pct}%</b></div>
-      <div class="gh-next">${nx ? `<span class="gh-k">Next up · ${GT[gTheme(nx)].ico} ${esc(GT[gTheme(nx)].en)}</span>
+      <div class="gh-next">${nx ? `<span class="gh-k">Next up · ${esc(GT[gTheme(nx)].en)}</span>
         ${gRev() ? `<div class="gh-mean">${esc(gPurpose(nx))}</div>${gGloss(nx).length ? `<div class="gglos">${gGloss(nx).map(t => `<span>${esc(t)}</span>`).join('')}</div>` : ''}` : `<div class="gh-pat">${gPat(nx)}</div><div class="gh-mean sm">${esc(gGloss(nx).join(' · ') || gPurpose(nx))}</div>`}`
         : `<span class="gh-k">All ${l} points started 🎉</span><div class="gh-mean">Keep them fresh with a workout.</div>`}
         <div class="gh-stats">${fmtN(known)} known · ${fmtN(learning)} learning · ${fmtN(pts.length - known - learning)} new${due ? ` · <b>${fmtN(due)} due</b>` : ''}</div></div>
@@ -219,7 +219,7 @@ function gChapters(l, q) {
     const kn = c.pts.filter(g => status(g.id) === 'known').length, lr = c.pts.filter(g => status(g.id) === 'learning').length;
     const open = S.gopen && c.t.id in S.gopen ? S.gopen[c.t.id] : i === firstOpen;
     return `<div class="gchap ${open ? 'open' : ''}"><button class="gc-head" onclick="App.gChap('${c.t.id}', ${open ? 0 : 1})" aria-expanded="${open}">
-      <span class="gc-ico">${c.t.ico}</span><span class="gc-t"><b>${esc(c.t.en)} <span class="jp">${c.t.jp}</span></b><small>${esc(c.t.s)}</small></span>
+      <span class="gc-ico jp" aria-hidden="true">${esc([...c.t.jp][0])}</span><span class="gc-t"><b>${esc(c.t.en)} <span class="jp">${c.t.jp}</span></b><small>${esc(c.t.s)}</small></span>
       <span class="gc-n">${kn + lr}/${c.pts.length}<i><s style="width:${((kn + lr * 0.5) / c.pts.length) * 100}%"></s></i></span><span class="gc-car">▾</span></button>
       ${open ? `<div class="gc-rows">${c.pts.map(gRow2).join('')}</div>` : ''}</div>`;
   }).join('');
@@ -232,7 +232,7 @@ function gExample(e, g, hideJp) {
 }
 function vGPoint(g) {
   const T = GT[gTheme(g)], rev = gRev() && !S.gshow, p = progress[g.id], sim = gSimilar(g), ex = g.ex.slice(0, 4);
-  const back = `<div class="gp-nav"><button class="ghost" onclick="App.gBack()">‹ Grammar</button><span class="tag lv">${g.lvl}</span><span class="gp-ch">${T.ico} ${esc(T.en)}</span></div>`;
+  const back = `<div class="gp-nav"><button class="ghost" onclick="App.gBack()">‹ Grammar</button><span class="tag lv">${g.lvl}</span><span class="gp-ch">${esc(T.en)}</span></div>`;
   const top = rev
     ? `<div class="card gp-hero rev"><span class="gp-k">What’s the Japanese pattern for…</span><div class="gp-purp big">${esc(gPurpose(g))}</div>
         ${gGloss(g).length ? `<div class="gglos">${gGloss(g).map(t => `<span>${esc(t)}</span>`).join('')}</div>` : ''}
@@ -367,7 +367,7 @@ function gDetail(g) {
   const p = progress[g.id], sim = gSimilar(g);
   return `<div class="detail force gdet">
     <div class="dtop"><div class="gtitle">${gPat(g)}</div></div>${gRomaji(g) ? `<div class="gp-rom">${esc(gRomaji(g))}</div>` : ''}
-    <div class="tags"><span class="tag lv">${g.lvl}</span><span class="tag">${GT[gTheme(g)].ico} ${esc(GT[gTheme(g)].en)}</span></div>
+    <div class="tags"><span class="tag lv">${g.lvl}</span><span class="tag">${esc(GT[gTheme(g)].en)}</span></div>
     <div class="gp-purp">${esc(gPurpose(g))}</div>${gGloss(g).length ? `<div class="gglos">${gGloss(g).map(t => `<span>${esc(t)}</span>`).join('')}</div>` : ''}
     ${g.fm ? `<div class="gbuild" style="margin-top:12px">${gBlocks(g.fm)}</div>` : ''}
     ${g.ex.length ? `<div class="mini">Examples</div>${g.ex.slice(0, 3).map(e => gExample(e, g)).join('')}` : ''}
