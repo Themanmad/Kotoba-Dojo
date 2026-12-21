@@ -26,7 +26,11 @@
 :root[data-skin="clay"] :is(h1,h2,h3,.btn,.hub-tile b,nav.tabs button){font-family:var(--ffd)}
 :root[data-skin="clay"] h1{font-weight:800;letter-spacing:-.01em}
 :root[data-skin="clay"] .jp,:root[data-skin="clay"] ruby{font-family:var(--ffj)}
-:root[data-skin="clay"] :is(.card,.row,.hub-tile,.choice,.xles-b,.sc-class,.sc-grade,.xopt,.sc-opt,.mode,.tile,.stat){border-width:3px;border-color:var(--line);border-radius:var(--r-tile);box-shadow:var(--shadow)}
+/* the clay is spent on what you press: buttons, answers, rows and tiles are thick and puffy;
+   containers that only hold content stay flat, with a thin line, so the pressable things stand out */
+:root[data-skin="clay"] :is(.row,.hub-tile,.choice,.xles-b,.sc-class,.sc-grade,.xopt,.sc-opt,.mode,.tile){border-width:3px;border-color:var(--line);border-radius:var(--r-tile);box-shadow:var(--shadow)}
+:root[data-skin="clay"] .card{border:1.5px solid var(--line);border-radius:18px;box-shadow:none;background:color-mix(in srgb,var(--card) 88%,var(--bg))}
+:root[data-skin="clay"] .card .card{background:var(--card)}
 :root[data-skin="clay"] :is(.btn,.chip,.seg,.themebtn,.profbtn){border-radius:var(--r-pill)}
 :root[data-skin="clay"] .btn{border:3px solid color-mix(in srgb,var(--accent) 70%,#000);box-shadow:inset 3px 3px 6px rgba(255,255,255,.35),inset -3px -4px 6px rgba(0,0,0,.18),4px 6px 14px rgba(79,70,229,.25);transition:transform .2s ease-out,box-shadow .2s ease-out}
 :root[data-skin="clay"] .btn:is(.sec,.line){border-color:var(--line);box-shadow:var(--shadow)}
@@ -46,26 +50,46 @@
 :root[data-skin="clay"] :is(.btn,.chip,.row,.choice,.hub-tile,.seg button,.mode):focus-visible{outline:3px solid #16A34A;outline-offset:3px}
 @media (prefers-reduced-motion:reduce){:root[data-skin="clay"] :is(.btn,.chip,.row,.choice,.hub-tile,.sc-opt,.xopt,.mode){transition:none}:root[data-skin="clay"] :is(.btn,.chip,.row,.choice,.hub-tile,.sc-opt,.xopt,.mode):active:not(:disabled){transform:none}}
 
-/* ---------- landing page (any design; dressed up most in Clay) ---------- */
-.lp{display:grid;gap:18px}
-.lp-hero{text-align:center;padding:28px 18px 24px}
-.lp-hero .lp-kana{font-family:var(--ffj);font-size:52px;line-height:1;margin:0 0 8px;color:var(--accent)}
-.lp-hero h1{font-size:clamp(28px,7vw,40px);margin:0 0 10px;line-height:1.15}
-.lp-hero p{max-width:46ch;margin:0 auto 18px;color:var(--muted);font-size:17px;line-height:1.55}
-.lp-cta{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}.lp-cta .btn{width:auto;min-width:180px;margin:0}
-.lp h2{font-size:22px;margin:0 0 6px}
-.lp-sec>p{margin:0 0 12px;color:var(--muted);line-height:1.55}
-.lp-prob{display:grid;gap:10px}
-.lp-prob div{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:start}
-.lp-prob b.n{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--accent-soft);color:var(--accent);font-family:var(--ffd)}
-.lp-feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
-.lp-feat .card{display:grid;gap:6px}.lp-feat .card h3{margin:0;font-size:17px}.lp-feat .card p{margin:0;color:var(--muted);font-size:15px;line-height:1.5}
-.lp-feat .ic{width:40px;height:40px;border-radius:14px;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent)}.lp-feat .ic svg{width:22px;height:22px}
-.lp-nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;text-align:center}
-.lp-nums b{display:block;font-family:var(--ffd);font-size:28px;color:var(--accent)}.lp-nums span{font-size:14px;color:var(--muted)}
-.lp-q{min-height:150px;display:grid;align-content:center;gap:8px;text-align:center}
-.lp-q blockquote{margin:0;font-size:18px;line-height:1.5;font-style:italic}.lp-q cite{font-style:normal;color:var(--muted);font-size:14px}
-.lp-qnav{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:10px}.lp-qnav button{width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:var(--card);color:var(--ink);font-size:20px;cursor:pointer}
-.lp-empty{color:var(--muted);font-size:15px}
-.lp-end{text-align:center;padding:24px 18px}
+/* ---------- welcome page ----------
+   No card grid, stat tiles or numbered markers: one pressable clay tile in the hero (today's real
+   word, which turns over like a review), then plain reading sections led by kanji stamps. */
+.lp{display:grid;gap:34px;padding-bottom:12px}
+.lp h1{font-size:clamp(30px,8vw,46px);line-height:1.08;margin:0 0 14px;letter-spacing:-.015em;max-width:14ch}
+.lp h2{font-size:22px;margin:0 0 10px}
+.lp p{line-height:1.6;max-width:62ch}
+.lp-hero{display:grid;gap:22px;align-items:center;padding-top:8px}
+.lp-hero-t p{margin:0;font-size:17.5px;color:var(--muted)}
+@media (min-width:760px){.lp-hero{grid-template-columns:1.2fr 1fr;gap:36px}}
+.lp-hero-c{display:grid;justify-items:center;gap:10px}
+.lp-tile{display:grid;place-items:center;align-content:center;gap:6px;width:min(280px,78vw);aspect-ratio:1;border-radius:34px;border:4px solid color-mix(in srgb,var(--accent) 55%,var(--line));background:var(--card);color:var(--ink);font:inherit;cursor:pointer;transform:rotate(-2.5deg);
+  box-shadow:inset 6px 6px 12px rgba(255,255,255,.9),inset -8px -10px 16px rgba(79,70,229,.16),10px 16px 0 -2px color-mix(in srgb,var(--accent) 22%,var(--bg)),14px 22px 30px rgba(79,70,229,.22);transition:transform .25s ease-out,box-shadow .25s ease-out}
+.lp-tile:active{transform:rotate(-2.5deg) translateY(6px);box-shadow:inset 4px 4px 10px rgba(255,255,255,.8),inset -6px -8px 14px rgba(79,70,229,.18),4px 6px 0 -2px color-mix(in srgb,var(--accent) 22%,var(--bg))}
+.lp-tile.flipped{transform:rotate(1.5deg);border-color:var(--ok)}
+.lp-tile-w{font-size:clamp(52px,15vw,76px);line-height:1.1;font-weight:700}
+.lp-tile-r{font-size:20px;color:var(--accent)}
+.lp-tile-m{font-size:17px;padding:0 18px;text-align:center}
+.lp-tile-hint{font-size:14px;color:var(--muted)}
+.lp-tile-note{margin:0;font-size:14px;color:var(--muted);text-align:center;max-width:30ch}
+.lp-sec{padding:0 2px}
+.lp-why p{font-size:17px;margin:0}
+.lp-what{list-style:none;margin:0;padding:0;display:grid;gap:18px}
+@media (min-width:760px){.lp-what{grid-template-columns:1fr 1fr;column-gap:28px}}
+.lp-what li{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:start}
+.lp-what b{font-family:var(--ffd);font-size:18px}
+.lp-what p{margin:2px 0 0;color:var(--muted);font-size:15.5px}
+.lp-stamp{display:grid;place-items:center;width:52px;height:52px;border-radius:16px;font-size:28px;font-weight:700;color:var(--accent);background:var(--accent-soft);border:3px solid color-mix(in srgb,var(--accent) 30%,transparent);box-shadow:inset 3px 3px 5px rgba(255,255,255,.7),inset -3px -4px 6px rgba(79,70,229,.14)}
+.lp-what li:nth-child(3n+2) .lp-stamp{color:var(--ok);background:var(--ok-soft);border-color:color-mix(in srgb,var(--ok) 30%,transparent)}
+.lp-inside{margin:18px 0 0;font-size:15px;color:var(--muted)}
+.lp-say{border-left:4px solid var(--line);padding-left:16px}
+.lp-q{margin:0}.lp-q blockquote{margin:0 0 6px;font-size:19px;line-height:1.5}.lp-q figcaption{color:var(--muted);font-size:14px}
+.lp-qnav{display:flex;align-items:center;gap:12px;margin-top:12px;color:var(--muted);font-size:14px}
+.lp-qnav button{width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:var(--card);color:var(--ink);font-size:20px;cursor:pointer}
+.lp-empty{margin:0;color:var(--muted)}
+.lp-end p{margin:0 0 14px;color:var(--muted)}
+.lp-cta{display:flex;flex-wrap:wrap;gap:10px}.lp-cta .btn{width:auto;min-width:170px;margin:0}
+@media (prefers-reduced-motion:reduce){.lp-tile{transition:none;transform:none}.lp-tile:active,.lp-tile.flipped{transform:none}}
+:root:not([data-skin="clay"]) .lp-tile{box-shadow:var(--shadow);border-width:2px}
 :root[data-skin="clay"] .tag.lv[style*="--lc:var(--accent)"]{color:var(--on-accent)}
+:root[data-skin="clay"][data-theme="dark"] .lp-tile,:root[data-skin="clay"][data-theme="dark"] .lp-stamp{box-shadow:inset 3px 3px 6px rgba(255,255,255,.06),inset -6px -8px 14px rgba(0,0,0,.35),10px 16px 0 -2px #2B2870,14px 22px 30px rgba(0,0,0,.45)}
+:root[data-skin="clay"][data-theme="dark"] .lp-stamp{box-shadow:inset 2px 2px 4px rgba(255,255,255,.06),inset -3px -4px 6px rgba(0,0,0,.3)}
+@media (prefers-color-scheme: dark){:root[data-skin="clay"]:not([data-theme="light"]) .lp-tile{box-shadow:inset 3px 3px 6px rgba(255,255,255,.06),inset -6px -8px 14px rgba(0,0,0,.35),10px 16px 0 -2px #2B2870,14px 22px 30px rgba(0,0,0,.45)}:root[data-skin="clay"]:not([data-theme="light"]) .lp-stamp{box-shadow:inset 2px 2px 4px rgba(255,255,255,.06),inset -3px -4px 6px rgba(0,0,0,.3)}}

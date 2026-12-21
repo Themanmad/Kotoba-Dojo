@@ -1999,7 +1999,11 @@ ruby rt{font-size:max(.55em,10px)}
 :root[data-skin="clay"] :is(h1,h2,h3,.btn,.hub-tile b,nav.tabs button){font-family:var(--ffd)}
 :root[data-skin="clay"] h1{font-weight:800;letter-spacing:-.01em}
 :root[data-skin="clay"] .jp,:root[data-skin="clay"] ruby{font-family:var(--ffj)}
-:root[data-skin="clay"] :is(.card,.row,.hub-tile,.choice,.xles-b,.sc-class,.sc-grade,.xopt,.sc-opt,.mode,.tile,.stat){border-width:3px;border-color:var(--line);border-radius:var(--r-tile);box-shadow:var(--shadow)}
+/* the clay is spent on what you press: buttons, answers, rows and tiles are thick and puffy;
+   containers that only hold content stay flat, with a thin line, so the pressable things stand out */
+:root[data-skin="clay"] :is(.row,.hub-tile,.choice,.xles-b,.sc-class,.sc-grade,.xopt,.sc-opt,.mode,.tile){border-width:3px;border-color:var(--line);border-radius:var(--r-tile);box-shadow:var(--shadow)}
+:root[data-skin="clay"] .card{border:1.5px solid var(--line);border-radius:18px;box-shadow:none;background:color-mix(in srgb,var(--card) 88%,var(--bg))}
+:root[data-skin="clay"] .card .card{background:var(--card)}
 :root[data-skin="clay"] :is(.btn,.chip,.seg,.themebtn,.profbtn){border-radius:var(--r-pill)}
 :root[data-skin="clay"] .btn{border:3px solid color-mix(in srgb,var(--accent) 70%,#000);box-shadow:inset 3px 3px 6px rgba(255,255,255,.35),inset -3px -4px 6px rgba(0,0,0,.18),4px 6px 14px rgba(79,70,229,.25);transition:transform .2s ease-out,box-shadow .2s ease-out}
 :root[data-skin="clay"] .btn:is(.sec,.line){border-color:var(--line);box-shadow:var(--shadow)}
@@ -2019,29 +2023,49 @@ ruby rt{font-size:max(.55em,10px)}
 :root[data-skin="clay"] :is(.btn,.chip,.row,.choice,.hub-tile,.seg button,.mode):focus-visible{outline:3px solid #16A34A;outline-offset:3px}
 @media (prefers-reduced-motion:reduce){:root[data-skin="clay"] :is(.btn,.chip,.row,.choice,.hub-tile,.sc-opt,.xopt,.mode){transition:none}:root[data-skin="clay"] :is(.btn,.chip,.row,.choice,.hub-tile,.sc-opt,.xopt,.mode):active:not(:disabled){transform:none}}
 
-/* ---------- landing page (any design; dressed up most in Clay) ---------- */
-.lp{display:grid;gap:18px}
-.lp-hero{text-align:center;padding:28px 18px 24px}
-.lp-hero .lp-kana{font-family:var(--ffj);font-size:52px;line-height:1;margin:0 0 8px;color:var(--accent)}
-.lp-hero h1{font-size:clamp(28px,7vw,40px);margin:0 0 10px;line-height:1.15}
-.lp-hero p{max-width:46ch;margin:0 auto 18px;color:var(--muted);font-size:17px;line-height:1.55}
-.lp-cta{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}.lp-cta .btn{width:auto;min-width:180px;margin:0}
-.lp h2{font-size:22px;margin:0 0 6px}
-.lp-sec>p{margin:0 0 12px;color:var(--muted);line-height:1.55}
-.lp-prob{display:grid;gap:10px}
-.lp-prob div{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:start}
-.lp-prob b.n{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--accent-soft);color:var(--accent);font-family:var(--ffd)}
-.lp-feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
-.lp-feat .card{display:grid;gap:6px}.lp-feat .card h3{margin:0;font-size:17px}.lp-feat .card p{margin:0;color:var(--muted);font-size:15px;line-height:1.5}
-.lp-feat .ic{width:40px;height:40px;border-radius:14px;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent)}.lp-feat .ic svg{width:22px;height:22px}
-.lp-nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;text-align:center}
-.lp-nums b{display:block;font-family:var(--ffd);font-size:28px;color:var(--accent)}.lp-nums span{font-size:14px;color:var(--muted)}
-.lp-q{min-height:150px;display:grid;align-content:center;gap:8px;text-align:center}
-.lp-q blockquote{margin:0;font-size:18px;line-height:1.5;font-style:italic}.lp-q cite{font-style:normal;color:var(--muted);font-size:14px}
-.lp-qnav{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:10px}.lp-qnav button{width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:var(--card);color:var(--ink);font-size:20px;cursor:pointer}
-.lp-empty{color:var(--muted);font-size:15px}
-.lp-end{text-align:center;padding:24px 18px}
+/* ---------- welcome page ----------
+   No card grid, stat tiles or numbered markers: one pressable clay tile in the hero (today's real
+   word, which turns over like a review), then plain reading sections led by kanji stamps. */
+.lp{display:grid;gap:34px;padding-bottom:12px}
+.lp h1{font-size:clamp(30px,8vw,46px);line-height:1.08;margin:0 0 14px;letter-spacing:-.015em;max-width:14ch}
+.lp h2{font-size:22px;margin:0 0 10px}
+.lp p{line-height:1.6;max-width:62ch}
+.lp-hero{display:grid;gap:22px;align-items:center;padding-top:8px}
+.lp-hero-t p{margin:0;font-size:17.5px;color:var(--muted)}
+@media (min-width:760px){.lp-hero{grid-template-columns:1.2fr 1fr;gap:36px}}
+.lp-hero-c{display:grid;justify-items:center;gap:10px}
+.lp-tile{display:grid;place-items:center;align-content:center;gap:6px;width:min(280px,78vw);aspect-ratio:1;border-radius:34px;border:4px solid color-mix(in srgb,var(--accent) 55%,var(--line));background:var(--card);color:var(--ink);font:inherit;cursor:pointer;transform:rotate(-2.5deg);
+  box-shadow:inset 6px 6px 12px rgba(255,255,255,.9),inset -8px -10px 16px rgba(79,70,229,.16),10px 16px 0 -2px color-mix(in srgb,var(--accent) 22%,var(--bg)),14px 22px 30px rgba(79,70,229,.22);transition:transform .25s ease-out,box-shadow .25s ease-out}
+.lp-tile:active{transform:rotate(-2.5deg) translateY(6px);box-shadow:inset 4px 4px 10px rgba(255,255,255,.8),inset -6px -8px 14px rgba(79,70,229,.18),4px 6px 0 -2px color-mix(in srgb,var(--accent) 22%,var(--bg))}
+.lp-tile.flipped{transform:rotate(1.5deg);border-color:var(--ok)}
+.lp-tile-w{font-size:clamp(52px,15vw,76px);line-height:1.1;font-weight:700}
+.lp-tile-r{font-size:20px;color:var(--accent)}
+.lp-tile-m{font-size:17px;padding:0 18px;text-align:center}
+.lp-tile-hint{font-size:14px;color:var(--muted)}
+.lp-tile-note{margin:0;font-size:14px;color:var(--muted);text-align:center;max-width:30ch}
+.lp-sec{padding:0 2px}
+.lp-why p{font-size:17px;margin:0}
+.lp-what{list-style:none;margin:0;padding:0;display:grid;gap:18px}
+@media (min-width:760px){.lp-what{grid-template-columns:1fr 1fr;column-gap:28px}}
+.lp-what li{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:start}
+.lp-what b{font-family:var(--ffd);font-size:18px}
+.lp-what p{margin:2px 0 0;color:var(--muted);font-size:15.5px}
+.lp-stamp{display:grid;place-items:center;width:52px;height:52px;border-radius:16px;font-size:28px;font-weight:700;color:var(--accent);background:var(--accent-soft);border:3px solid color-mix(in srgb,var(--accent) 30%,transparent);box-shadow:inset 3px 3px 5px rgba(255,255,255,.7),inset -3px -4px 6px rgba(79,70,229,.14)}
+.lp-what li:nth-child(3n+2) .lp-stamp{color:var(--ok);background:var(--ok-soft);border-color:color-mix(in srgb,var(--ok) 30%,transparent)}
+.lp-inside{margin:18px 0 0;font-size:15px;color:var(--muted)}
+.lp-say{border-left:4px solid var(--line);padding-left:16px}
+.lp-q{margin:0}.lp-q blockquote{margin:0 0 6px;font-size:19px;line-height:1.5}.lp-q figcaption{color:var(--muted);font-size:14px}
+.lp-qnav{display:flex;align-items:center;gap:12px;margin-top:12px;color:var(--muted);font-size:14px}
+.lp-qnav button{width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:var(--card);color:var(--ink);font-size:20px;cursor:pointer}
+.lp-empty{margin:0;color:var(--muted)}
+.lp-end p{margin:0 0 14px;color:var(--muted)}
+.lp-cta{display:flex;flex-wrap:wrap;gap:10px}.lp-cta .btn{width:auto;min-width:170px;margin:0}
+@media (prefers-reduced-motion:reduce){.lp-tile{transition:none;transform:none}.lp-tile:active,.lp-tile.flipped{transform:none}}
+:root:not([data-skin="clay"]) .lp-tile{box-shadow:var(--shadow);border-width:2px}
 :root[data-skin="clay"] .tag.lv[style*="--lc:var(--accent)"]{color:var(--on-accent)}
+:root[data-skin="clay"][data-theme="dark"] .lp-tile,:root[data-skin="clay"][data-theme="dark"] .lp-stamp{box-shadow:inset 3px 3px 6px rgba(255,255,255,.06),inset -6px -8px 14px rgba(0,0,0,.35),10px 16px 0 -2px #2B2870,14px 22px 30px rgba(0,0,0,.45)}
+:root[data-skin="clay"][data-theme="dark"] .lp-stamp{box-shadow:inset 2px 2px 4px rgba(255,255,255,.06),inset -3px -4px 6px rgba(0,0,0,.3)}
+@media (prefers-color-scheme: dark){:root[data-skin="clay"]:not([data-theme="light"]) .lp-tile{box-shadow:inset 3px 3px 6px rgba(255,255,255,.06),inset -6px -8px 14px rgba(0,0,0,.35),10px 16px 0 -2px #2B2870,14px 22px 30px rgba(0,0,0,.45)}:root[data-skin="clay"]:not([data-theme="light"]) .lp-stamp{box-shadow:inset 2px 2px 4px rgba(255,255,255,.06),inset -3px -4px 6px rgba(0,0,0,.3)}}
 </style>
 </head>
 <body>
@@ -10439,38 +10463,50 @@ const kidLocked = () => `<h1>Chat</h1><div class="card empty-state"><p>Chat is t
 const TESTIMONIALS = [
   // { q: 'What they said, in their words', name: 'Their name or initials', role: 'e.g. Studying for N4' }
 ];
-let lpQ = 0;
+let lpQ = 0, lpFlip = false;
 function vWelcome() {
   if (!LATE.ready) loadLate();
   const sum = kind => LV.reduce((n, l) => n + (levelTotal(kind, l) || 0), 0);
-  const nums = [[sum('vocab'), 'words with readings'], [sum('kanji'), 'kanji'], [sum('grammar'), 'grammar points'], [typeof EXPR !== 'undefined' ? EXPR.length : 0, 'everyday expressions']].filter(n => n[0] > 0);
-  const feat = [
-    ['cards', 'Reviews at the right moment', 'The FSRS scheduler brings each word back just before you’d forget it, so a few minutes a day add up.'],
-    ['ear', 'Real voices', 'Native recordings of words and sentences. No robot voice.'],
-    ['chat', 'How people actually talk', 'Everyday expressions with who you can say them to, and practice that tells “correct but odd” apart from wrong.'],
-    ['town', 'School, from preschool up', 'Picture games for beginners and kids, then grade by grade to university-level seminars.'],
-    ['exam', 'JLPT N5 to N1', 'Words, kanji and grammar sorted by level, with mock exams when you’re ready.'],
-    ['check', 'Free, private, offline', 'No account. Your progress stays on your device, and the app works without internet once loaded.']
+  const nEx = typeof EXPR !== 'undefined' ? EXPR.length : 0;
+  const counts = [[sum('vocab'), 'words'], [sum('kanji'), 'kanji'], [sum('grammar'), 'grammar points'], [nEx, 'everyday expressions']].filter(n => n[0] > 0).map(([n, l]) => `${fmtN(n)} ${l}`);
+  const inside = counts.length ? counts.slice(0, -1).join(', ') + (counts.length > 1 ? ' and ' : '') + counts[counts.length - 1] : '';
+  /* each line is led by the kanji for what it does, pressed into clay */
+  const what = [
+    ['覚', 'remember', 'Reviews come back just before you’d forget them. The scheduler (FSRS) learns how well you know each card, so ten minutes a day is enough.'],
+    ['声', 'voice', 'Words and sentences play native recordings. There’s no robot voice anywhere.'],
+    ['話', 'talk', 'Everyday expressions show who you can say them to, and the practice tells “correct but odd” apart from wrong.'],
+    ['学', 'school', 'School starts with picture games for kana and climbs grade by grade to university-level seminars.'],
+    ['試', 'exam', 'Everything is sorted by JLPT level, N5 to N1, with mock exams when you want to check.'],
+    ['守', 'yours', 'No account and no ads. Your progress stays on this device, and the app works offline once it has loaded.']
   ];
-  const t = TESTIMONIALS, cur = t.length ? t[((lpQ % t.length) + t.length) % t.length] : null;
+  const w = wordOfDay(), x = w && w.x;
+  const tile = x ? `<button class="lp-tile${lpFlip ? ' flipped' : ''}" onclick="App.lpFlip()" aria-pressed="${lpFlip}" aria-label="${lpFlip ? 'Card turned over' : 'Turn the card over'}">
+      <span class="lp-tile-w jp">${esc(x.w)}</span>
+      ${lpFlip ? `<span class="lp-tile-r jp">${esc(x.r)}</span><span class="lp-tile-m">${esc(String(x.m).split(/;/)[0])}</span>` : `<span class="lp-tile-hint">Know it? Tap to turn it over</span>`}
+    </button>
+    <p class="lp-tile-note">${lpFlip ? `That’s one review. Today’s word, ${x.lvl}. Tomorrow you’ll get a different one.` : 'This is today’s word from your level.'}</p>` : '';
+  const t = TESTIMONIALS, i = t.length ? ((lpQ % t.length) + t.length) % t.length : 0, cur = t[i];
   const share = `https://github.com/Themanmad/Kotoba-Dojo/issues/new?${new URLSearchParams({ title: 'Testimonial', labels: 'testimonial', body: 'How has Kotoba Dojo helped you? (Please also say how you’d like to be named, and that it’s OK to show this in the app.)\n\n' })}`;
   return `<div class="lp">
-  <section class="card lp-hero"><p class="lp-kana jp" aria-hidden="true">言葉道場</p><h1>Learn Japanese a little every day, the way it’s really spoken</h1>
-    <p>Kotoba Dojo is a free Japanese course for JLPT N5 to N1: kana, words, kanji, grammar and everyday expressions, with reviews timed so you remember.</p>
-    <div class="lp-cta"><button class="btn" onclick="App.go('home')">Start learning</button><button class="btn line" onclick="document.getElementById('lp-how').scrollIntoView({behavior:'smooth'})">How it works</button></div></section>
-  <section class="card lp-sec"><h2>Why Japanese is hard to keep</h2><p>Most learners hit the same three walls.</p>
-    <div class="lp-prob"><div><b class="n">1</b><span>You learn a word, and a week later it’s gone.</span></div><div><b class="n">2</b><span>Textbook sentences don’t sound like the Japanese you hear.</span></div><div><b class="n">3</b><span>Thousands of kanji, and no idea where to start.</span></div></div></section>
-  <section class="lp-sec" id="lp-how"><h2>What Kotoba Dojo does about it</h2>
-    <div class="lp-feat">${feat.map(([ic, h, p]) => `<div class="card"><span class="ic">${ICON[ic] || ''}</span><h3>${esc(h)}</h3><p>${esc(p)}</p></div>`).join('')}</div></section>
-  ${nums.length ? `<section class="card lp-sec"><h2>What’s inside</h2><p>Counted from the lists this app has loaded right now.</p><div class="lp-nums">${nums.map(([n, l]) => `<div><b>${fmtN(n)}</b><span>${esc(l)}</span></div>`).join('')}</div></section>` : ''}
-  <section class="card lp-sec" aria-roledescription="carousel" aria-label="What learners say"><h2>What learners say</h2>
-    ${cur ? `<div class="lp-q" aria-live="polite"><blockquote>“${esc(cur.q)}”</blockquote><cite>${esc(cur.name)}${cur.role ? ` · ${esc(cur.role)}` : ''}</cite></div>
-      ${t.length > 1 ? `<div class="lp-qnav"><button onclick="App.lpQ(-1)" aria-label="Previous">‹</button><span class="muted" aria-live="polite">${((lpQ % t.length) + t.length) % t.length + 1} of ${t.length}</span><button onclick="App.lpQ(1)" aria-label="Next">›</button></div>` : ''}`
-      : `<p class="lp-empty">No testimonials yet. Kotoba Dojo only shows real ones, with permission. Has it helped you? <a href="${esc(share)}" target="_blank" rel="noopener">Share yours on GitHub</a>.</p>`}</section>
-  <section class="card lp-end"><h2>Ready for your first five minutes?</h2><p class="muted">Start with kana, or take the short check to find your level.</p><div class="lp-cta"><button class="btn" onclick="App.go('home')">Start learning</button><button class="btn line" onclick="App.go('school')">Try School</button></div></section>
+  <section class="lp-hero">
+    <div class="lp-hero-t"><h1>Japanese, one small card at a time</h1>
+      <p>Kotoba Dojo teaches kana, words, kanji, grammar and the things people really say, from JLPT N5 to N1. It brings each card back right before you’d forget it.</p></div>
+    <div class="lp-hero-c">${tile}</div>
+  </section>
+  <section class="lp-sec lp-why"><h2>Why it’s hard to keep</h2>
+    <p>You learn a word and a week later it’s gone. Textbook sentences don’t sound like the Japanese you hear. And there are thousands of kanji with no obvious place to start. Kotoba Dojo is built around those three problems.</p></section>
+  <section class="lp-sec"><h2>What it does</h2>
+    <ul class="lp-what">${what.map(([k, gloss, p]) => `<li><span class="lp-stamp jp" aria-hidden="true">${k}</span><div><b>${esc(gloss[0].toUpperCase() + gloss.slice(1))}</b><p>${esc(p)}</p></div></li>`).join('')}</ul>
+    ${inside ? `<p class="lp-inside">Right now this copy of the app holds ${inside}.</p>` : ''}</section>
+  <section class="lp-sec lp-say" aria-roledescription="carousel" aria-label="What learners say"><h2>What learners say</h2>
+    ${cur ? `<figure class="lp-q" aria-live="polite"><blockquote>${esc(cur.q)}</blockquote><figcaption>${esc(cur.name)}${cur.role ? `, ${esc(cur.role)}` : ''}</figcaption></figure>
+      ${t.length > 1 ? `<div class="lp-qnav"><button onclick="App.lpQ(-1)" aria-label="Previous">‹</button><span aria-live="polite">${i + 1} of ${t.length}</span><button onclick="App.lpQ(1)" aria-label="Next">›</button></div>` : ''}`
+      : `<p class="lp-empty">Nobody has shared one yet, and we only show real ones. If Kotoba Dojo has helped you, <a href="${esc(share)}" target="_blank" rel="noopener">write a line on GitHub</a>.</p>`}</section>
+  <section class="lp-end"><h2>Start with five minutes</h2><p>New to Japanese? Begin with kana. Know some already? The level check finds your place.</p>
+    <div class="lp-cta"><button class="btn" onclick="App.go('home')">Start learning</button><button class="btn line" onclick="App.go('kana')">Begin with kana</button></div></section>
   </div>`;
 }
-Object.assign(App, { lpQ(d) { lpQ += d; render(); } });
+Object.assign(App, { lpQ(d) { lpQ += d; render(); }, lpFlip() { lpFlip = !lpFlip; render(); } });
 </script>
 </body>
 </html>
