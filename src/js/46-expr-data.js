@@ -347,7 +347,7 @@ xpr('yokattara', 'よかったら', 'よかったら', 2, 'N4', ['suggestion'], 
 xpr('chotto', 'ちょっと…', 'ちょっと', 2, 'N5', ['declining', 'disagreement'], ['fixed', 'discourse'], {
   lit: 'A little…', nat: 'Um, that’s a bit… (no)', mean: 'A soft refusal; the rest is left unsaid.',
   nu: 'The most common way to say no in Japan. Said hesitantly with a slight wince. Usually needs no further explanation.', sit: 'Refusing invitations, requests, offers.',
-  bd: [['ちょっと', 'a little (difficult) — unsaid']],
+  bd: [['ちょっと', 'a little (difficult), left unsaid']],
   dlg: [['A', '{今夜|こんや}、{飲|の}みに{行|い}きませんか？', 'Want to go for a drink tonight?'], ['B', 'すみません、{今夜|こんや}はちょっと…', 'Sorry, tonight’s a bit…']],
   alt: ['sore-wa-chotto', 'mata-kondo', 'enryo'], tb: '{行|い}きません', mk: 'Saying いいえ、行きません to an invitation sounds cold. ちょっと… is the natural polite no.' });
 xpr('mata-kondo', 'また{今度|こんど}ね', 'またこんどね', 3, 'N4', ['declining'], ['fixed', 'casual-alt'], {
@@ -651,7 +651,7 @@ xpr('wakarimasu', 'わかります', 'わかります', 1, 'N5', ['agreement', '
   dlg: [['A', '{朝|あさ}の{満員電車|まんいんでんしゃ}って{本当|ほんとう}に{疲|つか}れますよね。', 'Packed morning trains are really tiring, aren’t they.'], ['B', 'わかります。', 'I know what you mean.']],
   alt: ['wakaru'], tb: 'わかります' });
 xpr('daijoubu-yo', '{大丈夫|だいじょうぶ}だよ', 'だいじょうぶだよ', 3, 'N5', ['empathy', 'declining'], ['chunk', 'casual-alt'], {
-  lit: 'It’s all right.', nat: 'It’s OK. / I’m fine. / No, thanks.', mean: 'Reassurance — or, as an answer to an offer, a soft "no thanks".',
+  lit: 'It’s all right.', nat: 'It’s OK. / I’m fine. / No, thanks.', mean: 'Reassurance, or, as an answer to an offer, a soft "no thanks".',
   nu: '大丈夫です after "Do you want a bag?" means "No thanks". Context decides.', sit: 'Reassuring someone; turning down an offer.',
   bd: [['{大丈夫|だいじょうぶ}', 'all right, safe'], ['だよ', 'is (telling you)']],
   dlg: [['A', '{袋|ふくろ}いる？', 'Need a bag?'], ['B', 'ううん、{大丈夫|だいじょうぶ}だよ。', 'No, I’m fine, thanks.']],

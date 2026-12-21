@@ -61,3 +61,6 @@ ruby rt{font-size:max(.55em,10px)}
 @media (pointer:coarse){.btn.sm,.qnext,.grev button{min-height:44px}}
 .chip small{font-size:12px}
 .cal-m span{font-size:11px}
+/* hub tiles: a kanji glyph in place of a line icon */
+.hub-ic.glyph{font-family:var(--ffd,var(--ffj));font-size:21px;font-weight:700;line-height:1;color:var(--accent)}
+:root[data-skin="terminal"] .hub-ic.glyph{font-family:var(--ffj)}

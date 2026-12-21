@@ -5,8 +5,15 @@
    real progress (progress, actLog, pathSt).
    ===================================================================== */
 /** a tile: icon, title, one line, and an action; `meta` is a small right-hand note (a count, a level) */
+/* each place in the app is marked with the kanji for what you do there, the same device as the
+   mode tiles (場 札 学 試) and the welcome page; a line icon only where no tile title matches */
+const HUB_GLYPH = { 'Reading': '読', 'Today: Reading': '読', 'Textbooks': '本', 'Vocabulary': '語', 'Chat with Yui': '話', 'Everyday expressions': '言', 'Everyday situations': '場',
+  'Anki decks': '札', 'My Anki decks': '札', 'Deck quiz': '札', 'Listening': '聞', 'Mock exam': '試', 'Conjugation': '活', 'Grammar drills': '文', 'Grammar': '文', 'Kana': 'あ',
+  'Shadowing': '声', 'Kanji writing': '書', 'Kanji': '漢', 'Travel Japanese': '旅', 'JLPT course': '道', 'Word quiz': '問', 'My lists': '星', 'Words by topic': '類',
+  'Play: the town': '町', 'School': '学', 'Review': '復' };
 function hubTile({ ic, t, d, act, meta, primary }) {
-  return `<button class="hub-tile${primary ? ' primary' : ''}" onclick="${act}"><span class="hub-ic">${ICON[ic] || ''}</span><span class="hub-tx"><b>${t}</b><span>${d}</span></span>${meta ? `<span class="hub-meta">${meta}</span>` : ''}</button>`;
+  const g = HUB_GLYPH[String(t).replace(/<[^>]+>/g, '').trim()];
+  return `<button class="hub-tile${primary ? ' primary' : ''}" onclick="${act}"><span class="hub-ic${g ? ' glyph jp' : ''}" aria-hidden="true">${g || ICON[ic] || ''}</span><span class="hub-tx"><b>${t}</b><span>${d}</span></span>${meta ? `<span class="hub-meta">${meta}</span>` : ''}</button>`;
 }
 const hubSection = (title, tiles, note) => tiles.length ? `<section class="hub-sec"><h2>${title}</h2>${note ? `<p class="hub-note">${note}</p>` : ''}<div class="hub-grid">${tiles.map(hubTile).join('')}</div></section>` : '';
 

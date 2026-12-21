@@ -1971,6 +1971,9 @@ ruby rt{font-size:max(.55em,10px)}
 @media (pointer:coarse){.btn.sm,.qnext,.grev button{min-height:44px}}
 .chip small{font-size:12px}
 .cal-m span{font-size:11px}
+/* hub tiles: a kanji glyph in place of a line icon */
+.hub-ic.glyph{font-family:var(--ffd,var(--ffj));font-size:21px;font-weight:700;line-height:1;color:var(--accent)}
+:root[data-skin="terminal"] .hub-ic.glyph{font-family:var(--ffj)}
 /* =====================================================================
    CLAY — an optional design (Settings → Design). Indigo and progress green,
    soft "claymorphism" surfaces (thick borders, inner + outer shadows, 20 px+ corners,
@@ -3152,7 +3155,7 @@ function vSettings() {
   </div>
   <div class="label">My words</div>
   <div class="card">
-    <span class="muted" style="font-size:13px">One word per line: <code>word, reading, meaning</code> — e.g. <code>筋肉痛, きんにくつう, muscle soreness</code>. Use <code>;</code> or tabs if your meaning has commas.</span>
+    <span class="muted" style="font-size:13px">One word per line: <code>word, reading, meaning</code>, for example <code>筋肉痛, きんにくつう, muscle soreness</code>. Use <code>;</code> or tabs if your meaning has commas.</span>
     <textarea id="cw" placeholder="筋肉痛, きんにくつう, muscle soreness"></textarea>
     <button class="btn" onclick="App.addWords()">Add words</button>
     <p class="note">${custom.length} custom word${custom.length === 1 ? '' : 's'}. They appear as the “My words” level.</p>
@@ -3174,10 +3177,10 @@ function vSettings() {
     ${(m.notes || []).map(n => `<div>⚠ ${esc(n)}</div>`).join('')}` : `<div>Using the built-in starter set (${V.length} words, ${K.length} kanji). Kanji frequency ranks there are approximate.</div>`}
   </div>
   <div class="label">Credits &amp; licences</div>
-  <div class="card credits">${credits.map(c => `<div><b>${esc(c.name)}</b> — ${esc(c.by)}. <a href="${esc(c.url)}" target="_blank" rel="noopener">${esc(c.license)}</a></div>`).join('')}
+  <div class="card credits">${credits.map(c => `<div><b>${esc(c.name)}</b>: ${esc(c.by)}. <a href="${esc(c.url)}" target="_blank" rel="noopener">${esc(c.license)}</a></div>`).join('')}
     <div>Example sentences come from the Tatoeba Project; each one links to its source. Dictionary-derived data in <code>data/</code> is shared under CC BY-SA 4.0.</div>
-    <div><b>Review timing</b> — the FSRS-5 algorithm and its default parameters, open-spaced-repetition. <a href="https://github.com/open-spaced-repetition/fsrs4anki" target="_blank" rel="noopener">MIT</a></div>
-    <div><b>Reading passages, practice sentences, explanations</b> — written for this app.</div></div>
+    <div><b>Review timing</b>: the FSRS-5 algorithm and its default parameters, open-spaced-repetition. <a href="https://github.com/open-spaced-repetition/fsrs4anki" target="_blank" rel="noopener">MIT</a></div>
+    <div><b>Reading passages, practice sentences, explanations</b>: written for this app.</div></div>
   <div class="label">Help make it better</div>
   <div class="card"><p style="margin:0 0 10px">Found a wrong reading, a bug or a confusing question? Kotoba Dojo is open source.</p>
     <a class="btn sec" href="https://github.com/Themanmad/Kotoba-Dojo/issues/new/choose" target="_blank" rel="noopener">Report a problem or suggest an idea</a></div>`;
@@ -3429,7 +3432,7 @@ function kanjiOverlap(a, b) {
   for (const g of A.syn) if (B.syn.has(g)) return true;
   return false;
 }
-const vgl = x => x._ng || (x._ng = new Set(x.senses.flatMap(s => s.g).map(normM).filter(Boolean)));
+const vgl = x => x._ng || (x._ng = new Set((x.senses || []).flatMap(s => s.g || []).map(normM).filter(Boolean)));
 function vocabOverlap(a, b) { const B = vgl(b); for (const g of vgl(a)) if (B.has(g)) return true; return normM(a.m) === normM(b.m); }
 
 /* ---------- KanjiVG stroke order ---------- */
@@ -3734,7 +3737,7 @@ function cardQueue(kind, cram, custom) {
 }
 function startCards(kind, cram, custom) {
   const queue = cardQueue(kind, cram, custom);
-  if (!queue.length) { S.session = null; toast('All caught up — nothing due and no new cards left today'); render(); return; }
+  if (!queue.length) { S.session = null; toast('All caught up. Nothing due and no new cards left today'); render(); return; }
   S.session = { mode: 'cards', kind, queue, idx: 0, flipped: false, counts: [0, 0, 0, 0], total: queue.length, hist: [], custom, back: S.back }; S.back = null;
   render(); window.scrollTo(0, 0);
   const c = queue[0]; if (settings.autoSpeak && kind === 'vocab' && settings.cardFront === 'jp') playWord(c);
@@ -3834,7 +3837,7 @@ function renderLearnDone() {
   const left = learnDeck(s.kind, s.used, s.custom).length;
   return `<div class="card score"><div class="arrive">終点</div><div class="muted">Round ${s.round} complete · ${n} ${s.kind === 'kanji' ? 'kanji' : s.kind === 'grammar' ? 'grammar points' : s.kind === 'kana' ? 'characters' : 'words'}</div>
     <div class="big">${n ? Math.round(ok / n * 100) : 0}%</div><div>${ok} of ${n} right first time</div></div>
-  ${missed.length ? `<div class="label">Missed this round (${missed.length}) — tap to review</div><div class="list">${missed.map(row).join('')}</div>` : '<p class="note" style="text-align:center">No misses this round.</p>'}
+  ${missed.length ? `<div class="label">Missed this round (${missed.length}). Tap one to look again</div><div class="list">${missed.map(row).join('')}</div>` : '<p class="note" style="text-align:center">No misses this round.</p>'}
   ${left ? `<button class="btn" onclick="App.learnMore()">Next round · ${Math.min(left, ROUND)} new ${s.kind === 'vocab' ? 'words' : 'items'}</button>` : `<p class="note" style="text-align:center">You've been through every item in this selection.</p>`}
   <button class="btn line" onclick="App.endSession()">Done</button>`;
 }
@@ -3845,8 +3848,8 @@ function renderResults() {
   const rows = missed.map(({ item: x }) => x.kind === 'grammar' ? gRow(x) : x.kind === 'kana' ? `<button class="row" data-open="${esc(x.id)}"><span class="rw jp" style="font-size:28px;min-width:44px">${esc(x.ch)}</span><span class="rm">${esc(x.ro)}</span></button>` : x.kind === 'vocab' ? vRow(x)
     : `<button class="row" data-open="${esc(x.id)}"><span class="rw jp" style="font-size:28px;min-width:44px">${x.k}</span><span class="rm">${esc(x.m)} · <span class="jp">${esc(kRead(x))}</span></span>${freqBadge(x.freq, true)}</button>`).join('');
   return `${s.school ? schoolAfter(s) : ''}<div class="card score"><div class="muted">Your score</div><div class="big">${pct}%</div><div>${ok} of ${n} correct</div><div style="margin-top:6px;font-weight:600">${msg}</div></div>
-  ${missed.length ? `<div class="label">To review (${missed.length}) — tap for details</div><div class="list force">${rows}</div>
-  <button class="btn" onclick="App.retry()">Retest my mistakes</button>` : `<p class="note" style="text-align:center">Perfect run — nothing to review.</p>`}
+  ${missed.length ? `<div class="label">To review (${missed.length}). Tap one for details</div><div class="list force">${rows}</div>
+  <button class="btn" onclick="App.retry()">Retest my mistakes</button>` : `<p class="note" style="text-align:center">Perfect run, nothing to review.</p>`}
   ${s.school ? '' : '<button class="btn sec" onclick="App.newTest()">New test</button>'}
   <button class="btn line" onclick="App.endSession()">Done</button>`;
 }
@@ -4211,7 +4214,7 @@ async function startExam(scope) {
   const l = S.examLv; scope = scope || { type: 'full' };
   try { await Promise.all([load('vocab', l), load('grammar', l)]); } catch (e) {}
   const qs = buildExam(l, scope, S.examN);
-  if ((scope.id === 'listen' || scope.id === 'li') && qs.length < 3) return toast(`No native ${l} sentence recordings yet — listening practice appears once the full data is built`);
+  if ((scope.id === 'listen' || scope.id === 'li') && qs.length < 3) return toast(`No native ${l} sentence recordings yet. Listening practice appears once the full data is built`);
   if (qs.length < (scope.type === 'full' ? 10 : 3)) return toast(`Not enough ${l} data for this ${scope.type === 'full' ? 'exam' : 'section'} yet`);
   S.session = { mode: 'exam', level: l, scope, qs, idx: 0, ans: qs.map(() => -1), start: Date.now(), limit: (qs.length * SEC_PER_Q + qs.filter(q => q.key === 'rd').length * 60) * 1000, done: false,
     skippedListening: scope.type === 'full' && !qs.some(q => q.key === 'li') };
@@ -4318,7 +4321,7 @@ function renderExam() {
 function examReview(s) {
   const wrong = s.qs.map((q, i) => ({ q, i })).filter(o => s.ans[o.i] !== o.q.ans);
   if (!wrong.length) return '<p class="note" style="text-align:center">Every question right!</p>';
-  return `<div class="label">Review (${wrong.length}) — tap to study</div><div class="list">${wrong.map(({ q, i }) => {
+  return `<div class="label">Review (${wrong.length}). Tap one to study it</div><div class="list">${wrong.map(({ q, i }) => {
     if (q.rd) return `<button class="row exrev force" onclick="App.endSession();App.go('read');App.rdOpen('${esc(q.item.id.slice(3))}')"><span class="rm"><b class="jp">読解</b> · <span class="jp">${ruby(q.rd.title)}</span>: <span class="jp">${ruby(q.rd.q)}</span><br>
       <span class="badc">✗ ${s.ans[i] >= 0 ? `<span class="jp">${esc(q.raw[s.ans[i]])}</span>` : 'no answer'}</span> · <span class="okc">✓ <span class="jp">${esc(q.raw[q.ans])}</span></span><br><span class="muted">${esc(q.rd.why)}</span></span></button>`;
     const it = q.item, label = it.kind === 'grammar' ? esc(it.t) : esc(it.w || it.r);
@@ -4672,7 +4675,7 @@ const LATE = { ready: false, failed: false };
 const LATE_VIEWS = ['chat', 'play', 'topics', 'expr', 'school'];
 function loadLate() {
   if (LATE.ready || LATE.loading) return; LATE.loading = true; LATE.failed = false;
-  const sc = document.createElement('script'); sc.src = 'late.js?v=929f049c1d'; sc.async = true;
+  const sc = document.createElement('script'); sc.src = 'late.js?v=e6ca2525f0'; sc.async = true;
   sc.onload = () => { LATE.loading = false; LATE.ready = true; if (LATE_VIEWS.includes(S.view) && !S.session) render(); else if (S.view === 'search' && !S.session) { const r = $('#sres'); if (r) { r.innerHTML = searchResults(); hydrate(r); } } };
   sc.onerror = () => { LATE.loading = false; LATE.failed = true; sc.remove(); if (LATE_VIEWS.includes(S.view) && !S.session) render(); };
   document.head.appendChild(sc);
@@ -8302,7 +8305,7 @@ const App = {
     });
     store.set('custom', custom); rebuild();
     if (added && !settings.levels.includes('MY')) { settings.levels.push('MY'); saveSettings(); }
-    toast(added ? `Added ${added} word${added === 1 ? '' : 's'}` : 'Nothing added — check the format'); render();
+    toast(added ? `Added ${added} word${added === 1 ? '' : 's'}` : 'Nothing added. Check the format'); render();
   },
   clearWords() { if (!confirm('Remove all your custom words?')) return; custom = []; store.set('custom', custom); settings.levels = settings.levels.filter(l => l !== 'MY'); if (!settings.levels.length) settings.levels = ['N5']; saveSettings(); rebuild(); render(); },
   ptab(t) { S.ptab = t; render(); },
@@ -9105,8 +9108,15 @@ applyComfort();
    real progress (progress, actLog, pathSt).
    ===================================================================== */
 /** a tile: icon, title, one line, and an action; `meta` is a small right-hand note (a count, a level) */
+/* each place in the app is marked with the kanji for what you do there, the same device as the
+   mode tiles (場 札 学 試) and the welcome page; a line icon only where no tile title matches */
+const HUB_GLYPH = { 'Reading': '読', 'Today: Reading': '読', 'Textbooks': '本', 'Vocabulary': '語', 'Chat with Yui': '話', 'Everyday expressions': '言', 'Everyday situations': '場',
+  'Anki decks': '札', 'My Anki decks': '札', 'Deck quiz': '札', 'Listening': '聞', 'Mock exam': '試', 'Conjugation': '活', 'Grammar drills': '文', 'Grammar': '文', 'Kana': 'あ',
+  'Shadowing': '声', 'Kanji writing': '書', 'Kanji': '漢', 'Travel Japanese': '旅', 'JLPT course': '道', 'Word quiz': '問', 'My lists': '星', 'Words by topic': '類',
+  'Play: the town': '町', 'School': '学', 'Review': '復' };
 function hubTile({ ic, t, d, act, meta, primary }) {
-  return `<button class="hub-tile${primary ? ' primary' : ''}" onclick="${act}"><span class="hub-ic">${ICON[ic] || ''}</span><span class="hub-tx"><b>${t}</b><span>${d}</span></span>${meta ? `<span class="hub-meta">${meta}</span>` : ''}</button>`;
+  const g = HUB_GLYPH[String(t).replace(/<[^>]+>/g, '').trim()];
+  return `<button class="hub-tile${primary ? ' primary' : ''}" onclick="${act}"><span class="hub-ic${g ? ' glyph jp' : ''}" aria-hidden="true">${g || ICON[ic] || ''}</span><span class="hub-tx"><b>${t}</b><span>${d}</span></span>${meta ? `<span class="hub-meta">${meta}</span>` : ''}</button>`;
 }
 const hubSection = (title, tiles, note) => tiles.length ? `<section class="hub-sec"><h2>${title}</h2>${note ? `<p class="hub-note">${note}</p>` : ''}<div class="hub-grid">${tiles.map(hubTile).join('')}</div></section>` : '';
 

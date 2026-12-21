@@ -263,7 +263,7 @@ const App = {
     });
     store.set('custom', custom); rebuild();
     if (added && !settings.levels.includes('MY')) { settings.levels.push('MY'); saveSettings(); }
-    toast(added ? `Added ${added} word${added === 1 ? '' : 's'}` : 'Nothing added — check the format'); render();
+    toast(added ? `Added ${added} word${added === 1 ? '' : 's'}` : 'Nothing added. Check the format'); render();
   },
   clearWords() { if (!confirm('Remove all your custom words?')) return; custom = []; store.set('custom', custom); settings.levels = settings.levels.filter(l => l !== 'MY'); if (!settings.levels.length) settings.levels = ['N5']; saveSettings(); rebuild(); render(); },
   ptab(t) { S.ptab = t; render(); },

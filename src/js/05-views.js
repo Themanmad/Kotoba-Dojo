@@ -340,7 +340,7 @@ function vSettings() {
   </div>
   <div class="label">My words</div>
   <div class="card">
-    <span class="muted" style="font-size:13px">One word per line: <code>word, reading, meaning</code> — e.g. <code>筋肉痛, きんにくつう, muscle soreness</code>. Use <code>;</code> or tabs if your meaning has commas.</span>
+    <span class="muted" style="font-size:13px">One word per line: <code>word, reading, meaning</code>, for example <code>筋肉痛, きんにくつう, muscle soreness</code>. Use <code>;</code> or tabs if your meaning has commas.</span>
     <textarea id="cw" placeholder="筋肉痛, きんにくつう, muscle soreness"></textarea>
     <button class="btn" onclick="App.addWords()">Add words</button>
     <p class="note">${custom.length} custom word${custom.length === 1 ? '' : 's'}. They appear as the “My words” level.</p>
@@ -362,10 +362,10 @@ function vSettings() {
     ${(m.notes || []).map(n => `<div>⚠ ${esc(n)}</div>`).join('')}` : `<div>Using the built-in starter set (${V.length} words, ${K.length} kanji). Kanji frequency ranks there are approximate.</div>`}
   </div>
   <div class="label">Credits &amp; licences</div>
-  <div class="card credits">${credits.map(c => `<div><b>${esc(c.name)}</b> — ${esc(c.by)}. <a href="${esc(c.url)}" target="_blank" rel="noopener">${esc(c.license)}</a></div>`).join('')}
+  <div class="card credits">${credits.map(c => `<div><b>${esc(c.name)}</b>: ${esc(c.by)}. <a href="${esc(c.url)}" target="_blank" rel="noopener">${esc(c.license)}</a></div>`).join('')}
     <div>Example sentences come from the Tatoeba Project; each one links to its source. Dictionary-derived data in <code>data/</code> is shared under CC BY-SA 4.0.</div>
-    <div><b>Review timing</b> — the FSRS-5 algorithm and its default parameters, open-spaced-repetition. <a href="https://github.com/open-spaced-repetition/fsrs4anki" target="_blank" rel="noopener">MIT</a></div>
-    <div><b>Reading passages, practice sentences, explanations</b> — written for this app.</div></div>
+    <div><b>Review timing</b>: the FSRS-5 algorithm and its default parameters, open-spaced-repetition. <a href="https://github.com/open-spaced-repetition/fsrs4anki" target="_blank" rel="noopener">MIT</a></div>
+    <div><b>Reading passages, practice sentences, explanations</b>: written for this app.</div></div>
   <div class="label">Help make it better</div>
   <div class="card"><p style="margin:0 0 10px">Found a wrong reading, a bug or a confusing question? Kotoba Dojo is open source.</p>
     <a class="btn sec" href="https://github.com/Themanmad/Kotoba-Dojo/issues/new/choose" target="_blank" rel="noopener">Report a problem or suggest an idea</a></div>`;
@@ -617,7 +617,7 @@ function kanjiOverlap(a, b) {
   for (const g of A.syn) if (B.syn.has(g)) return true;
   return false;
 }
-const vgl = x => x._ng || (x._ng = new Set(x.senses.flatMap(s => s.g).map(normM).filter(Boolean)));
+const vgl = x => x._ng || (x._ng = new Set((x.senses || []).flatMap(s => s.g || []).map(normM).filter(Boolean)));
 function vocabOverlap(a, b) { const B = vgl(b); for (const g of vgl(a)) if (B.has(g)) return true; return normM(a.m) === normM(b.m); }
 
 /* ---------- KanjiVG stroke order ---------- */

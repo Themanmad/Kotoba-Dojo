@@ -199,7 +199,7 @@ async function startExam(scope) {
   const l = S.examLv; scope = scope || { type: 'full' };
   try { await Promise.all([load('vocab', l), load('grammar', l)]); } catch (e) {}
   const qs = buildExam(l, scope, S.examN);
-  if ((scope.id === 'listen' || scope.id === 'li') && qs.length < 3) return toast(`No native ${l} sentence recordings yet — listening practice appears once the full data is built`);
+  if ((scope.id === 'listen' || scope.id === 'li') && qs.length < 3) return toast(`No native ${l} sentence recordings yet. Listening practice appears once the full data is built`);
   if (qs.length < (scope.type === 'full' ? 10 : 3)) return toast(`Not enough ${l} data for this ${scope.type === 'full' ? 'exam' : 'section'} yet`);
   S.session = { mode: 'exam', level: l, scope, qs, idx: 0, ans: qs.map(() => -1), start: Date.now(), limit: (qs.length * SEC_PER_Q + qs.filter(q => q.key === 'rd').length * 60) * 1000, done: false,
     skippedListening: scope.type === 'full' && !qs.some(q => q.key === 'li') };
@@ -306,7 +306,7 @@ function renderExam() {
 function examReview(s) {
   const wrong = s.qs.map((q, i) => ({ q, i })).filter(o => s.ans[o.i] !== o.q.ans);
   if (!wrong.length) return '<p class="note" style="text-align:center">Every question right!</p>';
-  return `<div class="label">Review (${wrong.length}) — tap to study</div><div class="list">${wrong.map(({ q, i }) => {
+  return `<div class="label">Review (${wrong.length}). Tap one to study it</div><div class="list">${wrong.map(({ q, i }) => {
     if (q.rd) return `<button class="row exrev force" onclick="App.endSession();App.go('read');App.rdOpen('${esc(q.item.id.slice(3))}')"><span class="rm"><b class="jp">読解</b> · <span class="jp">${ruby(q.rd.title)}</span>: <span class="jp">${ruby(q.rd.q)}</span><br>
       <span class="badc">✗ ${s.ans[i] >= 0 ? `<span class="jp">${esc(q.raw[s.ans[i]])}</span>` : 'no answer'}</span> · <span class="okc">✓ <span class="jp">${esc(q.raw[q.ans])}</span></span><br><span class="muted">${esc(q.rd.why)}</span></span></button>`;
     const it = q.item, label = it.kind === 'grammar' ? esc(it.t) : esc(it.w || it.r);

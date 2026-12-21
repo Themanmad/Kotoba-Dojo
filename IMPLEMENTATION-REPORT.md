@@ -143,3 +143,16 @@ Every main view was measured at 390 px as a touch device, in light and dark mode
   - School uses SVG lock and graduation-cap icons, and a drawn はなまる instead of 💮.
   - Emoji inside chat messages and the kanji part pictures are content, so they stay.
 - **Not adopted:** the tool's generic design system for "education apps" (indigo, claymorphism, Comic Neue, a testimonials landing page) contradicts the brief's direction (washi, navy, muted red, no generic look) and doesn't fit a study app, so it wasn't applied.
+
+## Addendum: full review (ui-ux-pro-max + frontend-design), 21 Dec 2026
+
+**Workability**
+- **Click crawl:** every visible button on 23 screens was clicked, 243 in all (destructive actions such as Reset or Import were skipped). Result: no errors, no buttons without a handler.
+- **End-to-end flows:** word lessons, flashcards, a word test, a kana lesson, Review and a School class all run to completion. Progress, School stars and the chosen design all survive a reload.
+- **Bug fixed:** a learning round could crash while building wrong answers if an item without dictionary senses landed in the pool (`vgl` in `05-views.js`).
+
+**Design**
+- **Hub tiles (Learn, Library, Practice):** the generic line icons in tinted squares are replaced by the kanji for each activity: 復 review, 読 reading, 問 word quiz, 書 kanji writing, 文 grammar, 聞 listening, 試 exam, 学 School, and so on. This is the same device as the mode tiles (場 札 学 試) and the welcome page, so the whole app shares one visual language tied to its subject.
+- **Interface copy:** spaced em dashes and "label · tap to…" strings in results screens and settings were rewritten as plain sentences, for example "Missed this round (3). Tap one to look again." Dialogue lines that use a dash between two speakers were left alone.
+- **Checks that passed:** no all-caps labels anywhere, no text-contrast failures in either theme, and every button has a handler.
+- **Left as they are:** Sakura and Ocean stay simple colour variants, and the Clay design follows its own brief.

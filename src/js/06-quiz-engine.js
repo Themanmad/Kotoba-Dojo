@@ -165,7 +165,7 @@ function cardQueue(kind, cram, custom) {
 }
 function startCards(kind, cram, custom) {
   const queue = cardQueue(kind, cram, custom);
-  if (!queue.length) { S.session = null; toast('All caught up — nothing due and no new cards left today'); render(); return; }
+  if (!queue.length) { S.session = null; toast('All caught up. Nothing due and no new cards left today'); render(); return; }
   S.session = { mode: 'cards', kind, queue, idx: 0, flipped: false, counts: [0, 0, 0, 0], total: queue.length, hist: [], custom, back: S.back }; S.back = null;
   render(); window.scrollTo(0, 0);
   const c = queue[0]; if (settings.autoSpeak && kind === 'vocab' && settings.cardFront === 'jp') playWord(c);
@@ -265,7 +265,7 @@ function renderLearnDone() {
   const left = learnDeck(s.kind, s.used, s.custom).length;
   return `<div class="card score"><div class="arrive">終点</div><div class="muted">Round ${s.round} complete · ${n} ${s.kind === 'kanji' ? 'kanji' : s.kind === 'grammar' ? 'grammar points' : s.kind === 'kana' ? 'characters' : 'words'}</div>
     <div class="big">${n ? Math.round(ok / n * 100) : 0}%</div><div>${ok} of ${n} right first time</div></div>
-  ${missed.length ? `<div class="label">Missed this round (${missed.length}) — tap to review</div><div class="list">${missed.map(row).join('')}</div>` : '<p class="note" style="text-align:center">No misses this round.</p>'}
+  ${missed.length ? `<div class="label">Missed this round (${missed.length}). Tap one to look again</div><div class="list">${missed.map(row).join('')}</div>` : '<p class="note" style="text-align:center">No misses this round.</p>'}
   ${left ? `<button class="btn" onclick="App.learnMore()">Next round · ${Math.min(left, ROUND)} new ${s.kind === 'vocab' ? 'words' : 'items'}</button>` : `<p class="note" style="text-align:center">You've been through every item in this selection.</p>`}
   <button class="btn line" onclick="App.endSession()">Done</button>`;
 }
@@ -276,8 +276,8 @@ function renderResults() {
   const rows = missed.map(({ item: x }) => x.kind === 'grammar' ? gRow(x) : x.kind === 'kana' ? `<button class="row" data-open="${esc(x.id)}"><span class="rw jp" style="font-size:28px;min-width:44px">${esc(x.ch)}</span><span class="rm">${esc(x.ro)}</span></button>` : x.kind === 'vocab' ? vRow(x)
     : `<button class="row" data-open="${esc(x.id)}"><span class="rw jp" style="font-size:28px;min-width:44px">${x.k}</span><span class="rm">${esc(x.m)} · <span class="jp">${esc(kRead(x))}</span></span>${freqBadge(x.freq, true)}</button>`).join('');
   return `${s.school ? schoolAfter(s) : ''}<div class="card score"><div class="muted">Your score</div><div class="big">${pct}%</div><div>${ok} of ${n} correct</div><div style="margin-top:6px;font-weight:600">${msg}</div></div>
-  ${missed.length ? `<div class="label">To review (${missed.length}) — tap for details</div><div class="list force">${rows}</div>
-  <button class="btn" onclick="App.retry()">Retest my mistakes</button>` : `<p class="note" style="text-align:center">Perfect run — nothing to review.</p>`}
+  ${missed.length ? `<div class="label">To review (${missed.length}). Tap one for details</div><div class="list force">${rows}</div>
+  <button class="btn" onclick="App.retry()">Retest my mistakes</button>` : `<p class="note" style="text-align:center">Perfect run, nothing to review.</p>`}
   ${s.school ? '' : '<button class="btn sec" onclick="App.newTest()">New test</button>'}
   <button class="btn line" onclick="App.endSession()">Done</button>`;
 }
