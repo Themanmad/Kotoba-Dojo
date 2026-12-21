@@ -1,0 +1,71 @@
+/* =====================================================================
+   CLAY — an optional design (Settings → Design). Indigo and progress green,
+   soft "claymorphism" surfaces (thick borders, inner + outer shadows, 20 px+ corners,
+   a soft press), Baloo 2 for headings, Comic Neue for English text and Zen Maru Gothic
+   for Japanese, since Comic Neue has no Japanese characters.
+   ===================================================================== */
+:root[data-skin="clay"]{
+  --bg:#EEF2FF;--card:#FFFFFF;--ink:#312E81;--muted:#4B5079;--line:#C7D2FE;--chip:#E5E9FB;
+  --accent:#4F46E5;--accent-soft:#E0E4FF;--on-accent:#fff;--ok:#15803D;--ok-soft:#DCF5E3;--bad:#DC2626;--bad-soft:#FDE4E4;--warn:#B45309;--warn-soft:#FDF0DA;
+  --clay-out:6px 8px 18px rgba(79,70,229,.14),-4px -4px 12px rgba(255,255,255,.9);
+  --clay-in:inset 3px 3px 6px rgba(255,255,255,.85),inset -3px -4px 8px rgba(79,70,229,.10);
+  --shadow:var(--clay-in),var(--clay-out);--lift:var(--clay-in),8px 12px 24px rgba(79,70,229,.2);
+  --ff:"Comic Neue","Zen Maru Gothic",system-ui,sans-serif;--ffj:"Zen Maru Gothic","Noto Sans JP",sans-serif;--ffd:"Baloo 2","Zen Maru Gothic",system-ui,sans-serif;
+  --r-tile:22px;--r-pill:999px;
+}
+:root[data-skin="clay"][data-theme="dark"]{
+  --bg:#1A1840;--card:#26235A;--ink:#EEF0FF;--muted:#B9BDE6;--line:#3D3A85;--chip:#302D6E;
+  --accent:#A5B4FC;--accent-soft:#33307A;--on-accent:#1A1840;--ok:#5FD38B;--ok-soft:#173A2A;--bad:#FF8A8A;--bad-soft:#4A1E2A;--warn:#F5C26B;--warn-soft:#3F3018;
+  --clay-out:6px 8px 18px rgba(0,0,0,.4),-3px -3px 10px rgba(120,114,255,.08);--clay-in:inset 2px 2px 5px rgba(255,255,255,.06),inset -3px -4px 8px rgba(0,0,0,.3);
+}
+@media (prefers-color-scheme: dark){:root[data-skin="clay"]:not([data-theme="light"]){
+  --bg:#1A1840;--card:#26235A;--ink:#EEF0FF;--muted:#B9BDE6;--line:#3D3A85;--chip:#302D6E;
+  --accent:#A5B4FC;--accent-soft:#33307A;--on-accent:#1A1840;--ok:#5FD38B;--ok-soft:#173A2A;--bad:#FF8A8A;--bad-soft:#4A1E2A;--warn:#F5C26B;--warn-soft:#3F3018;
+  --clay-out:6px 8px 18px rgba(0,0,0,.4),-3px -3px 10px rgba(120,114,255,.08);--clay-in:inset 2px 2px 5px rgba(255,255,255,.06),inset -3px -4px 8px rgba(0,0,0,.3)}}
+:root[data-skin="clay"] body{font-family:var(--ff);font-size:16.5px;letter-spacing:.005em}
+:root[data-skin="clay"] :is(h1,h2,h3,.btn,.hub-tile b,nav.tabs button){font-family:var(--ffd)}
+:root[data-skin="clay"] h1{font-weight:800;letter-spacing:-.01em}
+:root[data-skin="clay"] .jp,:root[data-skin="clay"] ruby{font-family:var(--ffj)}
+:root[data-skin="clay"] :is(.card,.row,.hub-tile,.choice,.xles-b,.sc-class,.sc-grade,.xopt,.sc-opt,.mode,.tile,.stat){border-width:3px;border-color:var(--line);border-radius:var(--r-tile);box-shadow:var(--shadow)}
+:root[data-skin="clay"] :is(.btn,.chip,.seg,.themebtn,.profbtn){border-radius:var(--r-pill)}
+:root[data-skin="clay"] .btn{border:3px solid color-mix(in srgb,var(--accent) 70%,#000);box-shadow:inset 3px 3px 6px rgba(255,255,255,.35),inset -3px -4px 6px rgba(0,0,0,.18),4px 6px 14px rgba(79,70,229,.25);transition:transform .2s ease-out,box-shadow .2s ease-out}
+:root[data-skin="clay"] .btn:is(.sec,.line){border-color:var(--line);box-shadow:var(--shadow)}
+:root[data-skin="clay"] :is(.btn,.chip,.row,.choice,.hub-tile,.sc-opt,.xopt,.mode):active:not(:disabled){transform:translateY(2px) scale(.985);box-shadow:var(--clay-in)}
+:root[data-skin="clay"] :is(.btn:not(.sec):not(.line):not(.danger),.chip.on,.listen,.logo,.mode.on b,.chatlog .bub.me,.grev button.on b,.nav-badge,.stop.done .pin,.bk-conj>b,.krd-t,.bk-big,.sh-steps span.on,.swl,.rd-head .tag){color:var(--on-accent)}
+/* JLPT level badges and station signs sit on light line colours here: dark text reads better */
+:root[data-skin="clay"] :is(.tag.lv,.sign-no,.sign-band){color:#1A1840}
+:root[data-skin="clay"] .sign-band::before,:root[data-skin="clay"] .sign-band::after{background:#1A1840}
+:root[data-skin="clay"] .chip{border-width:2px}
+:root[data-skin="clay"] .seg{padding:4px;box-shadow:var(--clay-in);background:var(--chip)}
+:root[data-skin="clay"] .seg button.on{background:var(--card);color:var(--ink);box-shadow:3px 4px 10px rgba(79,70,229,.18);border-radius:var(--r-pill)}
+:root[data-skin="clay"] header.top{background:color-mix(in srgb,var(--bg) 90%,transparent);border-bottom:0}
+:root[data-skin="clay"] nav.tabs{border-top:0;border-radius:24px 24px 0 0;box-shadow:0 -6px 20px rgba(79,70,229,.12)}
+:root[data-skin="clay"] nav.tabs button.on{color:var(--accent)}
+:root[data-skin="clay"] .feedback.good,:root[data-skin="clay"] .xopt.ok,:root[data-skin="clay"] .sc-opt.ok{border-color:var(--ok)}
+:root[data-skin="clay"] input:not([type=checkbox]):not([type=range]),:root[data-skin="clay"] select,:root[data-skin="clay"] textarea{border:3px solid var(--line);border-radius:16px;box-shadow:var(--clay-in)}
+:root[data-skin="clay"] :is(.btn,.chip,.row,.choice,.hub-tile,.seg button,.mode):focus-visible{outline:3px solid #16A34A;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){:root[data-skin="clay"] :is(.btn,.chip,.row,.choice,.hub-tile,.sc-opt,.xopt,.mode){transition:none}:root[data-skin="clay"] :is(.btn,.chip,.row,.choice,.hub-tile,.sc-opt,.xopt,.mode):active:not(:disabled){transform:none}}
+
+/* ---------- landing page (any design; dressed up most in Clay) ---------- */
+.lp{display:grid;gap:18px}
+.lp-hero{text-align:center;padding:28px 18px 24px}
+.lp-hero .lp-kana{font-family:var(--ffj);font-size:52px;line-height:1;margin:0 0 8px;color:var(--accent)}
+.lp-hero h1{font-size:clamp(28px,7vw,40px);margin:0 0 10px;line-height:1.15}
+.lp-hero p{max-width:46ch;margin:0 auto 18px;color:var(--muted);font-size:17px;line-height:1.55}
+.lp-cta{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}.lp-cta .btn{width:auto;min-width:180px;margin:0}
+.lp h2{font-size:22px;margin:0 0 6px}
+.lp-sec>p{margin:0 0 12px;color:var(--muted);line-height:1.55}
+.lp-prob{display:grid;gap:10px}
+.lp-prob div{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:start}
+.lp-prob b.n{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--accent-soft);color:var(--accent);font-family:var(--ffd)}
+.lp-feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.lp-feat .card{display:grid;gap:6px}.lp-feat .card h3{margin:0;font-size:17px}.lp-feat .card p{margin:0;color:var(--muted);font-size:15px;line-height:1.5}
+.lp-feat .ic{width:40px;height:40px;border-radius:14px;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent)}.lp-feat .ic svg{width:22px;height:22px}
+.lp-nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;text-align:center}
+.lp-nums b{display:block;font-family:var(--ffd);font-size:28px;color:var(--accent)}.lp-nums span{font-size:14px;color:var(--muted)}
+.lp-q{min-height:150px;display:grid;align-content:center;gap:8px;text-align:center}
+.lp-q blockquote{margin:0;font-size:18px;line-height:1.5;font-style:italic}.lp-q cite{font-style:normal;color:var(--muted);font-size:14px}
+.lp-qnav{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:10px}.lp-qnav button{width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:var(--card);color:var(--ink);font-size:20px;cursor:pointer}
+.lp-empty{color:var(--muted);font-size:15px}
+.lp-end{text-align:center;padding:24px 18px}
+:root[data-skin="clay"] .tag.lv[style*="--lc:var(--accent)"]{color:var(--on-accent)}

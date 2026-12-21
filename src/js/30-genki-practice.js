@@ -244,7 +244,7 @@ const App = {
   set(k, v) { settings[k] = v; saveSettings(); applySettings(); render(); },
   furi(v) { App.set('furigana', v); },
   theme(v) { App.set('theme', v); },
-  skin(v) { App.set('skin', v); },
+  skin(v) { const first = v === 'clay' && settings.skin !== 'clay'; App.set('skin', v); if (first && !settings.claySeen) { settings.claySeen = true; saveSettings(); App.go('welcome'); } },
   toggleTheme() { App.set('theme', isDark() ? 'light' : 'dark'); },
   newPerDay(n) { App.set('newPerDay', +n); },
   retention(r) { App.set('retention', +r); },

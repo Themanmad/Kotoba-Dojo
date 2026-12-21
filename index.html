@@ -14,7 +14,7 @@ try { var st = JSON.parse(localStorage.getItem('kd_settings') || '{}'), t = st.t
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Shippori+Mincho:wght@600;700&family=Barlow:wght@400;500;600;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=JetBrains+Mono:wght@400;600;700&family=M+PLUS+1+Code:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Shippori+Mincho:wght@600;700&family=Barlow:wght@400;500;600;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=JetBrains+Mono:wght@400;600;700&family=M+PLUS+1+Code:wght@400;600&family=Baloo+2:wght@600;700;800&family=Comic+Neue:wght@400;700&family=Zen+Maru+Gothic:wght@500;700&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#faf7f2;--card:#ffffff;--ink:#1d1b19;--muted:#6f675e;--line:#e8e1d7;--chip:#f2ede5;
@@ -1971,6 +1971,77 @@ ruby rt{font-size:max(.55em,10px)}
 @media (pointer:coarse){.btn.sm,.qnext,.grev button{min-height:44px}}
 .chip small{font-size:12px}
 .cal-m span{font-size:11px}
+/* =====================================================================
+   CLAY — an optional design (Settings → Design). Indigo and progress green,
+   soft "claymorphism" surfaces (thick borders, inner + outer shadows, 20 px+ corners,
+   a soft press), Baloo 2 for headings, Comic Neue for English text and Zen Maru Gothic
+   for Japanese, since Comic Neue has no Japanese characters.
+   ===================================================================== */
+:root[data-skin="clay"]{
+  --bg:#EEF2FF;--card:#FFFFFF;--ink:#312E81;--muted:#4B5079;--line:#C7D2FE;--chip:#E5E9FB;
+  --accent:#4F46E5;--accent-soft:#E0E4FF;--on-accent:#fff;--ok:#15803D;--ok-soft:#DCF5E3;--bad:#DC2626;--bad-soft:#FDE4E4;--warn:#B45309;--warn-soft:#FDF0DA;
+  --clay-out:6px 8px 18px rgba(79,70,229,.14),-4px -4px 12px rgba(255,255,255,.9);
+  --clay-in:inset 3px 3px 6px rgba(255,255,255,.85),inset -3px -4px 8px rgba(79,70,229,.10);
+  --shadow:var(--clay-in),var(--clay-out);--lift:var(--clay-in),8px 12px 24px rgba(79,70,229,.2);
+  --ff:"Comic Neue","Zen Maru Gothic",system-ui,sans-serif;--ffj:"Zen Maru Gothic","Noto Sans JP",sans-serif;--ffd:"Baloo 2","Zen Maru Gothic",system-ui,sans-serif;
+  --r-tile:22px;--r-pill:999px;
+}
+:root[data-skin="clay"][data-theme="dark"]{
+  --bg:#1A1840;--card:#26235A;--ink:#EEF0FF;--muted:#B9BDE6;--line:#3D3A85;--chip:#302D6E;
+  --accent:#A5B4FC;--accent-soft:#33307A;--on-accent:#1A1840;--ok:#5FD38B;--ok-soft:#173A2A;--bad:#FF8A8A;--bad-soft:#4A1E2A;--warn:#F5C26B;--warn-soft:#3F3018;
+  --clay-out:6px 8px 18px rgba(0,0,0,.4),-3px -3px 10px rgba(120,114,255,.08);--clay-in:inset 2px 2px 5px rgba(255,255,255,.06),inset -3px -4px 8px rgba(0,0,0,.3);
+}
+@media (prefers-color-scheme: dark){:root[data-skin="clay"]:not([data-theme="light"]){
+  --bg:#1A1840;--card:#26235A;--ink:#EEF0FF;--muted:#B9BDE6;--line:#3D3A85;--chip:#302D6E;
+  --accent:#A5B4FC;--accent-soft:#33307A;--on-accent:#1A1840;--ok:#5FD38B;--ok-soft:#173A2A;--bad:#FF8A8A;--bad-soft:#4A1E2A;--warn:#F5C26B;--warn-soft:#3F3018;
+  --clay-out:6px 8px 18px rgba(0,0,0,.4),-3px -3px 10px rgba(120,114,255,.08);--clay-in:inset 2px 2px 5px rgba(255,255,255,.06),inset -3px -4px 8px rgba(0,0,0,.3)}}
+:root[data-skin="clay"] body{font-family:var(--ff);font-size:16.5px;letter-spacing:.005em}
+:root[data-skin="clay"] :is(h1,h2,h3,.btn,.hub-tile b,nav.tabs button){font-family:var(--ffd)}
+:root[data-skin="clay"] h1{font-weight:800;letter-spacing:-.01em}
+:root[data-skin="clay"] .jp,:root[data-skin="clay"] ruby{font-family:var(--ffj)}
+:root[data-skin="clay"] :is(.card,.row,.hub-tile,.choice,.xles-b,.sc-class,.sc-grade,.xopt,.sc-opt,.mode,.tile,.stat){border-width:3px;border-color:var(--line);border-radius:var(--r-tile);box-shadow:var(--shadow)}
+:root[data-skin="clay"] :is(.btn,.chip,.seg,.themebtn,.profbtn){border-radius:var(--r-pill)}
+:root[data-skin="clay"] .btn{border:3px solid color-mix(in srgb,var(--accent) 70%,#000);box-shadow:inset 3px 3px 6px rgba(255,255,255,.35),inset -3px -4px 6px rgba(0,0,0,.18),4px 6px 14px rgba(79,70,229,.25);transition:transform .2s ease-out,box-shadow .2s ease-out}
+:root[data-skin="clay"] .btn:is(.sec,.line){border-color:var(--line);box-shadow:var(--shadow)}
+:root[data-skin="clay"] :is(.btn,.chip,.row,.choice,.hub-tile,.sc-opt,.xopt,.mode):active:not(:disabled){transform:translateY(2px) scale(.985);box-shadow:var(--clay-in)}
+:root[data-skin="clay"] :is(.btn:not(.sec):not(.line):not(.danger),.chip.on,.listen,.logo,.mode.on b,.chatlog .bub.me,.grev button.on b,.nav-badge,.stop.done .pin,.bk-conj>b,.krd-t,.bk-big,.sh-steps span.on,.swl,.rd-head .tag){color:var(--on-accent)}
+/* JLPT level badges and station signs sit on light line colours here: dark text reads better */
+:root[data-skin="clay"] :is(.tag.lv,.sign-no,.sign-band){color:#1A1840}
+:root[data-skin="clay"] .sign-band::before,:root[data-skin="clay"] .sign-band::after{background:#1A1840}
+:root[data-skin="clay"] .chip{border-width:2px}
+:root[data-skin="clay"] .seg{padding:4px;box-shadow:var(--clay-in);background:var(--chip)}
+:root[data-skin="clay"] .seg button.on{background:var(--card);color:var(--ink);box-shadow:3px 4px 10px rgba(79,70,229,.18);border-radius:var(--r-pill)}
+:root[data-skin="clay"] header.top{background:color-mix(in srgb,var(--bg) 90%,transparent);border-bottom:0}
+:root[data-skin="clay"] nav.tabs{border-top:0;border-radius:24px 24px 0 0;box-shadow:0 -6px 20px rgba(79,70,229,.12)}
+:root[data-skin="clay"] nav.tabs button.on{color:var(--accent)}
+:root[data-skin="clay"] .feedback.good,:root[data-skin="clay"] .xopt.ok,:root[data-skin="clay"] .sc-opt.ok{border-color:var(--ok)}
+:root[data-skin="clay"] input:not([type=checkbox]):not([type=range]),:root[data-skin="clay"] select,:root[data-skin="clay"] textarea{border:3px solid var(--line);border-radius:16px;box-shadow:var(--clay-in)}
+:root[data-skin="clay"] :is(.btn,.chip,.row,.choice,.hub-tile,.seg button,.mode):focus-visible{outline:3px solid #16A34A;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){:root[data-skin="clay"] :is(.btn,.chip,.row,.choice,.hub-tile,.sc-opt,.xopt,.mode){transition:none}:root[data-skin="clay"] :is(.btn,.chip,.row,.choice,.hub-tile,.sc-opt,.xopt,.mode):active:not(:disabled){transform:none}}
+
+/* ---------- landing page (any design; dressed up most in Clay) ---------- */
+.lp{display:grid;gap:18px}
+.lp-hero{text-align:center;padding:28px 18px 24px}
+.lp-hero .lp-kana{font-family:var(--ffj);font-size:52px;line-height:1;margin:0 0 8px;color:var(--accent)}
+.lp-hero h1{font-size:clamp(28px,7vw,40px);margin:0 0 10px;line-height:1.15}
+.lp-hero p{max-width:46ch;margin:0 auto 18px;color:var(--muted);font-size:17px;line-height:1.55}
+.lp-cta{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}.lp-cta .btn{width:auto;min-width:180px;margin:0}
+.lp h2{font-size:22px;margin:0 0 6px}
+.lp-sec>p{margin:0 0 12px;color:var(--muted);line-height:1.55}
+.lp-prob{display:grid;gap:10px}
+.lp-prob div{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:start}
+.lp-prob b.n{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--accent-soft);color:var(--accent);font-family:var(--ffd)}
+.lp-feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.lp-feat .card{display:grid;gap:6px}.lp-feat .card h3{margin:0;font-size:17px}.lp-feat .card p{margin:0;color:var(--muted);font-size:15px;line-height:1.5}
+.lp-feat .ic{width:40px;height:40px;border-radius:14px;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent)}.lp-feat .ic svg{width:22px;height:22px}
+.lp-nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;text-align:center}
+.lp-nums b{display:block;font-family:var(--ffd);font-size:28px;color:var(--accent)}.lp-nums span{font-size:14px;color:var(--muted)}
+.lp-q{min-height:150px;display:grid;align-content:center;gap:8px;text-align:center}
+.lp-q blockquote{margin:0;font-size:18px;line-height:1.5;font-style:italic}.lp-q cite{font-style:normal;color:var(--muted);font-size:14px}
+.lp-qnav{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:10px}.lp-qnav button{width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:var(--card);color:var(--ink);font-size:20px;cursor:pointer}
+.lp-empty{color:var(--muted);font-size:15px}
+.lp-end{text-align:center;padding:24px 18px}
+:root[data-skin="clay"] .tag.lv[style*="--lc:var(--accent)"]{color:var(--on-accent)}
 </style>
 </head>
 <body>
@@ -3035,6 +3106,7 @@ function vSettings() {
     <div class="set" style="display:block"><b>Appearance</b><span>${settings.skin === 'terminal' ? 'The Terminal design is always dark' : 'System follows your phone or computer setting'}</span>
       ${settings.skin === 'terminal' ? '' : `<div style="margin-top:10px">${seg([['system', 'System'], ['light', `<span class="seg-ic">${ICON.sun}</span>Light`], ['dark', `<span class="seg-ic">${ICON.moon}</span>Dark`]], settings.theme, 'App.theme')}</div>`}</div>
     <div class="set"><div><b>Pictures</b><span>Show pictures on words and kanji. Pictures from your Anki decks come first</span></div><label class="sw"><input type="checkbox" ${settings.pics ? 'checked' : ''} onchange="App.set('pics',this.checked)"><span></span></label></div>
+    <div class="set"><div><b>About Kotoba Dojo</b><span>The welcome page: what the app does and what learners say.</span></div><button class="btn line sm" onclick="App.go('welcome')">Open</button></div>
     ${kidSettingHtml()}
     <div class="set"><div><b>Learning style</b><span>Game adds belts, XP, stars, badges and celebrations. Normal keeps it calm.</span></div>${seg([['normal', 'Normal'], ['game', 'Game']], settings.style === 'game' ? 'game' : 'normal', 'App.styleSet')}</div>
     ${focusRow()}
@@ -4595,7 +4667,7 @@ function render() {
   const page = S.session ? 'session' : S.view;
   document.body.classList.toggle('in-session', !!S.session);   // phones hide the bottom bar while you're answering
   if (S.view === 'path' && DATA.mode === 'full' && !S.pathLoading && (LV.some(l => !isLoaded('vocab', l)) || LV.some(l => !isLoaded('grammar', l)))) { S.pathLoading = true; loadPathData().then(() => { S.pathLoading = false; if (S.view === 'path') render(); }); }
-  $('#app').innerHTML = `<div class="page page-${page}">${S.session ? renderSession() : (({ home: vHome, path: vPath, lesson: vLesson, place: vPlace, library: vLibrary, kana: vKana, vocab: vVocab, kanji: vKanji, grammar: vGrammar, anki: vAnki, dquiz: vDquiz, chat: () => settings.kid ? kidLocked() : LATE.ready ? vChat() : lateWait(), school: () => vSchool(), expr: () => LATE.ready ? vExpr() : lateWait(), play: () => LATE.ready ? vPlay() : lateWait(), exam: vExam, search: vSearch, settings: vSettings, books: vBooks, conj: vConj, read: vRead, write: vWrite, shadow: vShadow, learn: vLearn, practice: vPractice, explore: vExplore, review: vReview, progress: vProgress, lists: vLists, topics: vTopics })[S.view] || (S.view = 'home', vHome))()}</div>`;   // an unknown view (an old link) goes home
+  $('#app').innerHTML = `<div class="page page-${page}">${S.session ? renderSession() : (({ home: vHome, path: vPath, lesson: vLesson, place: vPlace, library: vLibrary, kana: vKana, vocab: vVocab, kanji: vKanji, grammar: vGrammar, anki: vAnki, dquiz: vDquiz, chat: () => settings.kid ? kidLocked() : LATE.ready ? vChat() : lateWait(), school: () => vSchool(), expr: () => LATE.ready ? vExpr() : lateWait(), play: () => LATE.ready ? vPlay() : lateWait(), exam: vExam, search: vSearch, settings: vSettings, books: vBooks, conj: vConj, read: vRead, write: vWrite, shadow: vShadow, learn: vLearn, practice: vPractice, explore: vExplore, review: vReview, progress: vProgress, lists: vLists, topics: vTopics, welcome: vWelcome })[S.view] || (S.view = 'home', vHome))()}</div>`;   // an unknown view (an old link) goes home
   hydrate($('#app')); paintLevels($('#app')); comfortHydrate();
   { const nb = document.querySelector('.nav-extra[data-v="shadow"]'); if (nb) nb.hidden = !shAvailable(); }   // needs sentence recordings (full data)
   if (S.view === 'write' && !S.session) writeHydrate();
@@ -4607,6 +4679,7 @@ const SKINS = [
   { id: 'washi', name: 'Station', desc: 'Platform white, line colours', bg: '#F5F7F6', ink: '#1C2127', accent: '#22408F', line: '#4DAF4A', font: 'Zen Kaku Gothic New', sample: '駅 Aa', glow: 'none', meta: ['#F5F7F6', '#0F1317'] },
   { id: 'terminal', name: 'Terminal', desc: 'Green hacker console', bg: '#010b05', ink: '#3dff7a', accent: '#39ff14', line: '#0d4020', font: 'JetBrains Mono, monospace', sample: '> 語_', glow: '0 0 8px #39ff14', meta: ['#010b05', '#010b05'] },
   { id: 'sakura', name: 'Sakura', desc: 'Soft cherry-blossom pink', bg: '#fdf6f8', ink: '#2a1d22', accent: '#d6336c', line: '#f1dde4', font: 'Noto Sans JP', sample: '桜 Aa', glow: 'none', meta: ['#fdf6f8', '#1a1216'] },
+  { id: 'clay', name: 'Clay', desc: 'Indigo, soft and bubbly, with a welcome page', bg: '#EEF2FF', ink: '#312E81', accent: '#4F46E5', line: '#C7D2FE', font: 'Baloo 2', sample: 'あ Aa', glow: 'none', meta: ['#EEF2FF', '#1A1840'] },
   { id: 'ocean', name: 'Ocean', desc: 'Calm blue', bg: '#f4f8fb', ink: '#14202b', accent: '#1769aa', line: '#dbe6ef', font: 'Noto Sans JP', sample: '海 Aa', glow: 'none', meta: ['#f4f8fb', '#0d151d'] }
 ];
 const darkQuery = window.matchMedia ? matchMedia('(prefers-color-scheme: dark)') : { matches: false };
@@ -8186,7 +8259,7 @@ const App = {
   set(k, v) { settings[k] = v; saveSettings(); applySettings(); render(); },
   furi(v) { App.set('furigana', v); },
   theme(v) { App.set('theme', v); },
-  skin(v) { App.set('skin', v); },
+  skin(v) { const first = v === 'clay' && settings.skin !== 'clay'; App.set('skin', v); if (first && !settings.claySeen) { settings.claySeen = true; saveSettings(); App.go('welcome'); } },
   toggleTheme() { App.set('theme', isDark() ? 'light' : 'dark'); },
   newPerDay(n) { App.set('newPerDay', +n); },
   retention(r) { App.set('retention', +r); },
@@ -10356,6 +10429,48 @@ function kidSettingHtml() {
   return `<div class="set"><div><b>Child-friendly mode is on</b><span>Chat is hidden. Grown-ups: what is ${a} × ${b}?</span></div><span class="sc-gate"><input type="number" inputmode="numeric" data-a="${a * b}" aria-label="Answer to turn it off"><button class="btn line sm" onclick="App.kidOff(this)">Turn off</button></span></div>`;
 }
 const kidLocked = () => `<h1>Chat</h1><div class="card empty-state"><p>Chat is turned off in child-friendly mode. A grown-up can turn it back on in Settings.</p><button class="btn" onclick="App.go('school')">Go to School</button></div>`;
+/* =====================================================================
+   WELCOME (landing) PAGE — hero, the problem, what Kotoba Dojo does, real numbers from
+   the loaded data, testimonials and a closing call to action. Opens the first time you
+   pick the Clay design, and from Settings → About in any design.
+   Testimonials: only real ones, added here with the person's permission. While the list is
+   empty the section asks learners to share theirs instead of showing invented quotes.
+   ===================================================================== */
+const TESTIMONIALS = [
+  // { q: 'What they said, in their words', name: 'Their name or initials', role: 'e.g. Studying for N4' }
+];
+let lpQ = 0;
+function vWelcome() {
+  if (!LATE.ready) loadLate();
+  const sum = kind => LV.reduce((n, l) => n + (levelTotal(kind, l) || 0), 0);
+  const nums = [[sum('vocab'), 'words with readings'], [sum('kanji'), 'kanji'], [sum('grammar'), 'grammar points'], [typeof EXPR !== 'undefined' ? EXPR.length : 0, 'everyday expressions']].filter(n => n[0] > 0);
+  const feat = [
+    ['cards', 'Reviews at the right moment', 'The FSRS scheduler brings each word back just before you’d forget it, so a few minutes a day add up.'],
+    ['ear', 'Real voices', 'Native recordings of words and sentences. No robot voice.'],
+    ['chat', 'How people actually talk', 'Everyday expressions with who you can say them to, and practice that tells “correct but odd” apart from wrong.'],
+    ['town', 'School, from preschool up', 'Picture games for beginners and kids, then grade by grade to university-level seminars.'],
+    ['exam', 'JLPT N5 to N1', 'Words, kanji and grammar sorted by level, with mock exams when you’re ready.'],
+    ['check', 'Free, private, offline', 'No account. Your progress stays on your device, and the app works without internet once loaded.']
+  ];
+  const t = TESTIMONIALS, cur = t.length ? t[((lpQ % t.length) + t.length) % t.length] : null;
+  const share = `https://github.com/Themanmad/Kotoba-Dojo/issues/new?${new URLSearchParams({ title: 'Testimonial', labels: 'testimonial', body: 'How has Kotoba Dojo helped you? (Please also say how you’d like to be named, and that it’s OK to show this in the app.)\n\n' })}`;
+  return `<div class="lp">
+  <section class="card lp-hero"><p class="lp-kana jp" aria-hidden="true">言葉道場</p><h1>Learn Japanese a little every day, the way it’s really spoken</h1>
+    <p>Kotoba Dojo is a free Japanese course for JLPT N5 to N1: kana, words, kanji, grammar and everyday expressions, with reviews timed so you remember.</p>
+    <div class="lp-cta"><button class="btn" onclick="App.go('home')">Start learning</button><button class="btn line" onclick="document.getElementById('lp-how').scrollIntoView({behavior:'smooth'})">How it works</button></div></section>
+  <section class="card lp-sec"><h2>Why Japanese is hard to keep</h2><p>Most learners hit the same three walls.</p>
+    <div class="lp-prob"><div><b class="n">1</b><span>You learn a word, and a week later it’s gone.</span></div><div><b class="n">2</b><span>Textbook sentences don’t sound like the Japanese you hear.</span></div><div><b class="n">3</b><span>Thousands of kanji, and no idea where to start.</span></div></div></section>
+  <section class="lp-sec" id="lp-how"><h2>What Kotoba Dojo does about it</h2>
+    <div class="lp-feat">${feat.map(([ic, h, p]) => `<div class="card"><span class="ic">${ICON[ic] || ''}</span><h3>${esc(h)}</h3><p>${esc(p)}</p></div>`).join('')}</div></section>
+  ${nums.length ? `<section class="card lp-sec"><h2>What’s inside</h2><p>Counted from the lists this app has loaded right now.</p><div class="lp-nums">${nums.map(([n, l]) => `<div><b>${fmtN(n)}</b><span>${esc(l)}</span></div>`).join('')}</div></section>` : ''}
+  <section class="card lp-sec" aria-roledescription="carousel" aria-label="What learners say"><h2>What learners say</h2>
+    ${cur ? `<div class="lp-q" aria-live="polite"><blockquote>“${esc(cur.q)}”</blockquote><cite>${esc(cur.name)}${cur.role ? ` · ${esc(cur.role)}` : ''}</cite></div>
+      ${t.length > 1 ? `<div class="lp-qnav"><button onclick="App.lpQ(-1)" aria-label="Previous">‹</button><span class="muted" aria-live="polite">${((lpQ % t.length) + t.length) % t.length + 1} of ${t.length}</span><button onclick="App.lpQ(1)" aria-label="Next">›</button></div>` : ''}`
+      : `<p class="lp-empty">No testimonials yet. Kotoba Dojo only shows real ones, with permission. Has it helped you? <a href="${esc(share)}" target="_blank" rel="noopener">Share yours on GitHub</a>.</p>`}</section>
+  <section class="card lp-end"><h2>Ready for your first five minutes?</h2><p class="muted">Start with kana, or take the short check to find your level.</p><div class="lp-cta"><button class="btn" onclick="App.go('home')">Start learning</button><button class="btn line" onclick="App.go('school')">Try School</button></div></section>
+  </div>`;
+}
+Object.assign(App, { lpQ(d) { lpQ += d; render(); } });
 </script>
 </body>
 </html>
