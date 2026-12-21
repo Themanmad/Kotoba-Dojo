@@ -156,3 +156,16 @@ Every main view was measured at 390 px as a touch device, in light and dark mode
 - **Interface copy:** spaced em dashes and "label · tap to…" strings in results screens and settings were rewritten as plain sentences, for example "Missed this round (3). Tap one to look again." Dialogue lines that use a dash between two speakers were left alone.
 - **Checks that passed:** no all-caps labels anywhere, no text-contrast failures in either theme, and every button has a handler.
 - **Left as they are:** Sakura and Ocean stay simple colour variants, and the Clay design follows its own brief.
+
+## Addendum: comparison with leading Japanese apps, 21 Dec 2026
+
+I checked Kotoba Dojo against what learners rate highly in WaniKani, Bunpro, renshuu, jpdb, Jiten and current Japanese kanji/FSRS apps.
+
+**Already here:** FSRS reviews, kanji writing, native audio, mock exams, graded reading, conjugation drills, pitch accent, Anki import, cram and trouble spots (similar to Bunpro's ghost reviews), School, everyday expressions.
+
+**Added in this round:**
+- **Read your own text:** paste any Japanese and see each word marked as known, learning or new, with how much of the text you already know, plus one tap to add the new words. This is the idea jpdb and Jiten are known for.
+- **Conjugation-aware search:** searching a conjugated form finds the dictionary word, as dictionary apps do. The index is built from the app's own conjugator, so a form is only matched if the app itself would produce it.
+- **Furigana over unstudied kanji only:** the default in renshuu, here as a setting.
+
+**Tests:** 49 unit tests, including the new `tests/lookup.test.mjs`, plus the full click crawl, which now includes the text reader.

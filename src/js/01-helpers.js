@@ -58,6 +58,10 @@ function ruby(s, force) {
   const h = esc(fixMark(s));
   if (settings.furigana === 'off' && !force) return h.replace(MARK, '$1');
   // kanji read one by one next to each other (周|しゅう 辺|へん) share one reading, so a long reading doesn't push the kanji apart
+  if (settings.furigana === 'auto' && !force && typeof status === 'function') {
+    // furigana only over kanji you haven't studied yet; a word keeps it while any of its kanji is new to you
+    return h.replace(MARK, (m, base, rd) => [...base].filter(isK).every(c => status('k:' + c) !== 'new') ? base : `<ruby>${base}<rt>${rd}</rt></ruby>`);
+  }
   return h.replace(/(?:\{[^|}]+\|[^}]+\}){2,}/g, m => { const ps = [...m.matchAll(MARK)]; return ps.every(p => [...p[1]].every(isK)) ? `{${ps.map(p => p[1]).join('')}|${ps.map(p => p[2]).join('')}}` : m; })
     .replace(MARK, '<ruby>$1<rt>$2</rt></ruby>');
 }

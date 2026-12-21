@@ -10,7 +10,7 @@
 const HUB_GLYPH = { 'Reading': '読', 'Today: Reading': '読', 'Textbooks': '本', 'Vocabulary': '語', 'Chat with Yui': '話', 'Everyday expressions': '言', 'Everyday situations': '場',
   'Anki decks': '札', 'My Anki decks': '札', 'Deck quiz': '札', 'Listening': '聞', 'Mock exam': '試', 'Conjugation': '活', 'Grammar drills': '文', 'Grammar': '文', 'Kana': 'あ',
   'Shadowing': '声', 'Kanji writing': '書', 'Kanji': '漢', 'Travel Japanese': '旅', 'JLPT course': '道', 'Word quiz': '問', 'My lists': '星', 'Words by topic': '類',
-  'Play: the town': '町', 'School': '学', 'Review': '復' };
+  'Play: the town': '町', 'School': '学', 'Review': '復', 'Read your own text': '析' };
 function hubTile({ ic, t, d, act, meta, primary }) {
   const g = HUB_GLYPH[String(t).replace(/<[^>]+>/g, '').trim()];
   return `<button class="hub-tile${primary ? ' primary' : ''}" onclick="${act}"><span class="hub-ic${g ? ' glyph jp' : ''}" aria-hidden="true">${g || ICON[ic] || ''}</span><span class="hub-tx"><b>${t}</b><span>${d}</span></span>${meta ? `<span class="hub-meta">${meta}</span>` : ''}</button>`;
@@ -116,7 +116,8 @@ function vPractice() {
     { ic: 'pen', t: 'Kanji writing', d: 'Write kanji stroke by stroke, traced or from memory', act: full ? 'App.writePick()' : "App.go('kanji')" },
     { ic: 'forms', t: 'Grammar drills', d: 'Fill the gap, build the sentence, pick the pattern', act: "App.go('grammar')" },
     { ic: 'forms', t: 'Conjugation', d: 'Verb and adjective forms, with the rule behind every answer', act: "App.go('conj')" },
-    { ic: 'book', t: 'Reading', d: 'Short passages with exam-style questions', act: "App.go('read')" }
+    { ic: 'book', t: 'Reading', d: 'Short passages with exam-style questions', act: "App.go('read')" },
+    { ic: 'book', t: 'Read your own text', d: 'Paste any Japanese and see which words you know', act: "App.go('text')" }
   ];
   const audio = [
     ...(full && listenWords().length >= 8 ? [{ ic: 'ear', t: 'Listening', d: 'Hear words you’ve learned and pick the right one', act: 'App.todayListen()' }] : [{ ic: 'ear', t: 'Listening', d: 'Hear a word and pick or type it. Choose “Listen” as the question type', act: V.some(x => x.au) ? "S.tf.dir='hear';App.go('vocab','test')" : "App.go('vocab','test')" }]),

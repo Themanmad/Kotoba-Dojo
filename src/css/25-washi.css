@@ -64,3 +64,15 @@ ruby rt{font-size:max(.55em,10px)}
 /* hub tiles: a kanji glyph in place of a line icon */
 .hub-ic.glyph{font-family:var(--ffd,var(--ffj));font-size:21px;font-weight:700;line-height:1;color:var(--accent)}
 :root[data-skin="terminal"] .hub-ic.glyph{font-family:var(--ffj)}
+/* ---------- read your own text ---------- */
+.txt-in{width:100%;box-sizing:border-box;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-size:17px;line-height:1.8;resize:vertical;min-height:140px}
+.txt-out{margin-top:14px}
+.txt-sum{margin:0 0 10px;line-height:1.55}.txt-sum b{font-size:22px}
+.txt-legend{display:flex;gap:8px;margin-bottom:12px;font-size:13px}
+.txt-body{font-size:19px;line-height:2.1;word-break:break-all}
+.tw{display:inline;padding:1px 1px;margin:0;border:0;border-bottom:3px solid transparent;background:none;color:inherit;font:inherit;cursor:pointer;border-radius:3px}
+.tw.new{background:color-mix(in srgb,var(--bad) 12%,transparent);border-bottom-color:color-mix(in srgb,var(--bad) 60%,transparent)}
+.tw.learning{background:color-mix(in srgb,var(--warn) 14%,transparent);border-bottom-color:color-mix(in srgb,var(--warn) 65%,transparent)}
+.tw.known{border-bottom-color:color-mix(in srgb,var(--ok) 55%,transparent)}
+.txt-legend .tw{cursor:default;padding:2px 8px}
+.txt-out h2{font-size:17px;margin:18px 0 8px}

@@ -13,7 +13,7 @@ const rdSize = () => RD_SIZES[Math.min(RD_SIZES.length - 1, Math.max(0, settings
 function readBar() {
   const i = settings.readSize == null ? 2 : settings.readSize, f = settings.furigana;
   return `<div class="rd-bar" role="group" aria-label="Reading display"><span class="rd-bar-g"><button onclick="App.rdSize(-1)" ${i <= 0 ? 'disabled' : ''} aria-label="Smaller text">A−</button><button onclick="App.rdSize(1)" ${i >= RD_SIZES.length - 1 ? 'disabled' : ''} aria-label="Larger text">A+</button></span>
-    <span class="rd-bar-g">${[['on', 'Furigana'], ['tap', 'Tap to show'], ['off', 'None']].map(([v, l]) => `<button class="${f === v ? 'on' : ''}" aria-pressed="${f === v}" onclick="App.furi('${v}')">${l}</button>`).join('')}</span></div>`;
+    <span class="rd-bar-g">${[['on', 'Furigana'], ['auto', 'New kanji'], ['tap', 'Tap to show'], ['off', 'None']].map(([v, l]) => `<button class="${f === v ? 'on' : ''}" aria-pressed="${f === v}" onclick="App.furi('${v}')">${l}</button>`).join('')}</span></div>`;
 }
 /** after answering: each paragraph with its translation underneath (when the two line up) */
 function readPairs(p) {
