@@ -169,3 +169,25 @@ I checked Kotoba Dojo against what learners rate highly in WaniKani, Bunpro, ren
 - **Furigana over unstudied kanji only:** the default in renshuu, here as a setting.
 
 **Tests:** 49 unit tests, including the new `tests/lookup.test.mjs`, plus the full click crawl, which now includes the text reader.
+
+## Addendum: the hall redesign, 22 Dec 2026
+
+**Why:** the previous default (cream background, warm red accent, Inter, rounded cards, icon tiles, stat boxes) was very close to the most common look of AI-made pages, and it was plain.
+
+**References:** WaniKani and Bunpro users' feedback on their dashboards (people want to see the actual kanji and the review forecast, not big totals), Japanese dojo name-plate walls (名札掛け), and shop curtains (暖簾).
+
+**What changed**
+- Home opens with the curtain (one next action) and the wall of plates (`src/js/51-hall.js`, `src/css/27-hall.css`). Library has a bookshelf, Review shows the next cards face up.
+- Lists replace card grids on Learn, Library and Practice. School grades have a coloured cloth tab, situations use kanji instead of emoji, and the study card is larger and set in Kaisei Tokumin.
+- Removed: cream and terracotta, Inter, icon tiles, coloured side stripes, the dashed box, the all-caps card label, and the paper texture and wave pattern from the earlier washi layer.
+
+**Bugs fixed**
+- The washi layer had broken the sticky phone header and the desktop header position.
+- "Next" after an answer was white on white in the Dojo design.
+- The due count in the tab bar was unreadable in Station, Terminal, Sakura and Ocean.
+- Level tags in those four designs, and the answer bar in several designs, had too little contrast.
+- The level check was described as 5 minutes in some places and 10 in others; the short descriptions no longer give a time.
+
+**Correction:** the previous addendum said there were no all-caps labels anywhere. There was one, on the flashcard ("WORD"). It is gone.
+
+**Checked:** 16 screens for text contrast in all six designs, light and dark; the answer bar in the same twelve combinations; 247 buttons clicked with no errors; full lesson, test, review and School flows; empty and new-user states; 360, 390 and 1280 px; a wall with 8,000 words; 49 unit tests. All in a test browser with sample progress and the starter data, not on a physical phone.

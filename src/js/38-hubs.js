@@ -44,7 +44,7 @@ function weekActivity() {
 const fmtMin = m => m >= 60 ? `${Math.floor(m / 60)}h ${m % 60}m` : `${m}m`;
 function statTiles() {
   const s = learnerStats(), wk = weekActivity(), st = streak(), wkMin = wk.reduce((a, d) => a + d.min, 0);
-  const tile = (ic, big, label, sub) => `<div class="stat"><span class="stat-ic">${ICON[ic]}</span><b>${big}</b><span>${label}</span>${sub ? `<small>${sub}</small>` : ''}</div>`;
+  const tile = (ic, big, label, sub) => `<div class="stat"><b>${big}</b><span>${label}</span>${sub ? `<small>${sub}</small>` : ''}</div>`;
   return `<div class="stats">
     ${tile('flame', st, `day streak`, st ? 'Keep it going' : 'Study today to start one')}
     ${tile('cards', fmtN(s.words), 'words studied', s.words ? `${fmtN(s.wordsKnown)} known well` : 'Your first lesson adds some')}
@@ -64,8 +64,8 @@ function weekChart() {
 /** the most prominent card: where you are in the course and the next lesson */
 function continueCard() {
   const placed = pathSt.place || Object.keys(pathSt.done).length;
-  if (!placed) return `<section class="card cont"><div class="cont-k">Start here</div><h2>Find your starting point</h2><p>A short check of your kana, words, kanji and grammar picks the right first lesson. New to Japanese? It starts you at the very beginning.</p>
-    <div class="cont-row"><button class="btn" onclick="App.placeStart()">Take the 5-minute check</button><button class="btn line" onclick="App.go('kana')">Learn kana first</button></div></section>`;
+  if (!placed) return `<section class="card cont"><span class="cont-kj jp" lang="ja" aria-hidden="true">入門</span><h2>Find your starting point</h2><p>A short check of your kana, words, kanji and grammar picks the right first lesson. New to Japanese? It starts you at the very beginning.</p>
+    <div class="cont-row"><button class="btn" onclick="App.placeStart()">Take the level check</button><button class="btn line" onclick="App.go('kana')">Learn kana first</button></div></section>`;
   const u = nextUnit('jlpt'), l = u.lvl || userLevel(); let c = null; try { c = levelCoverage(l); } catch (e) {}
   const pct = c && c.lessons ? Math.round(100 * c.lessonsDone / c.lessons) : 0;
   let last = null; for (const id in pathSt.done) { const d = pathSt.done[id], x = unitById(id); if (x && x.lvl && !x.exam && (!last || d.d > last.d.d)) last = { u: x, d }; }
@@ -158,7 +158,7 @@ function profileCard() {
 }
 
 /* ---------- Home customisation: which sections the dashboard shows ---------- */
-const DASH_PARTS = [['stats', 'Statistics', 'Streak, words, kanji and study time'], ['plan', 'Today’s plan', 'The list of things to do today'], ['quick', 'Quick access', 'Shortcut buttons'], ['week', 'This week', 'The chart of your study time'],
+const DASH_PARTS = [['wall', 'Your wall', 'Name plates for the words you’ve learned'], ['stats', 'Statistics', 'Streak, words, kanji and study time'], ['plan', 'Today’s plan', 'The list of things to do today'], ['quick', 'Quick access', 'Shortcut buttons'], ['week', 'This week', 'The chart of your study time'],
   ['trouble', 'Trouble spots', 'Items you keep missing'], ['recent', 'Studied recently', 'What you practised in the last three days'], ['wotd', 'Word of the day', ''], ['levels', 'Progress by level', 'Bars for every JLPT level'], ['quote', 'Quote of the day', '']];
 /** what you practised in the last three days, newest first (from your own answers) */
 function recentCard() {

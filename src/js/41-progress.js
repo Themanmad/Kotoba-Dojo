@@ -28,6 +28,7 @@ function vProgress() {
     ${tile(st, `day${st === 1 ? '' : 's'} streak`, '')}
     ${tile(fmtMin(min30), 'studied, last 30 days', '')}</section>`;
   return `<h1>Progress</h1><p class="sub">What you remember and how often you study, from your records on this device. Known means a card’s next review is at least two weeks away.</p>
+  ${rack(4, { all: !!S.wallAll })}
   ${tiles}
   ${calendarCard()}
   ${retentionCard(r7, r30)}

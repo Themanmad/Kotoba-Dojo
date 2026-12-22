@@ -148,7 +148,7 @@ function vSituations(tabs) {
   if (!sit) {
     return `<h1>Words</h1>${tabs}<p class="sub" style="margin-top:12px">Words and phrases grouped by occasion, ordered from what you'll hear most to least.</p>
     <div class="sitgrid">${SITUATIONS.map(x => { const it = sitItems(x), k = it.filter(i => status(i.id) === 'known').length;
-      return `<button class="sitcard" onclick="App.sitOpen('${x.id}')"><span class="si">${x.icon}</span><b>${esc(x.name)}</b><span class="sj jp">${esc(x.jp)}</span>
+      return `<button class="sitcard" onclick="App.sitOpen('${x.id}')"><span class="si jp" lang="ja" aria-hidden="true">${SIT_GLYPH[x.id] || [...x.jp][0]}</span><b>${esc(x.name)}</b><span class="sj jp">${esc(x.jp)}</span>
         <span class="sm">${it.length} words · ${k} known</span><span class="pbar"><i style="width:${it.length ? k / it.length * 100 : 0}%"></i></span></button>`; }).join('')}</div>`;
   }
   const items = sitItems(sit);

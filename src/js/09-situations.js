@@ -1,3 +1,5 @@
+/* the kanji that marks each situation, as on the other lists in the app */
+const SIT_GLYPH = { greet: '礼', restaurant: '食', konbini: '店', shopping: '買', travel: '駅', hotel: '宿', directions: '道', time: '時', numbers: '数', family: '家', health: '医', work: '仕', weather: '天', smalltalk: '話', feelings: '心', gym: '体' };
 /* =====================================================================
    SITUATIONS — words and phrases grouped by occasion, ordered from what
    you'll hear most to least in that situation (curated for this app).

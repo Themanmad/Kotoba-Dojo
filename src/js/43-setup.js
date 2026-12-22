@@ -17,7 +17,7 @@ function setupCard() {
     <div class="label">Where are you starting?</div>
     <div class="setup-start">
       <button class="btn" onclick="App.setupStart('new')">I’m brand new<small>Start with hiragana</small></button>
-      <button class="btn sec" onclick="App.setupStart('place')">I know some Japanese<small>Take the 5-minute placement check</small></button>
+      <button class="btn sec" onclick="App.setupStart('place')">I know some Japanese<small>Take the level check</small></button>
     </div>
     <div class="label">Or pick your JLPT level</div>${seg(LV.map(l => [l, l]), '', 'App.setupLevel')}
     <button class="ghost setup-skip" onclick="App.setupStart('skip')">Skip for now</button></section>`;

@@ -1,0 +1,201 @@
+/* =====================================================================
+   THE HALL (51-hall.js): curtain, name-plate wall, bookshelf, waiting cards, and the ruled
+   lists that replace card grids. Used by every design; only the materials are fixed colours.
+   ===================================================================== */
+:root{--noren:var(--accent);--noren-ink:var(--on-accent,#fff);--wood-1:#E9CD9C;--wood-2:#C2935A;--wood-ink:#22170D;--frame:#3A291D;--frame-in:#543D2B}
+
+/* ---------- noren: the split curtain ---------- */
+.noren{position:relative;margin:-4px 0 26px;padding-top:7px;color:var(--noren-ink)}
+.noren::before{content:"";position:absolute;left:-6px;right:-6px;top:4px;height:9px;background:linear-gradient(#D8B678,#B98E4F);border-radius:2px}   /* the rod */
+.noren-cloth{--n:5;--w:calc(100% / var(--n));position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;padding:36px 26px 64px;
+  background:repeating-linear-gradient(90deg,rgba(0,0,0,.16) 0,transparent 5%,rgba(255,255,255,.045) 11%,transparent 16%,rgba(0,0,0,.10) 20%),var(--noren);
+  -webkit-mask:repeating-linear-gradient(90deg,#000 0 26px,transparent 26px 62px) 0 0/100% 15px no-repeat,linear-gradient(#000,#000) 0 14px/100% calc(100% - 52px) no-repeat,repeating-linear-gradient(90deg,#000 0 calc(20% - 3px),transparent calc(20% - 3px) 20%) 0 100%/100% 39px no-repeat;
+  mask:repeating-linear-gradient(90deg,#000 0 26px,transparent 26px 62px) 0 0/100% 15px no-repeat,linear-gradient(#000,#000) 0 14px/100% calc(100% - 52px) no-repeat,repeating-linear-gradient(90deg,#000 0 calc(20% - 3px),transparent calc(20% - 3px) 20%) 0 100%/100% 39px no-repeat}
+.noren-hi{margin:0 0 10px;font-size:14.5px}.noren-hi .jp{font-size:16px;font-weight:700;margin-right:4px}
+.noren h1{margin:0 0 8px;font-family:var(--ffd,var(--ff));font-size:clamp(27px,7.4vw,42px);line-height:1.16;color:inherit;text-wrap:balance}
+.noren p:not(.noren-hi){margin:0;max-width:46ch;font-size:15.5px;line-height:1.55;color:color-mix(in srgb,var(--noren-ink) 88%,var(--noren))}
+.noren-act{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.noren .noren-act .btn{width:auto;min-width:0;margin:0;padding:12px 20px}
+:root .noren .noren-act .btn:not(.line),:root[data-skin] .noren .noren-act .btn:not(.sec):not(.line):not(.danger){background:var(--noren-ink);color:var(--noren);border:1.5px solid var(--noren-ink);box-shadow:none}
+:root .noren .noren-act .btn.line,:root[data-skin] .noren .noren-act .btn.line{background:none;color:var(--noren-ink);border-color:color-mix(in srgb,var(--noren-ink) 55%,var(--noren))}
+@media (hover:hover){:root[data-skin] .noren .noren-act .btn:not(.line):hover{background:color-mix(in srgb,var(--noren-ink) 88%,var(--noren))}:root[data-skin] .noren .noren-act .btn.line:hover{background:color-mix(in srgb,var(--noren-ink) 12%,var(--noren))}}
+.noren .btn:focus-visible{outline:3px solid var(--wood-1)!important;outline-offset:2px}
+.noren-kj{writing-mode:vertical-rl;font-family:var(--ffd,var(--ffj));font-weight:800;font-size:clamp(58px,17vw,112px);line-height:1;letter-spacing:.02em;align-self:center;user-select:none}
+@media (max-width:899px){.noren{margin-left:-16px;margin-right:-16px}.noren::before{left:0;right:0;border-radius:0}.noren-cloth{padding:32px 18px 60px;gap:12px}}
+@media (max-width:360px){.noren-kj{font-size:50px}}
+
+/* ---------- kake: the wall of name plates ---------- */
+.wall{margin:0 0 26px}
+.kake{padding:9px;background:var(--frame);border-radius:3px;box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
+/* each 116px row: a rail with hooks, and shade under it */
+.kake-in{--row:116px;direction:rtl;display:grid;grid-template-columns:repeat(auto-fill,minmax(36px,1fr));grid-auto-rows:var(--row);min-height:var(--row);justify-items:center;padding:0 4px;
+  background:linear-gradient(#7A5A3E 0 9px,rgba(0,0,0,.42) 9px,rgba(0,0,0,.14) 17px,transparent 28px) 0 0/100% var(--row),var(--frame-in)}
+.fuda{position:relative;direction:ltr;align-self:start;margin-top:5px;width:33px;height:101px;padding:10px 0 4px;border:0;cursor:pointer;display:grid;place-items:center;border-radius:1px;color:var(--wood-ink);
+  background:repeating-linear-gradient(91deg,rgba(120,72,20,.13) 0 1px,transparent 1px 5px,rgba(120,72,20,.07) 5px 6px,transparent 6px 11px),var(--wood-1);
+  box-shadow:inset 1px 0 0 rgba(255,255,255,.35),inset -1px 0 0 rgba(70,38,8,.28),0 3px 4px rgba(0,0,0,.35)}
+.fuda::before{content:"";position:absolute;top:4px;left:50%;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:#2B1D12}   /* the peg */
+.fuda::after{content:"";position:absolute;inset:-5px -4px}   /* a bigger touch area than the plate */
+.fuda.known{background-color:var(--wood-2)}
+.fuda.due{color:#9B1F10}
+.fuda.known.due{background-color:#DDB57C;color:#8A180B}
+.fuda span{writing-mode:vertical-rl;font-family:var(--ffd,var(--ffj));font-weight:800;font-size:18px;line-height:1;letter-spacing:.04em}
+.fuda.n1 span{font-size:25px}.fuda.n2 span{font-size:22px;letter-spacing:.14em}.fuda.n4 span{font-size:17px}.fuda.n5 span{font-size:14.5px;letter-spacing:.02em}.fuda.n6 span{font-size:12.5px;letter-spacing:0}
+@media (hover:hover){.fuda{transition:transform .16s cubic-bezier(.2,.7,.2,1)}.fuda:hover{transform:translateY(3px)}}
+.fuda:active{transform:translateY(3px)}
+.fuda:focus-visible{outline:3px solid #fff;outline-offset:1px;z-index:1}
+.kake-key{display:flex;flex-wrap:wrap;gap:4px 18px;margin:10px 0 0;font-size:13.5px;color:var(--muted);line-height:1.5}
+.kake-key .k::before{content:"";display:inline-block;width:9px;height:15px;margin-right:7px;vertical-align:-2px;background:var(--wood-1);box-shadow:inset 0 0 0 1px rgba(70,38,8,.35)}
+.kake-key .k.known::before{background:var(--wood-2)}
+.kake-key .k.due::before{background:linear-gradient(#B4230F,#B4230F) center/3px 9px no-repeat,var(--wood-1)}
+.wall-all{color:var(--accent);font-weight:700;padding:10px 0;min-height:44px}
+@media (min-width:900px){.kake-in{--row:124px;grid-template-columns:repeat(auto-fill,minmax(42px,1fr))}.fuda{width:37px;height:108px}}
+
+/* ---------- shelf: the reference books ---------- */
+.shelf{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 10px;position:relative}
+.book{display:grid;grid-template-rows:176px auto;justify-items:center;background:none;border:0;padding:0;cursor:pointer;color:var(--ink);font:inherit;text-align:center}
+.spine{align-self:end;position:relative;width:min(70px,100%);height:164px;display:grid;justify-items:center;padding-top:16px;border-radius:2px 2px 0 0;background:var(--cloth);box-shadow:inset 7px 0 0 rgba(0,0,0,.13),inset -2px 0 0 rgba(255,255,255,.10)}
+.book.c0{--cloth:#3E5E4B}.book.c1{--cloth:#243B63}.book.c2{--cloth:#7A2F28}.book.c3{--cloth:#8B6A24}
+.book.c1 .spine{height:176px}.book.c2 .spine{height:158px}.book.c3 .spine{height:170px}
+.strip{writing-mode:vertical-rl;align-self:start;width:34px;height:104px;display:grid;place-items:center;background:#F6F1E2;color:#1F1A14;font-family:var(--ffd,var(--ffj));font-weight:800;font-size:25px;letter-spacing:.12em;line-height:1;box-shadow:inset 0 0 0 1px rgba(60,40,10,.22)}
+.book-l{position:relative;width:calc(100% + 10px);padding:22px 2px 6px;display:grid;gap:1px;align-content:start}
+.book-l::before{content:"";position:absolute;left:0;right:0;top:0;height:11px;background:linear-gradient(#D9B57C 0 3px,#B98C50 3px)}   /* the plank runs unbroken under all four */
+.book-l b{font-size:15.5px;font-weight:700}.book-l span{font-size:12.5px;color:var(--muted);line-height:1.35}
+@media (hover:hover){.spine{transition:transform .18s cubic-bezier(.2,.7,.2,1)}.book:hover .spine{transform:translateY(-6px)}}
+.book:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+@media (min-width:900px){.shelf{grid-template-columns:repeat(4,150px)}}
+
+/* ---------- the waiting cards on Review ---------- */
+.rv-main.has-stack{position:relative;padding-right:150px;min-height:176px}
+.stack{position:absolute;right:34px;top:26px;width:92px;height:124px}
+.stack-c{position:absolute;inset:0;display:grid;place-items:center;background:#FFFEFA;color:#1D2329;border:1px solid #C9CDC8;border-radius:4px;box-shadow:0 1px 2px rgba(20,25,30,.14)}
+.stack-c.s1{transform:rotate(6deg) translate(5px,2px)}.stack-c.s2{transform:rotate(12deg) translate(11px,5px)}
+.stack-c b{writing-mode:vertical-rl;font-family:var(--ffd,var(--ffj));font-weight:800;font-size:24px;line-height:1}
+.stack-c b.n1{font-size:52px}.stack-c b.n2{font-size:40px}.stack-c b.n3{font-size:32px}.stack-c b.n6{font-size:18px}
+.stack-c:not(.s0) b{visibility:hidden}
+@media (max-width:430px){.rv-main.has-stack{padding-right:124px}.stack{right:26px;width:80px;height:110px}}
+
+/* ---------- ruled lists instead of a grid of boxes ---------- */
+.hub-sec{margin-top:30px}
+:root:not([data-skin="clay"]) .hub-sec>h2,.sec-head h2{font-family:var(--ffd,var(--ff));font-size:20px;letter-spacing:0;margin:0 0 10px}
+:root:not([data-skin="clay"]) .hub-grid{gap:0 36px;border-top:2px solid var(--ink)}
+:root:not([data-skin="clay"]) .hub-tile{background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;box-shadow:none;padding:14px 2px;min-height:76px;gap:16px}
+:root:not([data-skin="clay"]) .hub-tile:active{transform:none;background:var(--accent-soft)}
+@media (hover:hover){:root:not([data-skin="clay"]) .hub-tile:hover{background:color-mix(in srgb,var(--accent-soft) 60%,transparent)}}
+:root:not([data-skin="clay"]) .hub-ic{background:none;border-radius:0;width:38px;height:44px}
+:root:not([data-skin="clay"]) .hub-ic.glyph{font-size:31px;font-weight:700;color:var(--ink)}
+:root:not([data-skin="clay"]) .hub-tx b{font-size:16.5px}
+:root:not([data-skin="clay"]) .hub-meta{background:none;padding:0;font-size:13.5px;font-weight:500;font-variant-numeric:tabular-nums}
+:root:not([data-skin="clay"]) .hub-tile.primary{background:var(--accent);color:var(--on-accent,#fff);border-bottom-color:var(--accent);box-shadow:none;padding-left:14px;padding-right:16px}
+:root:not([data-skin="clay"]) .hub-tile.primary :is(.hub-ic,.hub-ic.glyph,.hub-tx span,.hub-meta){color:inherit;background:none}
+@media (min-width:1280px){.page:is(.page-library,.page-practice,.page-learn,.page-explore) .hub-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* ---------- figures: a ruled row, not four boxes ---------- */
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin:0 0 26px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.stat,:root[data-skin] .stat{display:block;background:none;border:0;border-left:1px solid var(--line);border-radius:0;box-shadow:none;padding:12px 6px 12px 12px}
+.stat:first-child,:root[data-skin] .stat:first-child{border-left:0;padding-left:2px}
+.stat b{display:block;font-family:var(--ffd,var(--ff));font-size:25px;font-weight:700;letter-spacing:0;font-variant-numeric:tabular-nums}
+.stat>span{display:block;font-size:13px;font-weight:500;color:var(--muted);line-height:1.3}
+.stat small{display:none}
+@media (min-width:720px){.stat small{display:block;margin-top:4px}}
+.pg-tiles{gap:0;border-top:1px solid var(--line);margin-bottom:22px}
+.pg-t{background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:13px 10px 13px 2px}
+.pg-t b{font-weight:700}
+
+/* ---------- next lesson, plan and charts ---------- */
+:root[data-skin="dojo"] .cont{border:1px solid var(--line);margin-top:0;padding:20px}
+:root[data-skin="dojo"] .cont::before{display:none}
+.cont h2{font-size:23px;font-weight:700;letter-spacing:0}
+.stop .pin,.route::before,.route .run{border-radius:0}
+.route::before,.route .run{left:21px;width:2px}
+.stop .pin{width:36px;border-width:1.5px;border-radius:50%}
+.stop.next .pin{box-shadow:none;border-width:2.5px}
+:root[data-skin="dojo"] .stop .sb{background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;box-shadow:none;padding:12px 2px}
+:root[data-skin="dojo"] .stop{padding:2px 0}
+.stop .go{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.wk-bar{background:none;border-radius:0;border-bottom:1px solid color-mix(in srgb,var(--ink) 40%,transparent);max-width:30px}
+.wk-bar i{border-radius:0;background:color-mix(in srgb,var(--accent) 38%,var(--bg))}
+.wk-v{font-variant-numeric:tabular-nums}
+.pg-bt,.pg-bt i,.pbar,.pbar i{border-radius:1px}
+.cal i,.cal-key i{border-radius:1px}
+:root[data-skin="dojo"] .quick button{border:1px solid var(--line);background:none}
+/* the due count sits on the icon on phones and at the end of the row in the sidebar */
+@media (min-width:900px){nav.tabs button{position:relative}nav.tabs button b{position:static;display:grid}.nav-badge{position:absolute;right:14px;left:auto;top:50%;margin:0;transform:translateY(-50%)}
+  :root[data-skin="dojo"] nav.tabs button{border-radius:3px}:root[data-skin="dojo"] nav.tabs{background:var(--bg)}}
+.cont-kj{float:right;writing-mode:vertical-rl;font-family:var(--ffd,var(--ffj));font-weight:800;font-size:40px;line-height:1;letter-spacing:.04em;color:var(--accent);margin:0 0 8px 16px}
+.brand{white-space:nowrap}
+@media (max-width:430px){header.top #streak{display:none}}
+/* desktop: every page starts on the same left edge */
+@media (min-width:900px){.page:not(.page-session):not(.page-play){margin-left:0;margin-right:0}.page:is(.page-learn,.page-library,.page-practice,.page-progress,.page-review){max-width:none}
+  .page-review{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:20px 28px;align-items:start}.page-review>:is(h1,.sub){grid-column:1/-1;margin:0}.page-review>.sub{margin-top:-14px}.page-review>.card{margin:0}}
+
+/* ---------- the study card: thick paper, brush type, and the edges of the cards still waiting ---------- */
+.fcard{min-height:min(46vh,380px)}
+:root:is([data-skin="dojo"],:not([data-skin])) .fcard{border-radius:4px;margin-bottom:22px;box-shadow:0 5px 0 -1px var(--card),0 5px 0 0 var(--line),0 10px 0 -2px var(--card),0 10px 0 -1px var(--line)}
+:root[data-skin="dojo"] :is(.pword,.pkanji,.dword,.kbig){font-family:var(--ffd);font-weight:700}
+.fcard .pword{font-size:clamp(46px,14vw,68px);line-height:1.5}
+.fcard .pkanji{font-size:clamp(110px,34vw,150px)}
+/* ---------- school: each grade carries its name on a cloth tab in the grade's colour ---------- */
+.sc-grade{padding:0 16px 0 0;overflow:hidden;grid-template-rows:auto auto auto;align-content:center;min-height:104px}
+.sc-grade .sc-g-jp{align-self:stretch;display:grid;place-items:center;min-width:48px;padding:12px 8px;background:color-mix(in srgb,var(--gc) 62%,#14181D);color:#fff;letter-spacing:1px}
+.sc-g-n{padding-top:14px}.sc-g-s{padding-bottom:14px}
+.sc-grade.lock{opacity:1}.sc-grade.lock .sc-g-jp{background:color-mix(in srgb,var(--gc) 26%,var(--chip));color:var(--muted)}.sc-grade.lock :is(.sc-g-n,.sc-g-l,.sc-g-s){color:var(--muted)}
+/* ---------- situations ---------- */
+.sitcard .si{font-family:var(--ffd,var(--ffj));font-size:32px;font-weight:700;line-height:1.1;color:var(--accent)}
+/* ---------- the welcome page's card becomes a name plate outside Clay ---------- */
+:root:not([data-skin="clay"]) .lp-tile{width:172px;aspect-ratio:auto;min-height:310px;border:0;border-radius:2px;transform:none;color:var(--wood-ink);padding:44px 14px 20px;align-content:space-between;
+  background:radial-gradient(circle at 50% 22px,#2B1D12 0 6px,transparent 6.5px),repeating-linear-gradient(91deg,rgba(120,72,20,.13) 0 1px,transparent 1px 7px,rgba(120,72,20,.07) 7px 9px,transparent 9px 16px),var(--wood-1);
+  box-shadow:inset 2px 0 0 rgba(255,255,255,.35),inset -2px 0 0 rgba(70,38,8,.28),0 6px 10px rgba(0,0,0,.28)}
+:root:not([data-skin="clay"]) .lp-tile:active{transform:translateY(3px)}
+:root:not([data-skin="clay"]) .lp-tile.flipped{background-color:var(--wood-2);transform:none}
+:root:not([data-skin="clay"]) .lp-tile-w{writing-mode:vertical-rl;font-family:var(--ffd,var(--ffj));font-weight:800;justify-self:center;font-size:62px;max-height:210px}
+:root:not([data-skin="clay"]) :is(.lp-tile-hint,.lp-tile-r,.lp-tile-m){color:var(--wood-ink)}
+.lp-say{border-left:0;padding-left:0}
+/* ---------- the same joinery everywhere in Dojo ---------- */
+:root[data-skin="dojo"] :is(.ex,.search,.skin,.pv,.tp-tile,.cj-f,.us-sec,.xdlg,.xq-l,.qbar,.rates .rate,.grev,.bk-tile,.lp-stamp,.sheet,.sign,.kchip,.sitcard,.choice b,.choice .n){border-radius:4px}
+:root[data-skin="dojo"] :is(.xreg,.swl,.undo,.krd-t,.gb,.grev button,.bk-conj>b,.grev button b){border-radius:3px}
+@media (max-width:899px){:root[data-skin="dojo"] #sheet .sheet{border-radius:8px 8px 0 0}}
+@media (min-width:900px){:root[data-skin="dojo"] #sheet .sheet{border-radius:6px}}
+/* the button inside the answer bar keeps its own ink, whatever the accent rule says */
+:root[data-skin] .feedback .btn,.feedback .btn{background:#fff!important;color:#1D2329!important;box-shadow:none}
+/* ---------- profile numbers read as one ruled line, not four tiles ---------- */
+:root:not([data-skin="clay"]) .prof-stats{gap:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+:root:not([data-skin="clay"]) .prof-stats>span{background:none;border:0;border-radius:0;box-shadow:none}
+:root:not([data-skin="clay"]) .prof-stats>span+span{border-left:1px solid var(--line)}
+/* ---------- empty pegs: where the next plates will hang ---------- */
+.peg{direction:ltr;align-self:start;margin-top:5px;width:33px;height:101px;border-radius:1px;background:radial-gradient(circle at 50% 6.5px,#1C120A 0 2.5px,transparent 3px),rgba(20,12,6,.26)}
+@media (min-width:900px){.peg{width:37px;height:108px}}
+/* ---------- the other skins: cloth is dyed, not lit, and text on an accent always reads ---------- */
+:root:is([data-skin="washi"],[data-skin="sakura"],[data-skin="ocean"],[data-skin="clay"],:not([data-skin]))[data-theme="dark"]{--noren:color-mix(in srgb,var(--accent) 34%,#10151C);--noren-ink:#F3F5F8}
+@media (prefers-color-scheme:dark){:root:is([data-skin="washi"],[data-skin="sakura"],[data-skin="ocean"],[data-skin="clay"],:not([data-skin])):not([data-theme="light"]){--noren:color-mix(in srgb,var(--accent) 34%,#10151C);--noren-ink:#F3F5F8}}
+:root[data-skin="terminal"]{--noren:#0B3A12;--noren-ink:#C9FFC0;--wood-1:#7FBF6E;--wood-2:#3F8A3C;--wood-ink:#041006;--frame:#06140A;--frame-in:#0B2410}
+:root[data-skin="terminal"] .fuda.due,:root[data-skin="terminal"] .fuda.known.due{background-color:#B5DFA8;color:#8A0012}
+:root[data-skin="terminal"] .noren h1::before{content:none}
+:is(.btn:not(.sec):not(.line):not(.danger),.chip.on,.listen,.nav-badge,.mode.on b,.stop.done .pin,.chatlog .bub.me,.chat-in .roma.on,.grev button.on b,.krd-t,.bk-conj>b,.bk-big,.sh-steps span.on){color:var(--on-accent)}
+:root:not([data-skin="clay"]) .hub-tile.primary :is(.hub-meta,.hub-ic,.hub-ic.glyph,.hub-tx b,.hub-tx span){color:inherit}
+:root[data-skin] .noren .noren-act .btn,.noren .noren-act .btn{box-shadow:none!important}
+.cont.cont::before,:root[data-skin] .cont::before{display:none}
+/* ---------- small phones ---------- */
+@media (max-width:379px){header.top .in{gap:6px;padding:10px 12px}.brand{font-size:15px;min-width:0}.logo{width:28px;height:28px}}
+:root:not([data-skin="terminal"]) .logo{color:var(--on-accent)}
+:root[data-skin="dojo"] .logo{color:var(--on-seal)}
+:root[data-skin="clay"][data-theme="dark"]{--noren:#3B36A6}
+@media (prefers-color-scheme:dark){:root[data-skin="clay"]:not([data-theme="light"]){--noren:#3B36A6}}
+.rv-sub{margin-top:14px}
+.rv-main .rv-sub{margin:14px 0 0}
+.tr-i,.chipbtn{min-height:44px;min-width:44px}
+/* level tags on the light line colours of Station, Terminal, Sakura and Ocean: dark ink, white only on the N1 crimson */
+:root:is([data-skin="terminal"],[data-skin="sakura"],[data-skin="ocean"],:not([data-skin])) :is(.tag.lv,.sign-no,.sign-band){color:#14181D}
+:root:is([data-skin="terminal"],[data-skin="sakura"],[data-skin="ocean"],:not([data-skin])) :is(.tag.lv,.sign-no,.sign-band):is([style*="n1)"],[style*="n1)"] *){color:#fff}
+:root:is([data-skin="terminal"],[data-skin="sakura"],[data-skin="ocean"],:not([data-skin])) .tag.lv[style*="accent)"]{color:var(--on-accent)}
+:root:is([data-skin="terminal"],[data-skin="sakura"],[data-skin="ocean"],:not([data-skin])) .sign-band::before,:root:is([data-skin="terminal"],[data-skin="sakura"],[data-skin="ocean"],:not([data-skin])) .sign-band::after{background:currentColor}
+:root:not([data-skin="dojo"]):not([data-skin="clay"]) .rv-kinds .chipbtn b{color:var(--ink)}
+:root:is([data-skin="sakura"],[data-skin="ocean"],:not([data-skin])) .feedback.good{background:color-mix(in srgb,var(--ok) 82%,#000)}
+/* the answer bar in dark mode: deep red or green under white, so the correct answer is easy to read */
+:root[data-theme="dark"]:not([data-skin="terminal"]) .feedback.good,:root[data-theme="dark"]:not([data-skin="terminal"]) .feedback.good :not(.btn){color:#fff}
+:root[data-theme="dark"]:not([data-skin="terminal"]) .feedback.good{background:color-mix(in srgb,var(--ok) 50%,#10151C)}
+:root[data-theme="dark"]:not([data-skin="terminal"]) .feedback.bad{background:color-mix(in srgb,var(--bad) 55%,#10151C);color:#fff}
+@media (prefers-color-scheme:dark){
+:root:not([data-theme="light"]):not([data-skin="terminal"]) .feedback.good,:root:not([data-theme="light"]):not([data-skin="terminal"]) .feedback.good :not(.btn){color:#fff}
+:root:not([data-theme="light"]):not([data-skin="terminal"]) .feedback.good{background:color-mix(in srgb,var(--ok) 50%,#10151C)}
+:root:not([data-theme="light"]):not([data-skin="terminal"]) .feedback.bad{background:color-mix(in srgb,var(--bad) 55%,#10151C);color:#fff}}
+:root[data-skin="terminal"] .feedback.bad{background:#A8142F}

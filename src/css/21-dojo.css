@@ -1,47 +1,58 @@
 /* =====================================================================
-   DOJO — the default design: warm ivory, charcoal ink, muted vermilion.
-   Dark: deep charcoal, warm white, soft red with a little gold.
-   Like every skin it only sets tokens, plus a few calmer component rules.
+   DOJO — the default design. A practice hall: white plaster walls, sumi ink, indigo-dyed
+   cloth (藍) for anything you act on, hinoki wood for what you've learned, and vermilion
+   only where a dojo uses it, on seals. Corners are nearly square, like joinery, and
+   surfaces are flat with a hairline; depth belongs to the wood and the cloth (27-hall.css).
    The second half (navigation, hubs, dashboard) is shared by all skins.
    ===================================================================== */
 :root[data-skin="dojo"]{
-  --bg:#F7F3EC;--card:#FFFDF9;--ink:#2A2724;--muted:#6B635A;--line:#E6DFD3;--chip:#EFE9DE;
-  --accent:#B4472F;--accent-soft:#F9ECE7;--on-accent:#fff;--ok:#4C7A52;--ok-soft:#E5EEE2;--bad:#B3261E;--bad-soft:#F9E3E0;
-  --warn:#8A5F12;--warn-soft:#F6EBD0;--yellow:#C79A2B;--gold:#A9822A;
-  --n5:#4F8048;--n4:#AD6520;--n3:#2F7699;--n2:#8A7010;--n1:#A0506E;
-  --shadow:0 1px 2px rgba(60,45,30,.05),0 6px 20px -8px rgba(60,45,30,.10);--lift:0 14px 30px -14px rgba(60,45,30,.30);
-  --r-sign:12px;--r-tile:16px;
-  --ff:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;--ffj:"Zen Kaku Gothic New","Noto Sans JP","Hiragino Sans","Yu Gothic",sans-serif;
-  --ffd:"Shippori Mincho","Zen Kaku Gothic New","Noto Serif JP",serif;
+  --bg:#F2F3F0;--card:#FCFCFA;--ink:#1D2329;--muted:#59626A;--line:#D8DBD6;--chip:#E7E9E5;
+  --accent:#243B63;--accent-soft:#E1E7F0;--on-accent:#fff;--ok:#3C6B49;--ok-soft:#DFEBE1;--bad:#B0301F;--bad-soft:#F7E1DD;
+  --warn:#7F5A12;--warn-soft:#F3E8CD;--yellow:#C0912F;--gold:#94701F;--seal:#B93823;--on-seal:#fff;
+  --n5:#3F7A4C;--n4:#A35A1E;--n3:#2B6E93;--n2:#7F660F;--n1:#98466A;
+  --noren:#243B63;--noren-ink:#F6F7F9;
+  --shadow:none;--lift:none;--r-sign:4px;--r-tile:4px;
+  --ff:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic","Noto Sans JP",sans-serif;--ffj:var(--ff);
+  --ffd:"Kaisei Tokumin","Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;
 }
 :root[data-skin="dojo"][data-theme="dark"]{
-  --bg:#1B1A18;--card:#262422;--ink:#F3EEE6;--muted:#A8A096;--line:#3A3733;--chip:#302D2A;
-  --accent:#E58B73;--accent-soft:#40261F;--on-accent:#1B1A18;--ok:#8DBF8B;--ok-soft:#22301F;--bad:#F28B82;--bad-soft:#3F2220;
-  --warn:#D9B96E;--warn-soft:#36301C;--yellow:#D9B96E;--gold:#D9B96E;
-  --n5:#8DBF8B;--n4:#E0A060;--n3:#7DB7D6;--n2:#D9B96E;--n1:#D48AA6;
-  --shadow:none;--lift:0 14px 30px -14px rgba(0,0,0,.7);
+  --bg:#14181D;--card:#1C2229;--ink:#E9ECEA;--muted:#A2ACB4;--line:#323A43;--chip:#262E37;
+  --accent:#9FB9E3;--accent-soft:#24324A;--on-accent:#111823;--ok:#8DBE97;--ok-soft:#1D3026;--bad:#F0897B;--bad-soft:#42211E;
+  --warn:#DDB972;--warn-soft:#352C18;--yellow:#DDB972;--gold:#DDB972;--seal:#D9573F;--on-seal:#fff;
+  --n5:#8DBE97;--n4:#E3A468;--n3:#86B7DB;--n2:#DDB972;--n1:#D893AE;
+  --noren:#1F3459;--noren-ink:#EEF1F6;--shadow:none;--lift:none;
 }
 @media (prefers-color-scheme: dark){
   :root[data-skin="dojo"]:not([data-theme="light"]){
-    --bg:#1B1A18;--card:#262422;--ink:#F3EEE6;--muted:#A8A096;--line:#3A3733;--chip:#302D2A;
-    --accent:#E58B73;--accent-soft:#40261F;--on-accent:#1B1A18;--ok:#8DBF8B;--ok-soft:#22301F;--bad:#F28B82;--bad-soft:#3F2220;
-    --warn:#D9B96E;--warn-soft:#36301C;--yellow:#D9B96E;--gold:#D9B96E;
-    --n5:#8DBF8B;--n4:#E0A060;--n3:#7DB7D6;--n2:#D9B96E;--n1:#D48AA6;
-    --shadow:none;--lift:0 14px 30px -14px rgba(0,0,0,.7);
+  --bg:#14181D;--card:#1C2229;--ink:#E9ECEA;--muted:#A2ACB4;--line:#323A43;--chip:#262E37;
+  --accent:#9FB9E3;--accent-soft:#24324A;--on-accent:#111823;--ok:#8DBE97;--ok-soft:#1D3026;--bad:#F0897B;--bad-soft:#42211E;
+  --warn:#DDB972;--warn-soft:#352C18;--yellow:#DDB972;--gold:#DDB972;--seal:#D9573F;--on-seal:#fff;
+  --n5:#8DBE97;--n4:#E3A468;--n3:#86B7DB;--n2:#DDB972;--n1:#D893AE;
+  --noren:#1F3459;--noren-ink:#EEF1F6;--shadow:none;--lift:none;
   }
 }
 /* text that sits on the accent or on green follows the theme (white in light, charcoal in dark) */
-:root[data-skin="dojo"] :is(.btn:not(.sec):not(.line):not(.danger),.chip.on,.listen,.logo,.stop.done .pin,.mode.on b,.chatlog .bub.me,.chat-in .roma.on,.grev button.on b,.krd-t,.bk-conj>b,.bk-big,.sh-steps span.on,.feedback.good,.swl,.tag.lv,.rd-head .tag){color:var(--on-accent)}
-:root[data-skin="dojo"] body{font-family:var(--ff);letter-spacing:0}
-:root[data-skin="dojo"] h1{font-family:var(--ff);font-weight:800;letter-spacing:-.02em}
-:root[data-skin="dojo"] h1.jp,:root[data-skin="dojo"] .hello{font-family:var(--ffd);font-weight:700;letter-spacing:0}
+:root[data-skin="dojo"] :is(.btn:not(.sec):not(.line):not(.danger),.chip.on,.listen,.stop.done .pin,.chatlog .bub.me,.chat-in .roma.on,.grev button.on b,.krd-t,.bk-conj>b,.bk-big,.sh-steps span.on,.feedback.good,.swl,.tag.lv,.rd-head .tag){color:var(--on-accent)}
+:root[data-skin="dojo"] body{font-family:var(--ff);font-weight:500;letter-spacing:0}
+:root[data-skin="dojo"] :is(h1,h2,h3,.hello){font-family:var(--ffd);font-weight:700;letter-spacing:0}
+:root[data-skin="dojo"] h1{font-size:30px;line-height:1.2;font-weight:800}
 :root[data-skin="dojo"] .hello small{font-family:var(--ff)}
-:root[data-skin="dojo"] .btn{box-shadow:none;border-radius:12px;font-weight:700}
+/* joinery: one small radius for boxes, a smaller one inside them */
+:root[data-skin="dojo"] :is(.card,.row,.choice,.mode,.opts,details,.banner,.lib-search,.quick button,.tile,.kcell,.xles-b,.xopt,.xalt,.sc-class,.sc-grade,.sc-opt,.txt-in,.sheet-in,.stop .sb,.prof-stats span,.kw,.wotd,.gr,.toast,textarea,input[type=text],input[type=search],select){border-radius:4px}
+:root[data-skin="dojo"] :is(.btn,.chip,.seg,.chipbtn,.tr-i,.tag,.themebtn,.profbtn,.pf-lv,.seg button,.rd-bar-g,.rd-bar button,.hub-meta,.ksk-i,.starbtn,.nf-meta span){border-radius:3px}
+:root[data-skin="dojo"] .btn{box-shadow:none;font-weight:700;min-height:48px}
 :root[data-skin="dojo"] .btn:active{transform:translateY(1px);box-shadow:none}
-:root[data-skin="dojo"] .btn.sec{box-shadow:inset 0 0 0 1.5px var(--line);background:var(--card)}
-:root[data-skin="dojo"] .btn.line{box-shadow:inset 0 0 0 1.5px var(--line)}
-:root[data-skin="dojo"] .logo{border-radius:10px;box-shadow:none;font-family:var(--ffd)}
-:root[data-skin="dojo"] .card{border-radius:var(--r-tile)}
+:root[data-skin="dojo"] .btn.sec,:root[data-skin="dojo"] .btn.line{box-shadow:none;border:1.5px solid color-mix(in srgb,var(--ink) 28%,transparent);background:none}
+:root[data-skin="dojo"] :is(.btn,.chip,.row,.hub-tile,.stop .sb,.quick button){transition:background-color .15s,border-color .15s}
+@media (hover:hover){:root[data-skin="dojo"] .btn:not(.sec):not(.line):not(.danger):hover{background:color-mix(in srgb,var(--accent) 88%,var(--ink))}:root[data-skin="dojo"] .btn:is(.sec,.line):hover{background:var(--accent-soft)}}
+/* the logo is a seal, the one place vermilion always shows */
+:root[data-skin="dojo"] .logo{border-radius:3px;box-shadow:none;font-family:var(--ffd);background:var(--seal);color:var(--on-seal)}
+:root[data-skin="dojo"] .brand{font-family:var(--ffd);font-weight:700;font-size:17px;letter-spacing:0}
+:root[data-skin="dojo"] .brand small{font-family:var(--ff)}
+:root[data-skin="dojo"] .nav-badge{background:var(--seal);color:var(--on-seal)}
+:root[data-skin="dojo"] .mode.on b{background:var(--on-accent);color:var(--accent)}
+:root[data-skin="dojo"] .mode.on{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+:root[data-skin="dojo"] .sc-stars i.on{color:var(--gold)}
 :root[data-skin="dojo"] :is(.btn,.choice,.row,.chip,.seg button,summary,.mode,.stop,.hub-tile,.quick button,.themebtn,.profbtn,.logo-btn,.lib-search,nav.tabs button):focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 
 /* ---------- shared: header ---------- */

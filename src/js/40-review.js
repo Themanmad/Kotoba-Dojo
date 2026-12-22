@@ -69,14 +69,14 @@ function startReview(src = 'due', kind = 'all') {
 function vReview() {
   const ready = rvEnsure(), now = Date.now();
   if (!ready) return `<h1>Review</h1><div class="card empty-state" role="status"><p>Loading your cards from every level…</p></div>`;
-  const cards = allCards(), due = cards.filter(x => (x.p.d || 0) <= now), left = rvLeft(), done = rvDone();
+  const cards = allCards(), due = cards.filter(x => (x.p.d || 0) <= now).sort((a, b) => (a.p.d || 0) - (b.p.d || 0)), left = rvLeft(), done = rvDone();
   const byKind = RV_KINDS.map(([k, l]) => [k, l, due.filter(x => x.item.kind === k).length]).filter(r => r[2]);
   const nextDue = cards.filter(x => (x.p.d || 0) > now).sort((a, b) => a.p.d - b.p.d)[0];
   const capNote = +settings.revLimit > 0 ? `${fmtN(done)} of ${fmtN(settings.revLimit)} reviews done today` : `${fmtN(done)} reviews done today`;
   let main;
   if (!cards.length) main = `<section class="card rv-main"><h2>Nothing to review yet</h2><p>Cards appear here once you start learning words, kanji, grammar or kana. Each one comes back just before you’re likely to forget it.</p><button class="btn" onclick="App.go('learn')">Start learning</button></section>`;
   else if (!due.length) main = `<section class="card rv-main"><h2>All caught up</h2><p>${nextDue ? `Your next card is due ${nextDue.p.d - now < DAY ? 'in ' + fmtIv(nextDue.p.d - now) : 'on ' + new Date(nextDue.p.d).toLocaleDateString('en', { weekday: 'long', month: 'short', day: 'numeric' })}.` : ''} ${capNote}.</p></section>`;
-  else main = `<section class="card rv-main"><div class="rv-big"><b>${fmtN(due.length)}</b><span>card${due.length === 1 ? '' : 's'} due</span></div>
+  else main = `<section class="card rv-main has-stack">${dueStack(due)}<div class="rv-big"><b>${fmtN(due.length)}</b><span>card${due.length === 1 ? '' : 's'} due</span></div>
     <div class="rv-kinds">${byKind.map(([k, l, n]) => `<button class="chipbtn" onclick="App.revStart('due','${k}')" aria-label="Review ${n} ${l}">${l} <b>${n}</b></button>`).join('')}</div>
     ${left ? `<button class="btn" onclick="App.revStart('due','all')">Review ${left < due.length ? `the next ${fmtN(left)}` : 'all'}</button>` : `<p class="rv-cap">You’ve reached today’s limit. Raise it below if you want to keep going.</p>`}
     <p class="rv-sub">${capNote}. Oldest first, all kinds mixed.</p></section>`;

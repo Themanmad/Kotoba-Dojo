@@ -118,7 +118,7 @@ body.furi-tap .prompt ruby,body.furi-tap .fcard ruby{cursor:pointer}
 .verdict.bad{background:var(--bad-soft);color:var(--bad)}
 /* flashcards */
 .fcard{text-align:center;padding:36px 16px 24px;position:relative;min-height:230px;display:flex;flex-direction:column;justify-content:center}
-.fcard .side{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);position:absolute;top:14px;left:16px}
+.fcard .side{font-size:13px;color:var(--muted);position:absolute;top:14px;left:16px}
 .rates{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}
 .rate{border:1.5px solid var(--line);background:var(--card);border-radius:12px;padding:10px 4px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;font-weight:600;font-size:14px}
 .rate small{font-weight:400;color:var(--muted);font-size:11px}
@@ -323,13 +323,13 @@ button.kb-part:hover{border-color:var(--accent)}
 .kr-note textarea{width:100%;box-sizing:border-box;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:inherit;font-size:14px;padding:8px 10px;resize:vertical}
 .kr-note textarea:focus{outline:2px solid var(--accent);outline-offset:0}
 .kr-saved{display:block;font-size:11.5px;color:var(--ok);min-height:14px;margin-top:2px}
-.pcheck{display:flex;align-items:center;gap:14px;justify-content:space-between;border:2px dashed var(--accent)}
+.pcheck{display:flex;align-items:center;gap:14px;justify-content:space-between}
 .pcheck.done{border-style:solid;border-color:var(--line)}
 .pcheck b{display:block;font-size:15.5px}
 .pcheck span{display:block;font-size:13.5px;color:var(--muted);margin-top:2px}
 .btn.sm{width:auto;padding:10px 16px;font-size:14px;white-space:nowrap;margin:0}
 .ptabs{margin:14px 0}
-.pnext{border-left:6px solid var(--lc);margin-bottom:16px}
+.pnext{margin-bottom:16px}
 .pn-k{font-size:12.5px;font-weight:700;color:var(--lc)}
 .pn-t{font-size:24px;font-weight:800;margin:4px 0 2px}
 .pn-s{color:var(--muted);margin-bottom:12px}
@@ -631,7 +631,7 @@ body > main .ulist:not(.plevel .ulist){border:1px solid var(--line);border-radiu
 @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) img.pic:is(.xs,.sm){padding:1px;border-radius:6px} }
 :root[data-theme="dark"] img.pic:is(.xs,.sm){padding:1px;border-radius:6px}
 .page-home .pic-credit{display:none}
-.quote{margin:0;border-radius:var(--r-sign,12px);background:var(--card);border:1px solid var(--line);padding:18px 18px 12px;position:relative;border-left:6px solid var(--yellow,var(--accent))}
+.quote{margin:0;border-radius:var(--r-sign,12px);background:var(--card);border:1px solid var(--line);padding:18px 18px 12px;position:relative;border-top:10px solid var(--noren);border-bottom:10px solid var(--noren)}
 .quote .qj{margin:0;font-size:22px;line-height:2.05;font-weight:700}
 .quote .qe{margin:6px 0 10px;font-size:16px;line-height:1.5}
 .quote figcaption{font-size:14px;font-weight:600;color:var(--ink)}

@@ -59,11 +59,12 @@ function weakestSituation() {
 }
 function vLibrary() {
   const hk = KANA.filter(x => status(x.id) === 'known').length, cnt = kind => { const n = LV.reduce((a, l) => a + levelTotal(kind, l), 0); return n ? fmtN(n) : ''; };
+  const n = (v, w) => v ? `${v} ${w}` : '';
   const ref = [
-    { ic: 'forms', t: 'Kana', d: 'Hiragana and katakana charts, stroke order and drills', act: "App.go('kana')", meta: `${hk} / ${KANA.length}` },
-    { ic: 'cards', t: 'Vocabulary', d: 'Every JLPT word with readings, pitch accent, audio and examples', act: "App.go('vocab','browse')", meta: cnt('vocab') },
-    { ic: 'pen', t: 'Kanji', d: 'Readings, meaning, parts, stroke order and look-alikes', act: "App.go('kanji')", meta: cnt('kanji') },
-    { ic: 'forms', t: 'Grammar', d: 'Grammar points N5–N1: how to form them, examples and comparisons', act: "App.go('grammar')", meta: cnt('grammar') }
+    { jp: 'かな', t: 'Kana', act: "App.go('kana')", meta: `${hk} of ${KANA.length} known` },
+    { jp: '語彙', t: 'Vocabulary', act: "App.go('vocab','browse')", meta: n(cnt('vocab'), 'words') },
+    { jp: '漢字', t: 'Kanji', act: "App.go('kanji')", meta: n(cnt('kanji'), 'kanji') },
+    { jp: '文法', t: 'Grammar', act: "App.go('grammar')", meta: n(cnt('grammar'), 'points') }
   ];
   const mat = [
     { ic: 'book', t: 'Reading', d: 'Graded passages N5–N1 with questions', act: "App.go('read')", meta: String(READ.length) },
@@ -78,7 +79,7 @@ function vLibrary() {
   ];
   return `<h1>Library</h1><p class="sub">Look anything up. Everything the courses teach is here to browse.</p>
   <button class="lib-search" onclick="App.go('search')">${ICON.search}<span>Search words, kanji and grammar in Japanese, romaji or English</span></button>
-  ${hubSection('Reference', ref)}${hubSection('Materials', mat)}`;
+  ${shelf(ref)}${hubSection('Materials', mat)}`;
 }
 function vHome() {
   const due = dueCount(), tl = todayLog(), nl = newLeft('vocab'), fresh = vSel().filter(x => !progress[x.id]).length;
@@ -90,7 +91,7 @@ function vHome() {
   const stops = [
     pathSt.place || Object.keys(pathSt.done).length
       ? { title: pu.exam ? pu.t : pu.cp ? pu.t : `Lesson: ${pu.t}`, sub: pu.exam || pu.cp ? `${unitLabel(pu)} · ${pu.s}` : `${unitLabel(pu)} · about 15 minutes`, done: flagged('lesson'), go: 'Start', act: `App.lesson('${pu.id}')` }
-      : { title: 'Find your starting point', sub: '5-minute placement check', done: false, go: 'Start', act: 'App.placeStart()' },
+      : { title: 'Find your starting point', sub: 'A short placement check', done: false, go: 'Start', act: 'App.placeStart()' },
     ...(settings.book && settings.book.id ? [{ title: `${settings.book.id === 'bkb' ? 'Basic Kanji Book' : 'Genki'} lesson ${settings.book.L}`, sub: settings.book.id === 'bkb' ? esc(BOOKDATA.bkb[settings.book.L - 1][0]) : esc(BK_THEME(settings.book.L)), done: false, go: 'Open', act: `App.bkOpen('${settings.book.id}',${settings.book.L})` }] : []),
     { title: due ? `Review ${fmtN(due)} card${due === 1 ? '' : 's'}` : 'Reviews', sub: due ? 'Words, kanji, readings and grammar, mixed, oldest first' : 'Nothing due. New words arrive with each lesson', done: !due, go: 'Review', act: "App.go('review')" },
     ...(() => { const t = todayStop(); return t ? [t] : []; })(),
@@ -109,14 +110,14 @@ function vHome() {
   };
   const kanaRows = [['h', 'あ', 'Hiragana'], ['k', 'ア', 'Katakana']].map(([sc, lab]) => { const all = KANA.filter(x => x.script === sc), k = all.filter(x => status(x.id) === 'known').length, l2 = all.filter(x => status(x.id) === 'learning').length;
     return `<div class="lnrow"><span class="tag lv jp" style="--lc:var(--accent)">${lab}</span><div class="pbar"><i style="width:${k / all.length * 100}%"></i><i class="l" style="width:${l2 / all.length * 100}%"></i></div><span>${k} / ${all.length}</span></div>`; }).join('');
-  const [gj, ge] = dojoGreeting(), left = stops.length - stops.filter(x => x.done).length;
   return `${DATA.mode === 'starter' ? `<div class="banner"><b>Starter set.</b> The full dictionaries haven't been built yet, so you're seeing ${V.length} built-in words. Once the GitHub Action has run, all JLPT levels load automatically.</div>` : ''}
   ${vacBanner()}
-  <header class="dash-hello"><div><h1 class="hello">${gj}<small>${ge}. ${allDone ? 'Everything on today’s plan is done. Nice work!' : left === stops.length ? 'Here’s your plan for today.' : `${left} thing${left === 1 ? '' : 's'} left on today’s plan.`}</small></h1></div><span class="tag lv dash-lv" style="--lc:${lcVar(lvl)}">${esc(lvl)}</span></header>
+  ${noren(due)}
   ${setupCard() || comfortIntro()}
+  ${dashOn('wall') ? rack(2) : ''}
   ${dashOn('stats') ? statTiles() : ''}
   <div class="home-grid"><div class="home-main">
-    ${continueCard()}
+    ${due ? continueCard() : ''}
     ${dashOn('plan') ? `<section class="hub-sec"><div class="sec-head"><h2>Today’s plan</h2><span>${stops.filter(x => x.done).length} of ${stops.length} done</span></div>
     <div class="route${draw ? ' draw' : ''}" style="--run:calc((100% - 44px) * ${frac})"><span class="run"></span>
       ${stops.map((x, i) => `<button class="stop ${x.done ? 'done' : i === nextI && !allDone ? 'next' : ''}" onclick="${x.act}"><span class="pin">${x.done ? '✓' : i + 1}</span><span class="sb"><span class="t"><b>${x.title}</b><span>${x.sub}</span></span>${x.done ? '' : `<span class="go">${x.go}</span>`}</span></button>`).join('')}
