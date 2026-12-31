@@ -1,7 +1,7 @@
 /* =====================================================================
    DOJO — the default design. A practice hall: white plaster walls, sumi ink, indigo-dyed
    cloth (藍) for anything you act on, hinoki wood for what you've learned, and vermilion
-   only where a dojo uses it, on seals. Corners are nearly square, like joinery, and
+   only where a dojo uses it, on seals. Corners are soft, like worn wood and folded cloth, and
    surfaces are flat with a hairline; depth belongs to the wood and the cloth (27-hall.css).
    The second half (navigation, hubs, dashboard) is shared by all skins.
    ===================================================================== */
@@ -11,9 +11,9 @@
   --warn:#7F5A12;--warn-soft:#F3E8CD;--yellow:#C0912F;--gold:#94701F;--seal:#B93823;--on-seal:#fff;
   --n5:#3F7A4C;--n4:#A35A1E;--n3:#2B6E93;--n2:#7F660F;--n1:#98466A;
   --noren:#243B63;--noren-ink:#F6F7F9;
-  --shadow:none;--lift:none;--r-sign:4px;--r-tile:4px;
-  --ff:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic","Noto Sans JP",sans-serif;--ffj:var(--ff);
-  --ffd:"Kaisei Tokumin","Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;
+  --shadow:none;--lift:none;--r-sign:18px;--r-tile:18px;
+  --ff:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Hiragino Sans","Yu Gothic","Noto Sans JP",sans-serif;--ffj:var(--ff);
+  --ffd:var(--ff);--ffk:var(--ff);
 }
 :root[data-skin="dojo"][data-theme="dark"]{
   --bg:#14181D;--card:#1C2229;--ink:#E9ECEA;--muted:#A2ACB4;--line:#323A43;--chip:#262E37;
@@ -38,15 +38,15 @@
 :root[data-skin="dojo"] h1{font-size:30px;line-height:1.2;font-weight:800}
 :root[data-skin="dojo"] .hello small{font-family:var(--ff)}
 /* joinery: one small radius for boxes, a smaller one inside them */
-:root[data-skin="dojo"] :is(.card,.row,.choice,.mode,.opts,details,.banner,.lib-search,.quick button,.tile,.kcell,.xles-b,.xopt,.xalt,.sc-class,.sc-grade,.sc-opt,.txt-in,.sheet-in,.stop .sb,.prof-stats span,.kw,.wotd,.gr,.toast,textarea,input[type=text],input[type=search],select){border-radius:4px}
-:root[data-skin="dojo"] :is(.btn,.chip,.seg,.chipbtn,.tr-i,.tag,.themebtn,.profbtn,.pf-lv,.seg button,.rd-bar-g,.rd-bar button,.hub-meta,.ksk-i,.starbtn,.nf-meta span){border-radius:3px}
+:root[data-skin="dojo"] :is(.card,.row,.choice,.mode,.opts,details,.banner,.lib-search,.quick button,.tile,.kcell,.xles-b,.xopt,.xalt,.sc-class,.sc-grade,.sc-opt,.txt-in,.sheet-in,.stop .sb,.prof-stats span,.kw,.wotd,.gr,.toast,textarea,input[type=text],input[type=search],select){border-radius:18px}
+:root[data-skin="dojo"] :is(.btn,.chip,.seg,.chipbtn,.tr-i,.tag,.themebtn,.profbtn,.pf-lv,.seg button,.rd-bar-g,.rd-bar button,.hub-meta,.ksk-i,.starbtn,.nf-meta span){border-radius:999px}
 :root[data-skin="dojo"] .btn{box-shadow:none;font-weight:700;min-height:48px}
 :root[data-skin="dojo"] .btn:active{transform:translateY(1px);box-shadow:none}
 :root[data-skin="dojo"] .btn.sec,:root[data-skin="dojo"] .btn.line{box-shadow:none;border:1.5px solid color-mix(in srgb,var(--ink) 28%,transparent);background:none}
 :root[data-skin="dojo"] :is(.btn,.chip,.row,.hub-tile,.stop .sb,.quick button){transition:background-color .15s,border-color .15s}
 @media (hover:hover){:root[data-skin="dojo"] .btn:not(.sec):not(.line):not(.danger):hover{background:color-mix(in srgb,var(--accent) 88%,var(--ink))}:root[data-skin="dojo"] .btn:is(.sec,.line):hover{background:var(--accent-soft)}}
 /* the logo is a seal, the one place vermilion always shows */
-:root[data-skin="dojo"] .logo{border-radius:3px;box-shadow:none;font-family:var(--ffd);background:var(--seal);color:var(--on-seal)}
+:root[data-skin="dojo"] .logo{border-radius:50%;box-shadow:none;font-family:var(--ffk);background:var(--seal);color:var(--on-seal)}
 :root[data-skin="dojo"] .brand{font-family:var(--ffd);font-weight:700;font-size:17px;letter-spacing:0}
 :root[data-skin="dojo"] .brand small{font-family:var(--ff)}
 :root[data-skin="dojo"] .nav-badge{background:var(--seal);color:var(--on-seal)}

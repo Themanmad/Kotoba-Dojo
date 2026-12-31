@@ -43,7 +43,7 @@ function render() {
   navSync();
 }
 const SKINS = [
-  { id: 'dojo', name: 'Dojo', desc: 'White plaster, indigo cloth and hinoki wood', bg: '#F2F3F0', ink: '#1D2329', accent: '#243B63', line: '#D9B57C', font: 'Kaisei Tokumin', sample: '道 Aa', glow: 'none', meta: ['#F2F3F0', '#14181D'] },
+  { id: 'dojo', name: 'Dojo', desc: 'White plaster, indigo cloth and hinoki wood', bg: '#F2F3F0', ink: '#1D2329', accent: '#243B63', line: '#D9B57C', font: 'Zen Maru Gothic', sample: '道 Aa', glow: 'none', meta: ['#F2F3F0', '#14181D'] },
   { id: 'washi', name: 'Station', desc: 'Platform white, line colours', bg: '#F5F7F6', ink: '#1C2127', accent: '#22408F', line: '#4DAF4A', font: 'Zen Kaku Gothic New', sample: '駅 Aa', glow: 'none', meta: ['#F5F7F6', '#0F1317'] },
   { id: 'terminal', name: 'Terminal', desc: 'Green hacker console', bg: '#010b05', ink: '#3dff7a', accent: '#39ff14', line: '#0d4020', font: 'JetBrains Mono, monospace', sample: '> 語_', glow: '0 0 8px #39ff14', meta: ['#010b05', '#010b05'] },
   { id: 'sakura', name: 'Sakura', desc: 'Soft cherry-blossom pink', bg: '#fdf6f8', ink: '#2a1d22', accent: '#d6336c', line: '#f1dde4', font: 'Noto Sans JP', sample: '桜 Aa', glow: 'none', meta: ['#fdf6f8', '#1a1216'] },

@@ -120,7 +120,7 @@
 :root[data-skin="dojo"] .quick button{border:1px solid var(--line);background:none}
 /* the due count sits on the icon on phones and at the end of the row in the sidebar */
 @media (min-width:900px){nav.tabs button{position:relative}nav.tabs button b{position:static;display:grid}.nav-badge{position:absolute;right:14px;left:auto;top:50%;margin:0;transform:translateY(-50%)}
-  :root[data-skin="dojo"] nav.tabs button{border-radius:3px}:root[data-skin="dojo"] nav.tabs{background:var(--bg)}}
+  :root[data-skin="dojo"] nav.tabs button{border-radius:16px}:root[data-skin="dojo"] nav.tabs{background:var(--bg)}}
 .cont-kj{float:right;writing-mode:vertical-rl;font-family:var(--ffd,var(--ffj));font-weight:800;font-size:40px;line-height:1;letter-spacing:.04em;color:var(--accent);margin:0 0 8px 16px}
 .brand{white-space:nowrap}
 @media (max-width:430px){header.top #streak{display:none}}
@@ -130,7 +130,7 @@
 
 /* ---------- the study card: thick paper, brush type, and the edges of the cards still waiting ---------- */
 .fcard{min-height:min(46vh,380px)}
-:root:is([data-skin="dojo"],:not([data-skin])) .fcard{border-radius:4px;margin-bottom:22px;box-shadow:0 5px 0 -1px var(--card),0 5px 0 0 var(--line),0 10px 0 -2px var(--card),0 10px 0 -1px var(--line)}
+:root:is([data-skin="dojo"],:not([data-skin])) .fcard{border-radius:28px;margin-bottom:22px;box-shadow:0 5px 0 -1px var(--card),0 5px 0 0 var(--line),0 10px 0 -2px var(--card),0 10px 0 -1px var(--line)}
 :root[data-skin="dojo"] :is(.pword,.pkanji,.dword,.kbig){font-family:var(--ffd);font-weight:700}
 .fcard .pword{font-size:clamp(46px,14vw,68px);line-height:1.5}
 .fcard .pkanji{font-size:clamp(110px,34vw,150px)}
@@ -151,10 +151,10 @@
 :root:not([data-skin="clay"]) :is(.lp-tile-hint,.lp-tile-r,.lp-tile-m){color:var(--wood-ink)}
 .lp-say{border-left:0;padding-left:0}
 /* ---------- the same joinery everywhere in Dojo ---------- */
-:root[data-skin="dojo"] :is(.ex,.search,.skin,.pv,.tp-tile,.cj-f,.us-sec,.xdlg,.xq-l,.qbar,.rates .rate,.grev,.bk-tile,.lp-stamp,.sheet,.sign,.kchip,.sitcard,.choice b,.choice .n){border-radius:4px}
-:root[data-skin="dojo"] :is(.xreg,.swl,.undo,.krd-t,.gb,.grev button,.bk-conj>b,.grev button b){border-radius:3px}
-@media (max-width:899px){:root[data-skin="dojo"] #sheet .sheet{border-radius:8px 8px 0 0}}
-@media (min-width:900px){:root[data-skin="dojo"] #sheet .sheet{border-radius:6px}}
+:root[data-skin="dojo"] :is(.ex,.search,.skin,.pv,.tp-tile,.cj-f,.us-sec,.xdlg,.xq-l,.qbar,.rates .rate,.grev,.bk-tile,.lp-stamp,.sheet,.sign,.kchip,.sitcard,.choice b,.choice .n){border-radius:16px}
+:root[data-skin="dojo"] :is(.xreg,.swl,.undo,.krd-t,.gb,.grev button,.bk-conj>b,.grev button b){border-radius:999px}
+@media (max-width:899px){:root[data-skin="dojo"] #sheet .sheet{border-radius:28px 28px 0 0}}
+@media (min-width:900px){:root[data-skin="dojo"] #sheet .sheet{border-radius:28px}}
 /* the button inside the answer bar keeps its own ink, whatever the accent rule says */
 :root[data-skin] .feedback .btn,.feedback .btn{background:#fff!important;color:#1D2329!important;box-shadow:none}
 /* ---------- profile numbers read as one ruled line, not four tiles ---------- */

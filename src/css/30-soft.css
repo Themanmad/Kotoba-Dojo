@@ -1,0 +1,55 @@
+/* =====================================================================
+   SOFT: rounded corners and rounded lettering. Terminal keeps its square cells.
+   Sizes step down with nesting: panel 28, card 24, tile 18, label 10, small parts 6.
+   ===================================================================== */
+/* one rounded family throughout; the big Japanese words take its heaviest weight */
+:root[data-skin="dojo"] :is(.noren-kj,.band-kj,.paper,.mat-kj,.fuda,.strip,.stack-c b,.lp-tile-w,.hub-ic.glyph,.sitcard .si,.cont-kj,.cmd-k){font-family:var(--ffk);font-weight:900}
+:root[data-skin="dojo"] .hub-ic.glyph{font-size:28px}
+
+/* ---------- curtains: every panel ends in two rounded corners ---------- */
+.band-cloth,.noren-cloth{--p:calc((100% + 4px)/5);--r:18px}
+.band-cloth{--h:30px;padding-bottom:46px;
+  -webkit-mask:linear-gradient(#000 0 0) top/100% calc(100% - var(--h)) no-repeat,linear-gradient(90deg,#000 calc(100% - 4px),transparent 0) 0 calc(100% - var(--r))/var(--p) calc(var(--h) - var(--r) + 1px) repeat-x,linear-gradient(90deg,transparent var(--r),#000 0 calc(100% - var(--r) - 4px),transparent 0) 0 100%/var(--p) calc(var(--r) + .5px) repeat-x,radial-gradient(circle at var(--r) 0,#000 calc(var(--r) - .5px),transparent var(--r)) 0 100%/var(--p) var(--r) repeat-x,radial-gradient(circle at calc(100% - var(--r) - 4px) 0,#000 calc(var(--r) - .5px),transparent var(--r)) 0 100%/var(--p) var(--r) repeat-x;
+  mask:linear-gradient(#000 0 0) top/100% calc(100% - var(--h)) no-repeat,linear-gradient(90deg,#000 calc(100% - 4px),transparent 0) 0 calc(100% - var(--r))/var(--p) calc(var(--h) - var(--r) + 1px) repeat-x,linear-gradient(90deg,transparent var(--r),#000 0 calc(100% - var(--r) - 4px),transparent 0) 0 100%/var(--p) calc(var(--r) + .5px) repeat-x,radial-gradient(circle at var(--r) 0,#000 calc(var(--r) - .5px),transparent var(--r)) 0 100%/var(--p) var(--r) repeat-x,radial-gradient(circle at calc(100% - var(--r) - 4px) 0,#000 calc(var(--r) - .5px),transparent var(--r)) 0 100%/var(--p) var(--r) repeat-x}
+.noren-cloth{--h:46px;padding-bottom:68px;
+  -webkit-mask:repeating-linear-gradient(90deg,#000 0 26px,transparent 26px 62px) 0 0/100% 15px no-repeat,linear-gradient(#000 0 0) 0 14px/100% calc(100% - 13px - var(--h)) no-repeat,linear-gradient(90deg,#000 calc(100% - 4px),transparent 0) 0 calc(100% - var(--r))/var(--p) calc(var(--h) - var(--r) + 1px) repeat-x,linear-gradient(90deg,transparent var(--r),#000 0 calc(100% - var(--r) - 4px),transparent 0) 0 100%/var(--p) calc(var(--r) + .5px) repeat-x,radial-gradient(circle at var(--r) 0,#000 calc(var(--r) - .5px),transparent var(--r)) 0 100%/var(--p) var(--r) repeat-x,radial-gradient(circle at calc(100% - var(--r) - 4px) 0,#000 calc(var(--r) - .5px),transparent var(--r)) 0 100%/var(--p) var(--r) repeat-x;
+  mask:repeating-linear-gradient(90deg,#000 0 26px,transparent 26px 62px) 0 0/100% 15px no-repeat,linear-gradient(#000 0 0) 0 14px/100% calc(100% - 13px - var(--h)) no-repeat,linear-gradient(90deg,#000 calc(100% - 4px),transparent 0) 0 calc(100% - var(--r))/var(--p) calc(var(--h) - var(--r) + 1px) repeat-x,linear-gradient(90deg,transparent var(--r),#000 0 calc(100% - var(--r) - 4px),transparent 0) 0 100%/var(--p) calc(var(--r) + .5px) repeat-x,radial-gradient(circle at var(--r) 0,#000 calc(var(--r) - .5px),transparent var(--r)) 0 100%/var(--p) var(--r) repeat-x,radial-gradient(circle at calc(100% - var(--r) - 4px) 0,#000 calc(var(--r) - .5px),transparent var(--r)) 0 100%/var(--p) var(--r) repeat-x}
+.page>h1:is(:first-child,:nth-child(2)),.gh-top h1{border-radius:0 0 22px 22px}
+@media (min-width:900px){.noren::before,.band::before{border-radius:999px}}
+
+:root:not([data-skin="terminal"]){
+  /* ---------- wood, scrolls, mats, books ---------- */
+  .kake{border-radius:20px}.fuda,.peg{border-radius:8px}
+  .alcove{border-radius:24px;overflow:hidden}.mount{border-radius:12px 12px 8px 8px}.paper{border-radius:8px}.mount::after{border-radius:999px}
+  .room{border-radius:24px;padding:7px;gap:7px;overflow:hidden}.mat{border:0;border-radius:14px}
+  .spine{border-radius:10px 10px 3px 3px}.strip{border-radius:7px}.shelf::after{border-radius:999px}
+  .stack-c{border-radius:16px}
+  .wk-bar i{border-radius:7px 7px 0 0}.pg-bt,.pg-bt i,.pbar,.pbar i{border-radius:999px}.cal i,.cal-key i{border-radius:4px}
+  .lp-tile{border-radius:18px}
+  & dialog.ask{border-radius:28px}& dialog.cmd{border-radius:24px}#cmdL [role=option]{border-radius:14px}& kbd{border-radius:8px}
+  & nav.tabs button b{border-radius:999px}
+}
+@media (min-width:900px){:root:not([data-skin="terminal"]) nav.tabs button b{border-radius:12px}}
+
+/* ---------- lists sit in one rounded panel instead of between black rules ---------- */
+:root:not([data-skin="terminal"]):not([data-skin="clay"]){
+  .hub-sec>h2{border:0}
+  .hub-grid{border:1px solid var(--line);border-radius:24px;background:var(--card);overflow:hidden;gap:0}
+  .hub-tile{padding:14px 18px;border-bottom:1px solid var(--line)}
+  .hub-tile:last-child{border-bottom:0}
+}
+
+/* ---------- Dojo: cards, controls and their inner parts ---------- */
+:root[data-skin="dojo"]{
+  .card,.sign,.banner,& details,.us-sec,.wotd{border-radius:24px}.sign{overflow:hidden}
+  .lib-search,.search,& input[type=text],& input[type=search]{border-radius:999px}
+  .choice{border-radius:20px}.choice .n,.choice b.n{border-radius:10px}
+  .seg,.grev{border-radius:18px}.seg button,.grev button{border-radius:14px}
+  .feedback,.toast{border-radius:22px}
+  .rates .rate{border-radius:20px}
+  .tile,.kcell{border-radius:18px}
+  .tag{border-radius:9px}
+  .themebtn,.hdr-extra{border-radius:50%}
+  & textarea{border-radius:20px}
+}
+:root[data-skin="dojo"]:not([data-skin="clay"]) .prof-stats>span{border-radius:0}

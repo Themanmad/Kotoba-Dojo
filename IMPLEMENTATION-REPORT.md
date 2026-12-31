@@ -213,3 +213,7 @@ I checked Kotoba Dojo against what learners rate highly in WaniKani, Bunpro, ren
 
 - Every main section has its own curtain and colour, and inner pages carry the same cloth behind their title (`src/css/29-sections.css`). Learn is an alcove of hanging scrolls, Practice a 4½-mat room. "Read your own text" moved from Drills to "Use it".
 - Updates: the service worker now always checks the page with the server instead of accepting the browser's 10-minute copy, and an open app offers "A new version is ready" when one is published.
+
+## Addendum: softer shapes, 31 Dec 2026
+
+Feedback: the look was too square and pointy. `src/css/30-soft.css` rounds every design except Terminal: curtain panels end in rounded corners, plates, scrolls, mats, books, cards, buttons and lists are rounded, with smaller radii inside larger ones. The default design now uses one rounded family, Zen Maru Gothic, in place of Kaisei Tokumin and Zen Kaku Gothic New.
