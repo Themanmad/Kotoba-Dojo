@@ -55,4 +55,11 @@ function noren(due) {
 const shelf = books => `<section class="hub-sec"><h2>Reference</h2><div class="shelf">${books.map((b, i) => `<button class="book c${i % 4}" onclick="${b.act}"><span class="spine" aria-hidden="true"><span class="strip jp" lang="ja">${b.jp}</span></span><span class="book-l"><b>${b.t}</b>${b.meta ? `<span>${b.meta}</span>` : ''}</span></button>`).join('')}</div></section>`;
 /** Review: the next cards, face up, in the order they'll come */
 const dueStack = due => `<div class="stack" aria-hidden="true">${due.slice(0, 3).reverse().map((c, i, a) => `<span class="stack-c s${a.length - 1 - i}"><b class="jp n${Math.min(6, [...plateText(c.item)].length)}" lang="ja">${esc([...plateText(c.item)].slice(0, 6).join(''))}</b></span>`).join('')}</div>`;
+/** the short curtain over each main section, in that section's own dye, with its Japanese name */
+const band = (title, jp, sub) => `<header class="band"><div class="band-cloth"><div><h1>${title}</h1><p>${sub}</p></div><span class="band-kj jp" lang="ja" aria-hidden="true">${jp}</span></div></header>`;
+/** Learn: each course is a hanging scroll (掛け軸) in the alcove */
+const SCROLL_JP = { 'JLPT course': '検定', 'Travel Japanese': '旅行', 'Textbooks': '教科書', 'Everyday situations': '場面', 'School': '学校', 'Everyday expressions': '表現', 'My Anki decks': '単語帳' };
+const alcove = items => `<section class="hub-sec"><h2>Courses</h2><div class="alcove"><div class="alcove-in">${items.map((x, i) => `<button class="kj-scroll m${i % 6}" onclick="${x.act}"><span class="mount" aria-hidden="true"><span class="paper jp n${[...(SCROLL_JP[x.t] || '')].length}" lang="ja">${SCROLL_JP[x.t] || ''}</span></span><b>${x.t}</b><span class="scr-d">${x.d}</span>${x.meta ? `<span class="scr-m">${x.meta}</span>` : ''}</button>`).join('')}</div></div></section>`;
+/** Practice: the five drills laid out as a 4½-mat room (四畳半), four mats around a half mat */
+const tatami = items => `<section class="hub-sec"><h2>Drills</h2><div class="room">${items.map((x, i) => `<button class="mat t${i}" onclick="${x.act}"><span class="mat-kj jp" lang="ja" aria-hidden="true">${x.jp}</span><span class="mat-tx"><b>${x.t}</b><span class="mat-d">${x.d}</span></span></button>`).join('')}</div></section>`;
 Object.assign(App, { wallAll() { S.wallAll = true; if (S.view !== 'progress') App.go('progress'); else render(); } });

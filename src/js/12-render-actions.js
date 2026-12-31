@@ -26,6 +26,7 @@ function lateWait() {
 function render() {
   const navOf = v => ['path', 'lesson', 'place', 'books', 'learn', 'expr', 'school'].includes(v) ? 'learn' : v === 'text' ? 'library' : ['exam', 'conj', 'write', 'shadow', 'dquiz', 'practice', 'chat', 'play', 'explore'].includes(v) ? 'practice' : ['kana', 'vocab', 'kanji', 'grammar', 'read', 'library', 'lists', 'topics'].includes(v) ? 'library' : v === 'anki' ? 'settings' : v;
   document.querySelectorAll('nav.tabs button').forEach(b => b.classList.toggle('on', b.dataset.v === navOf(S.view) || b.dataset.v === S.view));
+  document.body.dataset.sec = navOf(S.view);
   const st = streak(); $('#streak').innerHTML = (st ? `<span class="hst">${ICON.flame}${st}</span>` : '') + (gameOn() ? `<span class="hxp" title="${esc(beltOf(game.xp).name)}">⭐ ${fmtN(game.xp)}</span>` : '');
   const nf = $('#navfoot'); if (nf) nf.innerHTML = navFoot(st);
   const nd = $('#navdue'); if (nd) { const n = dueCount(); nd.hidden = !n; nd.textContent = n > 99 ? '99+' : n; nd.setAttribute('aria-label', n + ' due'); }

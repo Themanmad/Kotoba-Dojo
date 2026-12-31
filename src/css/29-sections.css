@@ -1,0 +1,88 @@
+/* =====================================================================
+   SECTIONS: each main section has its own dyed curtain, and its own furniture:
+   Learn is an alcove of hanging scrolls, Practice is a tatami room.
+   Dyes: indigo 藍, pine 松葉, madder 茜, Edo purple 江戸紫, persimmon tannin 柿渋, iron teal 鉄.
+   ===================================================================== */
+body{--sec:#243B63;--wall:#5B624F;--wall-ink:#F7F5EC;--mat:#C6C08B;--mat-2:#B7B27B;--mat-ink:#23240F;--heri:#24324A;--post:#6B4A30}
+body[data-sec=learn]{--sec:#2F5540}body[data-sec=review]{--sec:#862D2A}body[data-sec=library]{--sec:#51386B}body[data-sec=practice]{--sec:#75411F}body[data-sec=progress]{--sec:#22535E}
+body{--sec-ink:var(--sec)}
+:root[data-theme="dark"] body{--sec-ink:color-mix(in srgb,var(--sec) 42%,#fff);--wall:#363B31;--mat:#66633F;--mat-2:#5A5737;--mat-ink:#F6F3DF;--heri:#141B28;--post:#3D2A1C}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) body{--sec-ink:color-mix(in srgb,var(--sec) 42%,#fff);--wall:#363B31;--mat:#66633F;--mat-2:#5A5737;--mat-ink:#F6F3DF;--heri:#141B28;--post:#3D2A1C}}
+:root[data-skin="terminal"] body{--sec:#0B3A12;--sec-ink:var(--accent);--wall:#06180B;--wall-ink:#C9FFC0;--mat:#0D2F14;--mat-2:#0A2610;--mat-ink:#C9FFC0;--heri:#16602A;--post:#0B3A12}
+
+/* ---------- the curtains ---------- */
+.band{position:relative;margin:-4px 0 26px;padding-top:7px;color:#F7F6F1}
+.band::before,.page:is(.page-kana,.page-vocab,.page-kanji,.page-read,.page-books,.page-expr,.page-topics,.page-lists,.page-text,.page-settings,.page-search,.page-exam,.page-conj,.page-path,.page-school,.page-explore,.page-dquiz)>h1::before,.gh-top h1::before{content:"";position:absolute;left:-6px;right:-6px;top:4px;height:9px;background:linear-gradient(#D8B678,#B98E4F);border-radius:2px;z-index:1}
+.band-cloth,.page:is(.page-kana,.page-vocab,.page-kanji,.page-read,.page-books,.page-expr,.page-topics,.page-lists,.page-text,.page-settings,.page-search,.page-exam,.page-conj,.page-path,.page-school,.page-explore,.page-dquiz)>h1,.gh-top h1{
+  background:repeating-linear-gradient(90deg,rgba(0,0,0,.17) 0,transparent 5%,rgba(255,255,255,.05) 11%,transparent 16%,rgba(0,0,0,.11) 20%),var(--sec)}
+.band-cloth{--n:5;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center;padding:30px 26px 40px;
+  -webkit-mask:linear-gradient(#000 0 0) top/100% calc(100% - 20px) no-repeat,repeating-linear-gradient(90deg,#000 0 calc(20% - 3px),transparent calc(20% - 3px) 20%) left bottom/calc(100% + 3px) 21px no-repeat;mask:linear-gradient(#000 0 0) top/100% calc(100% - 20px) no-repeat,repeating-linear-gradient(90deg,#000 0 calc(20% - 3px),transparent calc(20% - 3px) 20%) left bottom/calc(100% + 3px) 21px no-repeat}
+.band h1{margin:0;font-size:clamp(32px,9vw,44px);line-height:1.1;color:inherit}
+.band p{margin:8px 0 0;max-width:40ch;font-size:15px;line-height:1.5;color:rgba(255,255,255,.9)}
+.band-kj{font-family:var(--ffd,var(--ffj));font-weight:800;font-size:clamp(44px,13vw,68px);line-height:1.04;writing-mode:vertical-rl;user-select:none}
+.page:is(.page-kana,.page-vocab,.page-kanji,.page-read,.page-books,.page-expr,.page-topics,.page-lists,.page-text,.page-settings,.page-search,.page-exam,.page-conj,.page-path,.page-school,.page-explore,.page-dquiz)>h1,.gh-top h1{position:relative;margin:4px 0 14px;padding:22px 22px 14px;color:#F7F6F1;font-size:clamp(24px,6.6vw,32px);line-height:1.2}
+.page>h1 :is(span,.jp,small),.gh-top h1 span{color:inherit}
+.gh-top{display:block}.gh-top>.grev{max-width:440px}
+:root[data-skin="terminal"] :is(.band h1,.page>h1,.gh-top h1){color:#C9FFC0}
+@media (max-width:899px){
+  .band,.page:is(.page-kana,.page-vocab,.page-kanji,.page-read,.page-books,.page-expr,.page-topics,.page-lists,.page-text,.page-settings,.page-search,.page-exam,.page-conj,.page-path,.page-school,.page-explore,.page-dquiz)>h1,.gh-top h1{margin-left:-16px;margin-right:-16px}
+  .band::before,.page>h1::before,.gh-top h1::before{left:0!important;right:0!important;border-radius:0}
+  .band-cloth{padding:28px 18px 40px}
+  .page>h1,.gh-top h1{padding-left:16px!important;padding-right:16px!important}
+}
+/* ---------- the tab you're on wears the section's dye ---------- */
+:root:not([data-skin="terminal"]) nav.tabs button.on{color:var(--sec-ink);background:none}
+:root:not([data-skin="terminal"]) nav.tabs button.on b{color:#fff;background:var(--sec)}
+:root:not([data-skin="terminal"]) nav.tabs button.on::before{content:none}
+@media (max-width:899px){nav.tabs button b{width:46px;height:28px;border-radius:3px;margin-bottom:2px}:root[data-skin="clay"] nav.tabs button b{border-radius:14px}
+  .nav-badge{z-index:1}}
+@media (min-width:900px){nav.tabs button b{width:34px!important;height:34px!important;border-radius:3px}:root[data-skin="clay"] nav.tabs button b{border-radius:12px}}
+:root:not([data-skin="terminal"]):not([data-skin="clay"]) :is(.hub-ic.glyph,.sitcard .si){color:var(--sec-ink)}
+:root:not([data-skin="terminal"]):not([data-skin="clay"]) .hub-sec>h2{border-color:var(--sec-ink)}
+
+/* ---------- Learn: the alcove ---------- */
+.alcove{border:0 solid var(--post);border-width:12px 10px 0;border-radius:3px;background:repeating-linear-gradient(17deg,rgba(255,255,255,.022) 0 2px,transparent 2px 5px),repeating-linear-gradient(103deg,rgba(0,0,0,.035) 0 1px,transparent 1px 4px),var(--wall);box-shadow:inset 0 14px 18px -10px rgba(0,0,0,.45);position:relative}
+.alcove::after{content:"";display:block;height:16px;margin:0 -10px;background:linear-gradient(#8A6242,var(--post))}   /* the raised floor */
+.alcove-in{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 8px;padding:0 8px 18px}
+.kj-scroll{display:flex;flex-direction:column;align-items:center;gap:0;padding:0 2px;border:0;background:none;color:var(--wall-ink);font:inherit;text-align:center;cursor:pointer}
+.mount{position:relative;display:grid;width:min(82px,100%);height:184px;margin-bottom:16px;padding:26px 8px 20px;background:repeating-linear-gradient(45deg,rgba(255,255,255,.07) 0 2px,transparent 2px 6px),var(--silk);box-shadow:3px 5px 9px rgba(0,0,0,.36);transition:transform .16s cubic-bezier(.23,1,.32,1)}
+.mount::before{content:"";position:absolute;left:14px;right:14px;top:0;height:26px;background:linear-gradient(90deg,transparent 0 20%,#C9A961 20% calc(20% + 5px),transparent calc(20% + 5px) calc(80% - 5px),#C9A961 calc(80% - 5px) 80%,transparent 80%);opacity:.75}   /* the two hanging ribbons */
+.mount::after{content:"";position:absolute;left:-6px;right:-6px;bottom:-6px;height:9px;border-radius:3px;background:linear-gradient(90deg,#1F130B 0 7px,#B98E4F 7px calc(100% - 7px),#1F130B calc(100% - 7px))}   /* the roller */
+.kj-scroll:nth-child(n+4) .mount{margin-top:0}
+.paper{writing-mode:vertical-rl;display:grid;place-items:center;background:#F6F1E1;color:#1B1712;font-family:var(--ffd,var(--ffj));font-weight:800;font-size:44px;line-height:1.1;letter-spacing:.04em}
+.paper.n3{font-size:33px}
+.m0{--silk:#2F4A74}.m1{--silk:#8C3A2E}.m2{--silk:#7A6528}.m3{--silk:#3F6E62}.m4{--silk:#6A4272}.m5{--silk:#8A5230}
+.kj-scroll b{font-size:14.5px;line-height:1.3;font-weight:700}.scr-m{margin-top:3px;font-size:13px;opacity:.92}.scr-d{display:none}
+.kj-scroll:active .mount{transform:translateY(3px)}
+@media (hover:hover) and (pointer:fine){.kj-scroll:hover .mount{transform:translateY(3px)}}
+.kj-scroll:focus-visible,.mat:focus-visible{outline:3px solid #fff!important;outline-offset:2px;box-shadow:0 0 0 6px #14181D}
+@media (min-width:900px){.alcove-in{grid-template-columns:repeat(6,minmax(0,1fr));gap:20px 14px;padding:0 18px 22px}.mount{width:104px;height:232px;padding:32px 10px 26px}.paper{font-size:56px}.paper.n3{font-size:42px}.scr-d{display:block;margin-top:5px;font-size:13px;line-height:1.45;opacity:.92}.kj-scroll b{font-size:15px}}
+
+/* ---------- Practice: the 4½-mat room ---------- */
+.room{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:minmax(116px,auto);grid-template-areas:"a a b" "c e b" "c d d";border:7px solid var(--post);background:var(--heri);border-radius:2px;gap:2px}
+.mat{--dir:0deg;position:relative;display:flex;align-items:center;justify-content:center;gap:12px;min-width:0;padding:14px 12px;border:0 solid var(--heri);border-radius:0;color:var(--mat-ink);font:inherit;cursor:pointer;
+  background:repeating-linear-gradient(var(--dir),rgba(0,0,0,.085) 0 1px,transparent 1px 3px,rgba(255,255,255,.07) 3px 4px),repeating-linear-gradient(calc(var(--dir) + 90deg),rgba(0,0,0,.055) 0 1px,transparent 1px 17px),var(--mat)}
+.t0{grid-area:a}.t1{grid-area:b}.t2{grid-area:c}.t3{grid-area:e}.t4{grid-area:d}
+.t0,.t4{border-width:9px 0;text-align:left}.t1,.t2{--dir:90deg;border-width:0 9px;flex-direction:column;background-color:var(--mat-2)}.t3{flex-direction:column;gap:4px;padding:8px 4px}
+.mat-kj{flex:none;font-family:var(--ffd,var(--ffj));font-weight:800;font-size:38px;line-height:1.08}
+.t1 .mat-kj,.t2 .mat-kj{writing-mode:vertical-rl;font-size:46px}.t3 .mat-kj{font-size:32px}
+.mat-tx{min-width:0;display:flex;flex-direction:column;gap:3px}.t1 .mat-tx,.t2 .mat-tx,.t3 .mat-tx{text-align:center}
+.mat b{font-size:15.5px;line-height:1.25}.mat-d{font-size:13px;line-height:1.4}
+.t1 .mat-d,.t2 .mat-d,.t3 .mat-d{display:none}
+.t3 b{font-size:14px}
+.mat:active{filter:brightness(.93)}
+@media (hover:hover) and (pointer:fine){.mat:hover{filter:brightness(1.05)}}
+@media (max-width:379px){.mat-kj{font-size:32px}.t3 .mat-kj{font-size:27px}.t3 b{font-size:12.5px}.mat{padding-inline:7px}}
+@media (min-width:900px){.room{grid-auto-rows:152px;}.mat-kj{font-size:54px}.t1 .mat-kj,.t2 .mat-kj{font-size:66px}.t3 .mat-kj{font-size:46px}.mat{gap:20px}.mat b{font-size:17px}.mat-d{font-size:14px}.t1 .mat-d,.t2 .mat-d{display:block;margin-top:2px}}
+:root[data-skin="clay"] :is(.room,.alcove){border-radius:18px;overflow:hidden}
+:root[data-skin="clay"] :is(.mat,.kj-scroll,.mat:active){box-shadow:none}
+@media (prefers-reduced-motion:reduce){.mount{transition:none}}
+.calm .mount{transition:none}
+
+.page>h1::before,.gh-top h1::before{top:0!important}
+.page-review>.band{grid-column:1/-1}
+/* on a phone the rod sits right under the header */
+@media (max-width:899px){.page:not(.page-home)>:is(.band,h1):first-child,.page>.gh-top:first-child h1{margin-top:-16px}.page>.band:first-child{padding-top:9px}.page>.band:first-child::before{top:0}}
+.after,.feedback{scroll-margin-top:84px}
+/* largest text on a small phone: the seal alone names the app, and the narrow mats use a smaller label */
+@media (max-width:430px){:root .logo-btn{min-width:0;overflow:hidden}html.ts-big[style*="1.25"] .brand{display:none}.t1 b,.t2 b{font-size:14px}}

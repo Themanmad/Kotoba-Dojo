@@ -27,7 +27,7 @@ function vProgress() {
     ${tile(pctTxt(r30), 'recall, last 30 days', r30.n ? `${fmtN(r30.n)} due reviews` : 'no due reviews yet')}
     ${tile(st, `day${st === 1 ? '' : 's'} streak`, '')}
     ${tile(fmtMin(min30), 'studied, last 30 days', '')}</section>`;
-  return `<h1>Progress</h1><p class="sub">What you remember and how often you study, from your records on this device. Known means a card’s next review is at least two weeks away.</p>
+  return `${band('Progress', '上達', 'Known means a card’s next review is at least two weeks away.')}
   ${rack(4, { all: !!S.wallAll })}
   ${tiles}
   ${calendarCard()}

@@ -68,7 +68,7 @@ function startReview(src = 'due', kind = 'all') {
 /* ---------- the Review screen ---------- */
 function vReview() {
   const ready = rvEnsure(), now = Date.now();
-  if (!ready) return `<h1>Review</h1><div class="card empty-state" role="status"><p>Loading your cards from every level…</p></div>`;
+  if (!ready) return `${band('Review', '復習', 'Each card comes back just before you’d forget it.')}<div class="card empty-state" role="status"><p>Loading your cards from every level…</p></div>`;
   const cards = allCards(), due = cards.filter(x => (x.p.d || 0) <= now).sort((a, b) => (a.p.d || 0) - (b.p.d || 0)), left = rvLeft(), done = rvDone();
   const byKind = RV_KINDS.map(([k, l]) => [k, l, due.filter(x => x.item.kind === k).length]).filter(r => r[2]);
   const nextDue = cards.filter(x => (x.p.d || 0) > now).sort((a, b) => a.p.d - b.p.d)[0];
@@ -85,7 +85,7 @@ function vReview() {
   const fixCard = (title, why, list, src) => list.length ? `<section class="card rv-fix"><h2>${title} <span class="muted">${list.length}</span></h2><p>${why}</p>
     <div class="tr-items">${list.slice(0, 14).map(chip).join('')}${list.length > 14 ? `<span class="tr-more">+${list.length - 14}</span>` : ''}</div>
     <button class="btn sec sm" onclick="App.revStart('${src}','all')">Review these now</button></section>` : '';
-  return `<h1>Review</h1><p class="sub">Everything you’re learning, scheduled by FSRS so each card returns just before you’d forget it.</p>
+  return `${band('Review', '復習', 'Each card comes back just before you’d forget it.')}
   ${main}
   ${cards.length ? forecastCard() : ''}
   ${fixCard('Difficult', 'Cards you’ve missed at least three times, and more often than you’ve got them right.', hard, 'hard')}

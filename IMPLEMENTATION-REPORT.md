@@ -208,3 +208,8 @@ I checked Kotoba Dojo against what learners rate highly in WaniKani, Bunpro, ren
 **Bug fixed:** Back left the app from every screen except an open word panel, even mid-lesson. Screens are now in the browser history. Finished rounds leave no entry behind, scroll position returns, and a round in progress asks first.
 
 **Checked:** 41 history, dialog, swipe, undo, tab and command-menu checks; text contrast of the new parts in 11 design and theme combinations; the full click crawl including every Settings tab; lesson, test, review and School flows; 49 unit tests.
+
+## Addendum: sections, 31 Dec 2026
+
+- Every main section has its own curtain and colour, and inner pages carry the same cloth behind their title (`src/css/29-sections.css`). Learn is an alcove of hanging scrolls, Practice a 4½-mat room. "Read your own text" moved from Drills to "Use it".
+- Updates: the service worker now always checks the page with the server instead of accepting the browser's 10-minute copy, and an open app offers "A new version is ready" when one is published.

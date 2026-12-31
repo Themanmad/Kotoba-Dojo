@@ -77,7 +77,7 @@ function vLibrary() {
     { ic: 'star', t: 'My lists', d: 'Words and kanji you starred, words saved while reading, and difficult cards', act: "App.go('lists')", meta: String(lists.star.length + lists.saved.length) },
     { ic: 'deck', t: 'Anki decks', d: ANKI.decks.length ? 'Your imported decks and their words' : 'Import your own .apkg decks to study them here', act: "App.go('anki')", meta: ANKI.decks.length ? String(ANKI.decks.length) : '' }
   ];
-  return `<h1>Library</h1><p class="sub">Look anything up. Everything the courses teach is here to browse.</p>
+  return `${band('Library', '書庫', 'Look anything up. Everything the courses teach is here.')}
   <button class="lib-search" onclick="App.find()">${ICON.search}<span>Search words, kanji and grammar in Japanese, romaji or English</span></button>
   ${shelf(ref)}${hubSection('Materials', mat)}`;
 }

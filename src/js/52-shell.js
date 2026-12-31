@@ -281,3 +281,15 @@ function setTabKey(e) {
   const bs = [...e.currentTarget.parentElement.children], i = bs.indexOf(e.currentTarget), to = { ArrowRight: (i + 1) % bs.length, ArrowLeft: (i - 1 + bs.length) % bs.length, Home: 0, End: bs.length - 1 }[e.key];
   if (to == null) return; e.preventDefault(); App.setTab(bs[to].id.slice(3));
 }
+
+/* ---------- new version: tell people instead of leaving them on an old copy ---------- */
+let verAt = 0;
+async function verCheck() {
+  if (location.protocol !== 'https:' || Date.now() - verAt < 6e5) return; verAt = Date.now();
+  try {
+    const r = await fetch(location.pathname, { method: 'HEAD', cache: 'no-store' }), live = Date.parse(r.headers.get('last-modified') || ''), mine = Date.parse(document.lastModified);
+    if (r.ok && live - mine > 6e4 && !navTask()) toast('A new version is ready', () => location.reload(), 'Load it');
+  } catch (e) {}
+}
+document.addEventListener('visibilitychange', () => { if (!document.hidden) verCheck(); });
+addEventListener('load', () => setTimeout(verCheck, 4000));

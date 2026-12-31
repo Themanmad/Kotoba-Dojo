@@ -98,9 +98,9 @@ function vLearn() {
   const basics = [
     { ic: 'forms', t: 'Kana', d: 'Hiragana and katakana: charts, stroke order and drills', act: "App.go('kana')", meta: `${hk} / ${KANA.length}` }
   ];
-  return `<h1>Learn</h1><p class="sub">Structured courses that teach in order. Pick one and follow it; your progress is shared across all of them.</p>
+  return `${band('Learn', '学び', 'Pick a course and follow it. Your progress is shared across all of them.')}
   ${continueCard()}
-  ${hubSection('Courses', courses)}
+  ${alcove(courses)}
   ${hubSection('The basics', basics, 'New to Japanese? Start with the two kana alphabets.')}`;
 }
 
@@ -112,12 +112,11 @@ function vPractice() {
     ...(ts && !ts.done ? [{ ic: 'check', t: ts.title.replace('Practice: ', 'Today: '), d: ts.sub, act: ts.act }] : [])
   ];
   const drills = [
-    { ic: 'shuffle', t: 'Word quiz', d: 'Meanings, readings and typing, at the levels you choose', act: "App.go('vocab','test')" },
-    { ic: 'pen', t: 'Kanji writing', d: 'Write kanji stroke by stroke, traced or from memory', act: full ? 'App.writePick()' : "App.go('kanji')" },
-    { ic: 'forms', t: 'Grammar drills', d: 'Fill the gap, build the sentence, pick the pattern', act: "App.go('grammar')" },
-    { ic: 'forms', t: 'Conjugation', d: 'Verb and adjective forms, with the rule behind every answer', act: "App.go('conj')" },
-    { ic: 'book', t: 'Reading', d: 'Short passages with exam-style questions', act: "App.go('read')" },
-    { ic: 'book', t: 'Read your own text', d: 'Paste any Japanese and see which words you know', act: "App.go('text')" }
+    { jp: '単語', t: 'Word quiz', d: 'Meanings, readings and typing, at the levels you choose', act: "App.go('vocab','test')" },
+    { jp: '書写', t: 'Kanji writing', d: 'Stroke by stroke, traced or from memory', act: full ? 'App.writePick()' : "App.go('kanji')" },
+    { jp: '文法', t: 'Grammar drills', d: 'Fill the gap, build the sentence, pick the pattern', act: "App.go('grammar')" },
+    { jp: '活用', t: 'Conjugation', d: 'Verb and adjective forms, with the rule behind every answer', act: "App.go('conj')" },
+    { jp: '読解', t: 'Reading', d: 'Short passages with exam-style questions', act: "App.go('read')" }
   ];
   const audio = [
     ...(full && listenWords().length >= 8 ? [{ ic: 'ear', t: 'Listening', d: 'Hear words you’ve learned and pick the right one', act: 'App.todayListen()' }] : [{ ic: 'ear', t: 'Listening', d: 'Hear a word and pick or type it. Choose “Listen” as the question type', act: V.some(x => x.au) ? "S.tf.dir='hear';App.go('vocab','test')" : "App.go('vocab','test')" }]),
@@ -129,11 +128,12 @@ function vPractice() {
   ];
   const use = [
     ...(settings.kid ? [] : [{ ic: 'chat', t: 'Chat with Yui', d: 'Hold a conversation at your level, with corrections explained in English', act: "App.go('chat')" }]),
+    { ic: 'book', t: 'Read your own text', d: 'Paste any Japanese and see which words you know', act: "App.go('text')" },
     { ic: 'town', t: 'School', d: 'Games for kids and beginners, then grade by grade up to university level', act: "App.go('school')" },
     { ic: 'town', t: 'Play: the town', d: 'Talk your way through shops, trains and cafés', act: "App.go('play')" }
   ];
-  return `<h1>Practice</h1><p class="sub">Keep what you’ve learned. Start with what’s due, then drill a skill.</p>
-  ${(() => { const sec = { review: hubSection('Review', review), drills: hubSection('Drills', drills), audio: hubSection('Listening and speaking', audio), use: hubSection('Use it', use), exams: hubSection('Test yourself', exams) };
+  return `${band('Practice', '稽古', 'Start with what’s due, then drill a skill.')}
+  ${(() => { const sec = { review: hubSection('Review', review), drills: tatami(drills), audio: hubSection('Listening and speaking', audio), use: hubSection('Use it', use), exams: hubSection('Test yourself', exams) };
     const order = { talk: ['review', 'use', 'audio', 'drills', 'exams'], jlpt: ['review', 'exams', 'drills', 'audio', 'use'], read: ['review', 'drills', 'audio', 'use', 'exams'] }[settings.focus] || ['review', 'drills', 'audio', 'use', 'exams'];
     return order.map(k => sec[k]).join(''); })()}
   ${troubleCard()}`;
