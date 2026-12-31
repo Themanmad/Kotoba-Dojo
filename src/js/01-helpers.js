@@ -127,7 +127,13 @@ function freqBadge(n, compact) {
   let b = ''; for (let i = 1; i <= 5; i++) b += `<i class="${i <= n ? 'on' : ''}"></i>`;
   return `<span class="freq f${n}" title="Frequency: ${FREQ_LABEL[n]}"><span class="bars">${b}</span>${compact ? '' : `<span>${FREQ_LABEL[n]}</span>`}</span>`;
 }
-function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove('show'), 2200); }
+/** a short message; pass a function as `undo` to offer an Undo button (stays 8 seconds, longer while you're on it) */
+function toast(msg, undo) {
+  const t = $('#toast'), hide = () => t.classList.remove('show'), wait = ms => { clearTimeout(toast._t); toast._t = setTimeout(() => { if (t.matches(':hover, :focus-within')) wait(2000); else hide(); }, ms); };
+  t.textContent = msg; t.classList.toggle('act', !!undo);
+  if (undo) { const b = document.createElement('button'); b.type = 'button'; b.textContent = 'Undo'; b.onclick = () => { clearTimeout(toast._t); hide(); undo(); }; t.appendChild(b); }
+  t.classList.add('show'); wait(undo ? 8000 : 2600);
+}
 /* ---------- typing romaji and getting kana (typed answers, conjugation drill, chat) ---------- */
 const ROMA_K = (() => {
   const t = {}, add = (r, k) => { t[r] = k; };

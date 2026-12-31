@@ -172,8 +172,13 @@ const App = {
   ...extrasApp,
   ...grammarApp,
   kpPlay(b) { const s = b.closest('.kps'); if (!s) return; s.classList.remove('play'); void s.offsetWidth; s.classList.add('play'); },
-  leaveExam() { const s = S.session; if (s && s.mode === 'exam' && !s.done && !confirm('Leave the exam? Your answers will be lost.')) return false; stopExamTimer(); return true; },
-  go(v, tab) { if (!App.leaveExam()) return; S.session = null; if (v === 'vocab' && tab === 'sit') { S.sit = null; if (DATA.mode === 'full' && LV.some(l => !isLoaded('vocab', l))) loadAllVocab().then(render, render); } if (v === 'grammar') { S.gp = null; S.gw = null; S.gtry = null; } if (v === 'books') { S.bk = null; S.gk = null; } if (v === 'conj') S.cj = null; if (v === 'read') S.rd = null; if (v === 'shadow' && !S.sh) return shStart(); S.view = v; if (tab) S.vtab = tab; App.closeSheet(); render(); window.scrollTo(0, 0); if (v === 'search') { const q = $('#q'); if (q && !S.search.q) q.focus(); } },
+  /** true when it's fine to leave; during an exam it asks first, then runs `then` */
+  leaveExam(then) {
+    const s = S.session;
+    if (s && s.mode === 'exam' && !s.done && !s.leave) { ask({ title: 'Leave the exam?', body: 'Your answers so far will be lost.', yes: 'Leave', no: 'Keep going', danger: true }).then(y => { if (y && S.session === s) { s.leave = true; then(); } }); return false; }
+    stopExamTimer(); return true;
+  },
+  go(v, tab) { if (!App.leaveExam(() => App.go(v, tab))) return; S.session = null; if (v === 'settings') { S.setTab = tab || 'you'; tab = ''; } if (v === 'vocab' && tab === 'sit') { S.sit = null; if (DATA.mode === 'full' && LV.some(l => !isLoaded('vocab', l))) loadAllVocab().then(render, render); } if (v === 'grammar') { S.gp = null; S.gw = null; S.gtry = null; } if (v === 'books') { S.bk = null; S.gk = null; } if (v === 'conj') S.cj = null; if (v === 'read') S.rd = null; if (v === 'shadow' && !S.sh) return shStart(); S.view = v; if (tab) S.vtab = tab; App.closeSheet(); render(); window.scrollTo(0, 0); if (v === 'search') { const q = $('#q'); if (q && !S.search.q) q.focus(); } },
   vtab(t) { S.vtab = t; S.browse.limit = 100; if (t !== 'sit') S.sit = null; render(); if (t === 'sit' && DATA.mode === 'full' && LV.some(l => !isLoaded('vocab', l))) loadAllVocab().then(render, render); },
   sitOpen(id) { S.sit = id; render(); window.scrollTo(0, 0); },
   sitStudy(how) {
@@ -228,7 +233,7 @@ const App = {
   retry() { const s = S.session; const items = shuffle(s.results.filter(r => !r.ok).map(r => r.item)); S.session = { mode: 'test', kind: s.kind, pool: s.pool, queue: items, idx: 0, dir: s.dir, results: [], back: s.back }; nextQ(); },
   newTest() { S.session = null; S.view = 'vocab'; S.vtab = 'test'; render(); },
   endSession() {
-    const s = S.session; if (!App.leaveExam()) return; S.session = null;
+    const s = S.session; if (!App.leaveExam(() => App.endSession())) return; S.session = null;
     if (s && s.back) { S.view = s.back.view; if (s.back.vtab) S.vtab = s.back.vtab; }
     else if (s) { if (s.mode === 'exam') S.view = 'exam'; else if (s.kind === 'kana' && s.mode !== 'test') S.view = 'kana'; else if (s.mode === 'test') { S.view = 'vocab'; S.vtab = 'test'; } else if (s.kind === 'kanji') S.view = 'kanji'; else if (s.kind === 'grammar') S.view = 'grammar'; else { S.view = 'vocab'; S.vtab = s.mode; } }
     render(); window.scrollTo(0, 0);
@@ -265,9 +270,10 @@ const App = {
     if (added && !settings.levels.includes('MY')) { settings.levels.push('MY'); saveSettings(); }
     toast(added ? `Added ${added} word${added === 1 ? '' : 's'}` : 'Nothing added. Check the format'); render();
   },
-  clearWords() { if (!confirm('Remove all your custom words?')) return; custom = []; store.set('custom', custom); settings.levels = settings.levels.filter(l => l !== 'MY'); if (!settings.levels.length) settings.levels = ['N5']; saveSettings(); rebuild(); render(); },
+  clearWords() {
+    const was = custom, lv = settings.levels.slice(); toast('Your words were removed', () => { custom = was; store.set('custom', custom); settings.levels = lv; saveSettings(); rebuild(); render(); }); custom = []; store.set('custom', custom); settings.levels = settings.levels.filter(l => l !== 'MY'); if (!settings.levels.length) settings.levels = ['N5']; saveSettings(); rebuild(); render(); },
   ptab(t) { S.ptab = t; render(); },
-  lesson(id) { App.closeSheet(); if (!App.leaveExam()) return; S.session = null; const go = () => startLesson(id); if (!unitById(id)) { loadPathData().then(go); } else go(); },
+  lesson(id) { App.closeSheet(); if (!App.leaveExam(() => App.lesson(id))) return; S.session = null; const go = () => startLesson(id); if (!unitById(id)) { loadPathData().then(go); } else go(); },
   lessonStep(d) { const L = S.lesson; if (!L) return; L.i = Math.max(0, Math.min(L.steps.length - 1, L.i + d)); render(); window.scrollTo(0, 0); },
   lessonEn(i) { const L = S.lesson; L.showEn[i] = !L.showEn[i]; render(); },
   lessonAns(i) {
@@ -278,7 +284,7 @@ const App = {
     render();
   },
   lessonQNext() { const Q = S.lesson.quiz; Q.i++; Q.answered = false; Q.chosen = -1; if (Q.i >= Q.qs.length) S.lesson.i = S.lesson.steps.indexOf('done'); render(); window.scrollTo(0, 0); const q = Q.qs[Q.i]; if (q && q.autoplay) setTimeout(() => playAudio(q.autoplay), 250); },
-  lessonClose() { const L = S.lesson; if (L && L.steps[L.i] !== 'done' && L.i > 0 && !confirm('Leave this lesson? You can start it again any time.')) return; S.lesson = null; if (S.fromPlay) { S.fromPlay = false; App.go('play'); } else App.go('path'); },
+  async lessonClose() { const L = S.lesson; if (L && L.steps[L.i] !== 'done' && L.i > 0 && !await ask({ title: 'Stop here?', body: 'You can start this lesson again any time.', yes: 'Stop', no: 'Keep going' })) return; S.lesson = null; if (S.fromPlay) { S.fromPlay = false; App.go('play'); } else App.go('path'); },
   placeStart() { S.place = { stage: 'intro', tally: {}, lv: null }; S.view = 'place'; App.closeSheet(); render(); window.scrollTo(0, 0); },
   placeKana(knows) {
     const P = S.place; if (!knows) { P.kanaWeak = true; return placeFinish(); }
@@ -300,19 +306,20 @@ const App = {
     if (t && t.n && t.ok / t.n >= PLACE_PASS && li < LV.length - 1) { P.lv = LV[li + 1]; return placeLevel(); }
     placeFinish();
   },
-  placeQuit() { if (S.place && S.place.stage === 'run' && !confirm('Stop the placement check?')) return; S.place = null; App.go('path'); },
+  async placeQuit() { if (S.place && S.place.stage === 'run' && !await ask({ title: 'Stop the level check?', body: 'It starts over next time.', yes: 'Stop', no: 'Keep going' })) return; S.place = null; App.go('path'); },
   knote(el) { const k = el.dataset.knote, v = el.value.trim(); if (v) knotes[k] = el.value; else delete knotes[k]; store.set('knotes', knotes); const s2 = el.parentElement.querySelector('.kr-saved'); if (s2) { s2.textContent = 'Saved on this device'; clearTimeout(el._t); el._t = setTimeout(() => { s2.textContent = ''; }, 1500); } },
   exportProgress() {
     const blob = new Blob([JSON.stringify({ app: 'kotoba-dojo', v: 3, exported: new Date().toISOString(), progress, log: actLog, custom, settings, knotes, revlog: revLog, lists, kctx: ctxLog(), write: writeStatsSafe(), reading: store.get('reading', {}), shadow: store.get('shadow', {}) }, null, 1)], { type: 'application/json' });
     const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `kotoba-dojo-progress-${today()}.json`; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+    settings.backup = Date.now(); saveSettings(); if (S.view === 'settings' && !S.session) render();
   },
   importProgress(file) {
     if (!file) return;
     const fr = new FileReader();
-    fr.onload = () => {
+    fr.onload = async () => {
       try {
         const d = JSON.parse(fr.result); if (!d || typeof d.progress !== 'object') throw new Error('bad file');
-        if (!confirm(`Import ${Object.keys(d.progress).length} studied items? Items in both will keep whichever was studied more recently.`)) return;
+        const n = Object.keys(d.progress || {}).length; if (!await ask({ title: `Import ${fmtN(n)} studied item${n === 1 ? '' : 's'}?`, body: 'Where an item is in both places, the one studied more recently is kept.', yes: 'Import' })) return;
         for (const [id, p] of Object.entries(d.progress)) if (!progress[id] || (p.t || 0) > (progress[id].t || 0)) progress[id] = p;
         for (const [k, e] of Object.entries(d.log || {})) { const c = actLog[k] || {}; actLog[k] = Object.assign({}, c, { r: Math.max(c.r || 0, e.r || 0), nv: Math.max(c.nv || 0, e.nv || 0), nk: Math.max(c.nk || 0, e.nk || 0), sec: Math.max(c.sec || 0, e.sec || 0) }); }
         // v3 backups: review log, lists and the per-skill records (a day or entry already here is kept as it is)
@@ -326,7 +333,11 @@ const App = {
     };
     fr.readAsText(file);
   },
-  reset() { if (!confirm('Reset all progress? This cannot be undone.')) return; progress = {}; actLog = {}; save(); store.set('log', actLog); toast('Progress reset'); render(); },
+  async reset() {
+    if (!await ask({ title: 'Reset all progress?', body: 'Every word, kanji and grammar point goes back to new, and your study days are cleared. Export a backup first if you might want them later.', yes: 'Reset everything', danger: true })) return;
+    const p0 = progress, l0 = actLog; progress = {}; actLog = {}; save(); store.set('log', actLog); render();
+    toast('Progress reset', () => { progress = p0; actLog = l0; save(); store.set('log', actLog); render(); });
+  },
   sheetBack() { if (sheetStack.length < 2) return App.closeSheet(); if (sheetPushed > 0) history.back(); else popSheet(); },
   closeSheet() {
     if (!$('#sheet').classList.contains('open')) return;
@@ -347,7 +358,7 @@ document.addEventListener('click', e => {
   if (rb && document.body.classList.contains('furi-tap') && !e.target.closest('.choice')) { rb.classList.toggle('show'); e.stopPropagation(); }
 }, true);
 document.addEventListener('keydown', e => {
-  if (e.target.matches('input, textarea')) return;
+  if (dialogOpen() || e.ctrlKey || e.metaKey || e.altKey || e.target.matches('input, textarea, select')) return;
   if ((e.key === 'Enter' || e.key === ' ') && e.target.classList && e.target.classList.contains('kcx')) { e.preventDefault(); showWordPop(e.target); return; }
   if ((e.key === 'Enter' || e.key === ' ') && e.target.classList && e.target.classList.contains('kwx')) { e.preventDefault(); showKanaPop(e.target); return; }
   if (e.key === 'Escape' && document.querySelector('.kpop')) { e.preventDefault(); e.stopPropagation(); closeWordPop(); return; }

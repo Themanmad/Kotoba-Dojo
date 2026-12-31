@@ -39,6 +39,7 @@ function render() {
   if (S.view === 'write' && !S.session) writeHydrate();
   if (S.fromPlay && S.view !== 'play' && !S.session) $('#app').insertAdjacentHTML('afterbegin', `<button class="backtown" onclick="S.fromPlay=false;App.go('play')">🏯 Back to town</button>`);
   if (S.view === 'play' && !S.session && LATE.ready) townMount();
+  navSync();
 }
 const SKINS = [
   { id: 'dojo', name: 'Dojo', desc: 'White plaster, indigo cloth and hinoki wood', bg: '#F2F3F0', ink: '#1D2329', accent: '#243B63', line: '#D9B57C', font: 'Kaisei Tokumin', sample: '道 Aa', glow: 'none', meta: ['#F2F3F0', '#14181D'] },
@@ -73,12 +74,13 @@ function renderSheet() {
   const sh = $('#sheet'), top = sheetStack[sheetStack.length - 1]; if (!top) return hideSheet();
   const item = itemById(top.id), prev = sheetStack[sheetStack.length - 2];
   sh.innerHTML = `<div class="sheet-bg" onclick="App.closeSheet()"></div><div class="sheet">
-    <div class="sheet-nav">${prev ? `<button class="ghost sheet-back" onclick="App.sheetBack()" aria-label="Back">‹ <span class="jp">${esc(itemLabel(itemById(prev.id)))}</span></button>` : '<span></span>'}
+    <div class="sheet-grab" aria-hidden="true"></div><div class="sheet-nav">${prev ? `<button class="ghost sheet-back" onclick="App.sheetBack()" aria-label="Back">‹ <span class="jp">${esc(itemLabel(itemById(prev.id)))}</span></button>` : '<span></span>'}
     <button class="ghost close" onclick="App.closeSheet()" aria-label="Close">✕</button></div>${detail(item)}</div>`;
   sh.classList.add('open'); hydrate(sh); paintLevels(sh);
+  const first = !sh.dataset.on; sh.dataset.on = '1'; sheetOpened(first, itemLabel(item)); recentAdd(top.id);
   const panel = sh.querySelector('.sheet'); if (panel) panel.scrollTop = top.scroll || 0;
 }
-function hideSheet() { closeWordPop(); sheetStack = []; const sh = $('#sheet'); sh.classList.remove('open'); sh.innerHTML = ''; }
+function hideSheet() { closeWordPop(); sheetStack = []; const sh = $('#sheet'); const was = sh.dataset.on; delete sh.dataset.on; sh.classList.remove('open'); sh.innerHTML = ''; if (was) sheetClosed(); }
 function openSheet(id) {
   if (!itemById(id)) return;
   const sh = $('#sheet'), open = sh.classList.contains('open');
@@ -91,9 +93,10 @@ function openSheet(id) {
   renderSheet();
 }
 function popSheet() { sheetStack.pop(); if (sheetStack.length) renderSheet(); else hideSheet(); }
-window.addEventListener('popstate', () => {
-  if (sheetClosing) { sheetClosing = false; return hideSheet(); }
-  if ($('#sheet').classList.contains('open')) { sheetPushed = Math.max(0, sheetPushed - 1); popSheet(); }
+window.addEventListener('popstate', e => {
+  if (sheetClosing) { sheetClosing = false; hideSheet(); return navSync(); }
+  if ($('#sheet').classList.contains('open') && !nav.busy) { sheetPushed = Math.max(0, sheetPushed - 1); popSheet(); return navSync(); }
+  navPop(e);
 });
 let searchTimer = null;
 

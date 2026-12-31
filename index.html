@@ -2268,10 +2268,90 @@ ruby rt{font-size:max(.55em,10px)}
 :root:not([data-theme="light"]):not([data-skin="terminal"]) .feedback.good{background:color-mix(in srgb,var(--ok) 50%,#10151C)}
 :root:not([data-theme="light"]):not([data-skin="terminal"]) .feedback.bad{background:color-mix(in srgb,var(--bad) 55%,#10151C);color:#fff}}
 :root[data-skin="terminal"] .feedback.bad{background:#A8142F}
+/* =====================================================================
+   THE SHELL: dialogs, command menu, word panel, undo, settings tabs.
+   Uses each design's own tokens, so it follows all six.
+   ===================================================================== */
+:root{--ease-sheet:cubic-bezier(.32,.72,0,1);--ease-pop:cubic-bezier(.23,1,.32,1)}
+kbd{display:inline-block;min-width:22px;padding:2px 6px;border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;background:var(--card);color:var(--muted);font:500 12px/1.35 var(--ff);text-align:center}
+.btn kbd,.feedback kbd{background:none;border-color:currentColor;color:inherit;opacity:.75;margin-left:6px}
+nav.tabs kbd{margin-left:auto}
+@media (hover:none),(pointer:coarse),(max-width:899px){.btn kbd,nav.tabs kbd{display:none}}
+
+/* ---------- alert dialog ---------- */
+dialog.ask,dialog.cmd{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0;box-shadow:0 18px 50px rgba(10,14,20,.28);transition:opacity .16s var(--ease-pop),transform .16s var(--ease-pop)}
+dialog.ask{width:min(420px,calc(100vw - 32px));margin:auto;padding:22px;border-radius:6px}
+:root[data-skin="clay"] :is(dialog.ask,dialog.cmd){border-radius:22px}
+:root:is([data-skin="sakura"],[data-skin="ocean"],:not([data-skin])) :is(dialog.ask,dialog.cmd){border-radius:14px}
+dialog:is(.ask,.cmd)::backdrop{background:rgba(12,16,22,.5);transition:opacity .16s}
+@starting-style{dialog.ask[open]{opacity:0;transform:scale(.97)}dialog:is(.ask,.cmd)[open]::backdrop{opacity:0}}
+.ask h2{margin:0 0 8px;font-size:20px;line-height:1.35}
+.ask p{margin:0;color:var(--muted);line-height:1.55;font-size:15px}
+.ask-btns{display:flex;gap:10px;margin-top:20px}.ask-btns .btn{flex:1;margin:0;min-height:46px}
+.ask .btn.danger{background:var(--bad);color:#fff;border-color:transparent}
+:root[data-theme="dark"] .ask .btn.danger{background:color-mix(in srgb,var(--bad) 60%,#10151C)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .ask .btn.danger{background:color-mix(in srgb,var(--bad) 60%,#10151C)}}
+:root[data-skin="terminal"] .ask .btn.danger{background:#A8142F}
+.keys{max-height:86vh;overflow:auto}.keys h3{margin:14px 0 4px;font-size:15px}.keys dl{margin:0}
+.keys dl>div{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:5px 0;border-top:1px solid var(--line)}.keys dt{order:2;white-space:nowrap}.keys dd{margin:0;font-size:15px}
+
+/* ---------- command menu: opens at once, it's a keyboard action ---------- */
+dialog.cmd{width:min(600px,calc(100vw - 32px));margin:12vh auto auto;border-radius:6px;overflow:hidden;transition:none}
+.cmd-in{display:flex;align-items:center;gap:10px;padding:4px 8px 4px 16px;border-bottom:1px solid var(--line)}
+.cmd-in svg{width:20px;height:20px;flex:none;color:var(--muted)}
+.cmd-in input{flex:1;min-width:0;height:52px;border:0;outline:0;background:none;color:var(--ink);font:500 17px var(--ff)}
+.cmd-in input::placeholder{color:var(--muted);opacity:1}
+.cmd-in .ghost{min-height:44px;min-width:44px}
+#cmdL{max-height:min(420px,56vh);overflow:auto;padding:6px;overscroll-behavior:contain}
+.cmd-g{padding:10px 10px 4px;font-size:13px;font-weight:600;color:var(--muted)}
+#cmdL [role=option]{display:flex;align-items:center;gap:12px;width:100%;min-height:44px;padding:6px 10px;border:0;border-radius:4px;background:none;color:var(--ink);font:500 15px var(--ff);text-align:left;cursor:pointer;scroll-margin:34px 0 6px}
+#cmdL [aria-selected=true]{background:var(--accent-soft)}
+@media (hover:hover){#cmdL [role=option]:hover{background:var(--chip)}#cmdL [aria-selected=true]:hover{background:var(--accent-soft)}}
+.cmd-k{flex:none;width:28px;text-align:center;font-family:var(--ffd,var(--ffj));font-weight:700;font-size:20px;color:var(--accent)}
+#cmdL b.jp{font-size:19px;white-space:nowrap}#cmdL i.jp{font-style:normal;color:var(--muted);font-size:14px;white-space:nowrap}
+.cmd-t{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#cmdL b.jp~.cmd-t{color:var(--muted)}
+.cmd-none{margin:0;padding:28px 16px;color:var(--muted);text-align:center}
+
+/* ---------- undo ---------- */
+.toast.show.act{pointer-events:auto}
+.toast.act{display:flex;align-items:center;gap:6px;padding:4px 6px 4px 16px;text-align:left;width:max-content}
+.toast button{min-height:44px;padding:0 12px;border:0;background:none;color:inherit;font:700 14px var(--ff);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.in-session .toast{bottom:calc(24px + env(safe-area-inset-bottom))}
+
+/* ---------- word panel ---------- */
+.sheet{overscroll-behavior:contain;outline:0}.sheet-grab{display:none}
+@media (max-width:899px){
+  .sheet-grab{display:block;width:36px;height:4px;border-radius:2px;background:color-mix(in srgb,var(--muted) 45%,transparent);margin:-8px auto 10px}
+  #sheet .sheet{transition:transform .34s var(--ease-sheet)}#sheet .sheet.enter{transform:translateY(100%)}
+  #sheet .sheet[style*="translateY"]:not(.settle){transition:none}
+  #sheet .sheet.settle{transition:transform .26s var(--ease-sheet)}
+  .sheet-bg{touch-action:none}
+}
+@media (prefers-reduced-motion:reduce){#sheet .sheet,dialog.ask,dialog::backdrop{transition:none!important}}
+.calm #sheet .sheet,.calm dialog.ask{transition:none}
+
+/* ---------- search start ---------- */
+.fs-h{font-size:18px;margin:24px 0 4px}
+.fs-row{display:flex;align-items:baseline;gap:14px;width:100%;min-height:48px;text-align:left}.fs-row b{font-size:19px;white-space:nowrap}.fs-row span{color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fs-try button{display:flex;align-items:baseline;gap:14px;width:100%;min-height:48px;padding:11px 2px;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);font:500 15px var(--ff);text-align:left;cursor:pointer}
+.fs-try b{min-width:78px;font-size:18px;color:var(--accent)}.fs-try span{color:var(--muted)}
+
+/* ---------- settings tabs ---------- */
+.set-tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--line);margin:0 0 18px;padding:4px 4px 0;margin-inline:-4px}
+.set-tabs::-webkit-scrollbar{display:none}
+.set-tabs button{flex:none;min-height:46px;padding:0 12px;border:0;border-bottom:3px solid transparent;background:none;color:var(--muted);font:600 15px var(--ff);cursor:pointer}
+.set-tabs [aria-selected=true]{color:var(--ink);border-bottom-color:var(--accent)}
+.set-tabs button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.set-panel>.label:first-child,.set-panel>.card:first-child{margin-top:0}
+.set-panel .card>.set:first-child{padding-top:0;border-top:0}
+.grev{margin-bottom:12px}
+:root[data-skin="terminal"] dialog.ask .btn.danger:not(.line){color:#fff;text-shadow:none}
+:root dialog.cmd .cmd-in input[type=text],:root dialog.cmd .cmd-in input[type=text]:focus{border:0;box-shadow:none;background:none;padding:0;border-radius:0}
+:root dialog.cmd #cmdL [aria-selected=true] .cmd-k{color:var(--ink)}
 </style>
 </head>
 <body>
-<header class="top"><div class="in"><button class="logo-btn" onclick="App.go('home')" aria-label="Kotoba Dojo home"><span class="logo">語</span><span class="brand">Kotoba Dojo<small>Japanese, step by step</small></span></button><div class="streak" id="streak"></div><button class="themebtn hdr-extra" onclick="App.go('search')" aria-label="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.3"/><path d="m15.8 15.8 4.4 4.4"/></svg></button><button class="themebtn" id="themebtn" onclick="App.toggleTheme()" aria-label="Toggle dark mode"></button><button class="profbtn" id="profbtn" onclick="App.go('settings')" aria-label="Profile and settings"></button></div></header>
+<header class="top"><div class="in"><button class="logo-btn" onclick="App.go('home')" aria-label="Kotoba Dojo home"><span class="logo">語</span><span class="brand">Kotoba Dojo<small>Japanese, step by step</small></span></button><div class="streak" id="streak"></div><button class="themebtn hdr-extra" onclick="App.find()" aria-label="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.3"/><path d="m15.8 15.8 4.4 4.4"/></svg></button><button class="themebtn" id="themebtn" onclick="App.toggleTheme()" aria-label="Toggle dark mode"></button><button class="profbtn" id="profbtn" onclick="App.go('settings')" aria-label="Profile and settings"></button></div></header>
 <main id="app"><div class="loading">読み込み中… loading</div></main>
 <nav class="tabs" aria-label="Main"><div class="in">
   <button data-v="home" onclick="App.go('home')"><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 11.2 12 4l8.5 7.2"/><path d="M5.5 10v9.5h13V10"/><path d="M10 19.5v-5h4v5"/></svg></b>Home</button>
@@ -2281,11 +2361,11 @@ ruby rt{font-size:max(.55em,10px)}
   <button data-v="practice" onclick="App.go('practice')"><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg></b>Practice</button>
   <button data-v="progress" onclick="App.go('progress')"><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16"/><path d="M7 16.5v-5"/><path d="M12 16.5V7"/><path d="M17 16.5v-8"/></svg></b>Progress</button>
   <div class="nav-sub nav-extra">More</div>
-  <button class="nav-extra" data-v="search" onclick="App.go('search')"><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.3"/><path d="m15.8 15.8 4.4 4.4"/></svg></b>Search</button>
+  <button class="nav-extra" data-v="search" onclick="App.find()"><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.3"/><path d="m15.8 15.8 4.4 4.4"/></svg></b>Search <kbd aria-hidden="true">/</kbd></button>
   <button class="nav-extra" data-v="settings" onclick="App.go('settings')"><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7.5h9M18.5 7.500H20M4 16.5h1.500M11 16.5h9"/><circle cx="15.7" cy="7.5" r="2.3"/><circle cx="8.3" cy="16.5" r="2.3"/></svg></b>Profile & settings</button>
 </div><div class="nav-foot" id="navfoot"></div></nav>
 <div id="sheet"></div>
-<div class="toast" id="toast"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
 /* =====================================================================
@@ -2703,7 +2783,13 @@ function freqBadge(n, compact) {
   let b = ''; for (let i = 1; i <= 5; i++) b += `<i class="${i <= n ? 'on' : ''}"></i>`;
   return `<span class="freq f${n}" title="Frequency: ${FREQ_LABEL[n]}"><span class="bars">${b}</span>${compact ? '' : `<span>${FREQ_LABEL[n]}</span>`}</span>`;
 }
-function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove('show'), 2200); }
+/** a short message; pass a function as `undo` to offer an Undo button (stays 8 seconds, longer while you're on it) */
+function toast(msg, undo) {
+  const t = $('#toast'), hide = () => t.classList.remove('show'), wait = ms => { clearTimeout(toast._t); toast._t = setTimeout(() => { if (t.matches(':hover, :focus-within')) wait(2000); else hide(); }, ms); };
+  t.textContent = msg; t.classList.toggle('act', !!undo);
+  if (undo) { const b = document.createElement('button'); b.type = 'button'; b.textContent = 'Undo'; b.onclick = () => { clearTimeout(toast._t); hide(); undo(); }; t.appendChild(b); }
+  t.classList.add('show'); wait(undo ? 8000 : 2600);
+}
 /* ---------- typing romaji and getting kana (typed answers, conjugation drill, chat) ---------- */
 const ROMA_K = (() => {
   const t = {}, add = (r, k) => { t[r] = k; };
@@ -3096,7 +3182,7 @@ function vLibrary() {
     { ic: 'deck', t: 'Anki decks', d: ANKI.decks.length ? 'Your imported decks and their words' : 'Import your own .apkg decks to study them here', act: "App.go('anki')", meta: ANKI.decks.length ? String(ANKI.decks.length) : '' }
   ];
   return `<h1>Library</h1><p class="sub">Look anything up. Everything the courses teach is here to browse.</p>
-  <button class="lib-search" onclick="App.go('search')">${ICON.search}<span>Search words, kanji and grammar in Japanese, romaji or English</span></button>
+  <button class="lib-search" onclick="App.find()">${ICON.search}<span>Search words, kanji and grammar in Japanese, romaji or English</span></button>
   ${shelf(ref)}${hubSection('Materials', mat)}`;
 }
 function vHome() {
@@ -3275,8 +3361,18 @@ function vSearch() {
   <div id="sres">${searchResults()}</div>`;
 }
 function searchResults() {
-  const q0 = S.search.q.trim(); if (!q0) return `<p class="note">Tip: type romaji like <code>arigatou</code> or a single kanji to see words that use it.</p>`;
+  const q0 = S.search.q.trim(); if (!q0) return searchStart();
   if (S.search.busy) return '<div class="loading">Loading all levels…</div>';
+  const { words: scored, kanji: kan, grammar: gram } = searchFind(q0);
+  const rows = scored.slice(0, 60).map(([, x]) => vRow(x)).join('');
+  return `${kan.length ? `<div class="label">Kanji</div><div class="tiles" style="margin-top:0">${kan.map(k => `<button class="tile" data-open="${esc(k.id)}"><i class="dot ${status(k.id)}"></i><span class="tk jp">${k.k}</span><span class="tm">${esc(k.mean[0] || '')}</span>${freqBadge(k.freq, true)}</button>`).join('')}</div>` : ''}
+  ${gram.length ? `<div class="label">Grammar</div><div class="list" style="margin-top:0">${gram.map(gRow).join('')}</div>` : ''}
+  ${inflSearchHtml(q0)}${exSearchHtml(q0)}
+  <div class="label">Words ${scored.length ? `· ${scored.length > 60 ? 'top 60 of ' : ''}${fmtN(scored.length)}` : ''}</div>
+  ${rows ? `<div class="list" style="margin-top:0">${rows}</div>` : '<p class="muted">No words found.</p>'}`;
+}
+/** the search itself, best match first; used by the Search page and the command menu */
+function searchFind(q0) {
   const q = q0.toLowerCase(), jp = /[぀-ヿ㐀-鿿]/.test(q0), qh = kata2hira(q0);
   const wordRe = new RegExp(`\\b${reEsc(q)}\\b`);
   const scored = [];
@@ -3303,13 +3399,8 @@ function searchResults() {
   let kan = [];
   if (jp) kan = [...new Set([...q0].filter(c => KMAP[c]))].map(c => KMAP[c]);
   else if (q.length >= 2) kan = K.filter(k => k.mean.some(m => m.toLowerCase() === q)).slice(0, 12);
-  const rows = scored.slice(0, 60).map(([, x]) => vRow(x)).join('');
   const gram = G.filter(g => jp ? g.t.includes(q0) || plain(g.t).includes(q0) : (q.length >= 3 && g.m.toLowerCase().includes(q))).slice(0, 8);
-  return `${kan.length ? `<div class="label">Kanji</div><div class="tiles" style="margin-top:0">${kan.map(k => `<button class="tile" data-open="${esc(k.id)}"><i class="dot ${status(k.id)}"></i><span class="tk jp">${k.k}</span><span class="tm">${esc(k.mean[0] || '')}</span>${freqBadge(k.freq, true)}</button>`).join('')}</div>` : ''}
-  ${gram.length ? `<div class="label">Grammar</div><div class="list" style="margin-top:0">${gram.map(gRow).join('')}</div>` : ''}
-  ${inflSearchHtml(q0)}${exSearchHtml(q0)}
-  <div class="label">Words ${scored.length ? `· ${scored.length > 60 ? 'top 60 of ' : ''}${fmtN(scored.length)}` : ''}</div>
-  ${rows ? `<div class="list" style="margin-top:0">${rows}</div>` : '<p class="muted">No words found.</p>'}`;
+  return { words: scored, kanji: kan, grammar: gram };
 }
 
 function vSettings() {
@@ -3325,25 +3416,16 @@ function vSettings() {
     { name: 'Modern quotes', by: 'Short catchphrases by Shuzo Matsuoka and from anime and manga, quoted briefly with credit; © their creators and publishers (shown on each quote). Switch them off above.', license: '© owners', url: 'https://en.wikipedia.org/wiki/Shuzo_Matsuoka' },
     { name: 'JLPT vocabulary lists', by: 'Jonathan Waller (tanos.co.uk)', license: 'CC BY', url: 'https://www.tanos.co.uk/jlpt/' },
     { name: 'Pitch accent', by: 'Kanjium accents.txt, pitch accent notation by Uros O.', license: 'CC BY-SA 4.0', url: 'https://github.com/mifunetoshiro/kanjium' }];
-  return `<h1>Profile &amp; settings</h1><p class="sub">Your progress and preferences. Everything is saved on this device.</p>
-  ${profileCard()}
+  const tabs = [['you', 'You'], ['study', 'Study'], ['look', 'Look'], ['words', 'My words'], ['data', 'Backup']], tab = tabs.some(t => t[0] === S.setTab) ? S.setTab : 'you';
+  const panel = {
+    you: () => `${profileCard()}
   ${comfortCard()}
-  ${dashCard()}
-  <div class="label">Look and study</div>
-  <div class="card">
-    <div class="set" style="display:block"><b>Design</b><span>Pick a template for the whole app</span>
-      <div class="skins">${SKINS.map(k => `<button class="skin ${settings.skin === k.id ? 'on' : ''}" onclick="App.skin('${k.id}')">
-        <div class="pv" style="background:${k.bg};font-family:${k.font}"><b style="color:${k.ink}">${k.sample}</b><i style="background:${k.accent};width:70%;box-shadow:${k.glow}"></i><i style="background:${k.line};width:45%"></i></div>
-        <span>${k.name}<br><small>${k.desc}</small></span></button>`).join('')}</div></div>
-    <div class="set" style="display:block"><b>Appearance</b><span>${settings.skin === 'terminal' ? 'The Terminal design is always dark' : 'System follows your phone or computer setting'}</span>
-      ${settings.skin === 'terminal' ? '' : `<div style="margin-top:10px">${seg([['system', 'System'], ['light', `<span class="seg-ic">${ICON.sun}</span>Light`], ['dark', `<span class="seg-ic">${ICON.moon}</span>Dark`]], settings.theme, 'App.theme')}</div>`}</div>
-    <div class="set"><div><b>Pictures</b><span>Show pictures on words and kanji. Pictures from your Anki decks come first</span></div><label class="sw"><input type="checkbox" ${settings.pics ? 'checked' : ''} onchange="App.set('pics',this.checked)"><span></span></label></div>
-    <div class="set"><div><b>About Kotoba Dojo</b><span>The welcome page: what the app does and what learners say.</span></div><button class="btn line sm" onclick="App.go('welcome')">Open</button></div>
+  ${dashCard()}`,
+    study: () => `<div class="card">
     ${kidSettingHtml()}
     <div class="set"><div><b>Learning style</b><span>Game adds belts, XP, stars, badges and celebrations. Normal keeps it calm.</span></div>${seg([['normal', 'Normal'], ['game', 'Game']], settings.style === 'game' ? 'game' : 'normal', 'App.styleSet')}</div>
     ${focusRow()}
     <div class="set"><div><b>Daily goal</b><span>Minutes of study a day. Counts time in lessons, quizzes and reviews</span></div>${seg([['10', '10 min'], ['15', '15 min'], ['20', '20 min'], ['30', '30 min']], String(settings.goalMin || 15), 'App.goalSet')}</div>
-    <div class="set"><div><b>Modern quotes</b><span>Include Shuzo Matsuoka and anime catchphrases in Quote of the day</span></div><label class="sw"><input type="checkbox" ${settings.modernQuotes !== false ? 'checked' : ''} onchange="App.set('modernQuotes',this.checked)"><span></span></label></div>
     <div class="set" style="display:block"><b>Furigana</b><span>Reading shown above kanji</span>
       <div style="margin-top:10px">${seg([['on', 'Show'], ['auto', 'New kanji only'], ['tap', 'Tap to reveal'], ['off', 'Hide']], settings.furigana, 'App.furi')}</div></div>
     <div class="set"><div><b>Show romaji</b><span>Latin letters under words in questions</span></div>${sw('romaji')}</div>
@@ -3357,18 +3439,28 @@ function vSettings() {
       <div style="margin-top:10px">${chips([[5, '5'], [10, '10'], [20, '20'], [30, '30'], [50, '50']], settings.newPerDay, 'App.newPerDay')}</div></div>
     <div class="set" style="display:block"><b>How much to remember</b><span style="display:block">Reviews are timed by FSRS so you still remember each card when it comes back. Higher means more reviews; 90% suits most learners</span>
       <div style="margin-top:10px">${chips([['0.85', '85%'], ['0.9', '90%'], ['0.95', '95%']], String(settings.retention || 0.9), 'App.retention')}</div></div>
-  </div>
-  <div class="label">My words</div>
-  <div class="card">
+  </div>`,
+    look: () => `<div class="card">
+    <div class="set" style="display:block"><b>Design</b><span>Pick a template for the whole app</span>
+      <div class="skins">${SKINS.map(k => `<button class="skin ${settings.skin === k.id ? 'on' : ''}" onclick="App.skin('${k.id}')">
+        <div class="pv" style="background:${k.bg};font-family:${k.font}"><b style="color:${k.ink}">${k.sample}</b><i style="background:${k.accent};width:70%;box-shadow:${k.glow}"></i><i style="background:${k.line};width:45%"></i></div>
+        <span>${k.name}<br><small>${k.desc}</small></span></button>`).join('')}</div></div>
+    <div class="set" style="display:block"><b>Appearance</b><span>${settings.skin === 'terminal' ? 'The Terminal design is always dark' : 'System follows your phone or computer setting'}</span>
+      ${settings.skin === 'terminal' ? '' : `<div style="margin-top:10px">${seg([['system', 'System'], ['light', `<span class="seg-ic">${ICON.sun}</span>Light`], ['dark', `<span class="seg-ic">${ICON.moon}</span>Dark`]], settings.theme, 'App.theme')}</div>`}</div>
+    <div class="set"><div><b>Pictures</b><span>Show pictures on words and kanji. Pictures from your Anki decks come first</span></div><label class="sw"><input type="checkbox" ${settings.pics ? 'checked' : ''} onchange="App.set('pics',this.checked)"><span></span></label></div>
+    <div class="set"><div><b>About Kotoba Dojo</b><span>The welcome page: what the app does and what learners say.</span></div><button class="btn line sm" onclick="App.go('welcome')">Open</button></div>
+    <div class="set"><div><b>Modern quotes</b><span>Include Shuzo Matsuoka and anime catchphrases in Quote of the day</span></div><label class="sw"><input type="checkbox" ${settings.modernQuotes !== false ? 'checked' : ''} onchange="App.set('modernQuotes',this.checked)"><span></span></label></div>
+  </div>`,
+    words: () => `  <div class="card">
     <span class="muted" style="font-size:13px">One word per line: <code>word, reading, meaning</code>, for example <code>筋肉痛, きんにくつう, muscle soreness</code>. Use <code>;</code> or tabs if your meaning has commas.</span>
     <textarea id="cw" placeholder="筋肉痛, きんにくつう, muscle soreness"></textarea>
     <button class="btn" onclick="App.addWords()">Add words</button>
     <p class="note">${custom.length} custom word${custom.length === 1 ? '' : 's'}. They appear as the “My words” level.</p>
     ${custom.length ? `<button class="btn line" onclick="App.clearWords()">Remove my words</button>` : ''}
   </div>
-  ${ankiSettingsCard()}
-  <div class="label">Progress</div>
-  <div class="card"><span class="muted" style="font-size:13px">Progress lives in this browser. Export it to back up or move to another device.</span>
+  ${ankiSettingsCard()}`,
+    data: () => `<div class="label">Progress</div>
+  <div class="card"><span class="muted" style="font-size:13px">Progress lives in this browser. Export it to back up or move to another device. ${settings.backup ? `Last backup: ${esc(new Date(settings.backup).toLocaleDateString())}.` : 'You haven’t made a backup on this device yet.'}</span>
     <div class="btnrow"><button class="btn sec" onclick="App.exportProgress()">Export</button><button class="btn sec" onclick="$('#imp').click()">Import</button></div>
     <input type="file" id="imp" accept="application/json,.json" style="display:none" onchange="App.importProgress(this.files[0])">
     <button class="btn danger" onclick="App.reset()">Reset all progress</button></div>
@@ -3388,7 +3480,11 @@ function vSettings() {
     <div><b>Reading passages, practice sentences, explanations</b>: written for this app.</div></div>
   <div class="label">Help make it better</div>
   <div class="card"><p style="margin:0 0 10px">Found a wrong reading, a bug or a confusing question? Kotoba Dojo is open source.</p>
-    <a class="btn sec" href="https://github.com/Themanmad/Kotoba-Dojo/issues/new/choose" target="_blank" rel="noopener">Report a problem or suggest an idea</a></div>`;
+    <a class="btn sec" href="https://github.com/Themanmad/Kotoba-Dojo/issues/new/choose" target="_blank" rel="noopener">Report a problem or suggest an idea</a></div>`
+  }[tab]();
+  return `<h1>Profile &amp; settings</h1><p class="sub">Your progress and preferences. Everything is saved on this device.</p>
+  <div class="set-tabs" role="tablist" aria-label="Settings">${tabs.map(([k, t]) => `<button role="tab" id="st-${k}" aria-selected="${k === tab}" aria-controls="setPanel" tabindex="${k === tab ? 0 : -1}" onclick="App.setTab('${k}')" onkeydown="setTabKey(event)">${t}</button>`).join('')}</div>
+  <div id="setPanel" class="set-panel" role="tabpanel" aria-labelledby="st-${tab}">${panel}</div>`;
 }
 
 /* ---------- detail cards ---------- */
@@ -3991,7 +4087,7 @@ function renderCards() {
     <div class="qbar"><i style="width:${(s.idx / s.queue.length) * 100}%"></i></div>`;
   if (!s.flipped) return `${head}<div class="card fcard" onclick="App.flip()"><span class="side">${ex ? exSide(item) : vocab ? (frontJp ? 'Word' : 'Meaning') : kind === 'grammar' ? 'Grammar' : kind === 'kana' ? 'Kana' : kind === 'kread' ? 'Kanji reading' : 'Kanji'}</span>${front}<div class="pmeta"><span class="tag lv">${lvName(item.lvl)}</span>${kind === 'grammar' || kind === 'kana' || ex ? '' : freqBadge(item.freq)}</div> ${frontJp && vocab ? sayBtn(item.au, 'say') : ''}</div>
     <p class="hint">${ex ? exHint(item) : vocab ? (frontJp ? 'Recall the meaning (and reading).' : 'Recall the Japanese word.') : kind === 'grammar' ? (gRev() ? 'Recall the Japanese pattern, and how you’d say the example.' : 'Recall what it means and how it\'s formed.') : kind === 'kana' ? 'Say the sound out loud, then check.' : kind === 'kread' ? `Say its ${item.sk === 'on' ? 'on’yomi' : 'kun’yomi'} out loud, then check.` : 'Recall the meaning.'}</p>
-    <button class="btn" onclick="App.flip()">Show answer</button>`;
+    <button class="btn" onclick="App.flip()">Show answer <kbd aria-hidden="true">Space</kbd></button>`;
   const lab = g => fmtIv(schedule(item, g, true));
   return `${head}<div class="card">${kind === 'kread' ? kreadBack(item) : detail(item)}</div>
   <div class="rates">
@@ -4025,7 +4121,7 @@ function renderSession() {
   if (s.answered) {
     const ok = q.opts[s.chosen].ok, last = s.idx + 1 >= list.length;
     const right = (q.opts.find(o => o.ok) || {}).html || '';
-    after = `<div class="feedback ${ok ? 'good' : 'bad'}" role="status"><div class="fv">${ok ? (s.streak >= 3 ? `正解! ${s.streak} in a row` : pick(['正解! Correct', 'いいね! Nice one', 'すごい! Great'])) : 'おしい! Not quite'}<small>${ok ? '' : 'Answer: '}${right}</small>${!ok && s.undo ? '<button class="undo" onclick="App.undoAnswer()">↩ Undo, I misclicked</button>' : ''}</div>${hasRec(q.au) ? `<button class="vplay" data-audio="${esc(q.au)}" aria-label="Play the word">🔊</button>` : ''}<button class="btn" onclick="App.next()">${last ? 'See results' : 'Next'}</button></div>
+    after = `<div class="feedback ${ok ? 'good' : 'bad'}" role="status"><div class="fv">${ok ? (s.streak >= 3 ? `正解! ${s.streak} in a row` : pick(['正解! Correct', 'いいね! Nice one', 'すごい! Great'])) : 'おしい! Not quite'}<small>${ok ? '' : 'Answer: '}${right}</small>${!ok && s.undo ? '<button class="undo" onclick="App.undoAnswer()">↩ Undo, I misclicked</button>' : ''}</div>${hasRec(q.au) ? `<button class="vplay" data-audio="${esc(q.au)}" aria-label="Play the word">🔊</button>` : ''}<button class="btn" onclick="App.next()">${last ? 'See results' : 'Next'} <kbd aria-hidden="true">Enter</kbd></button></div>
       ${test ? qAfter(q, s.chosen) : `<div class="card" style="margin-top:12px">${detail(q.item)}</div>`}`;
   }
   return `<div class="qtop"><button class="ghost" onclick="App.endSession()">✕ End</button>${head}</div>
@@ -4444,7 +4540,7 @@ function examJump(i) { const s = S.session; if (!s || s.mode !== 'exam' || s.don
 function finishExam(force) {
   const s = S.session; if (!s || s.mode !== 'exam' || s.done) return;
   const blank = s.ans.filter(a => a < 0).length;
-  if (!force && blank && !confirm(`${blank} question${blank === 1 ? ' is' : 's are'} unanswered. Finish anyway?`)) return;
+  if (!force && blank) { ask({ title: `${blank} question${blank === 1 ? ' is' : 's are'} unanswered`, body: 'Unanswered questions count as wrong. The clock keeps running while you decide.', yes: 'Finish exam', no: 'Keep going' }).then(y => { if (y && S.session === s) finishExam(true); }); return; }
   stopExamTimer();
   s.done = true; s.time = Date.now() - s.start;
   rec.silent = true; s.qs.forEach((q, i) => { if (!q.noRec) rec(q.item, s.ans[i] === q.ans); }); rec.silent = false;   // reading questions aren't flashcards
@@ -4882,7 +4978,7 @@ const LATE = { ready: false, failed: false };
 const LATE_VIEWS = ['chat', 'play', 'topics', 'expr', 'school'];
 function loadLate() {
   if (LATE.ready || LATE.loading) return; LATE.loading = true; LATE.failed = false;
-  const sc = document.createElement('script'); sc.src = 'late.js?v=e6ca2525f0'; sc.async = true;
+  const sc = document.createElement('script'); sc.src = 'late.js?v=208f1d1f09'; sc.async = true;
   sc.onload = () => { LATE.loading = false; LATE.ready = true; if (LATE_VIEWS.includes(S.view) && !S.session) render(); else if (S.view === 'search' && !S.session) { const r = $('#sres'); if (r) { r.innerHTML = searchResults(); hydrate(r); } } };
   sc.onerror = () => { LATE.loading = false; LATE.failed = true; sc.remove(); if (LATE_VIEWS.includes(S.view) && !S.session) render(); };
   document.head.appendChild(sc);
@@ -4907,6 +5003,7 @@ function render() {
   if (S.view === 'write' && !S.session) writeHydrate();
   if (S.fromPlay && S.view !== 'play' && !S.session) $('#app').insertAdjacentHTML('afterbegin', `<button class="backtown" onclick="S.fromPlay=false;App.go('play')">🏯 Back to town</button>`);
   if (S.view === 'play' && !S.session && LATE.ready) townMount();
+  navSync();
 }
 const SKINS = [
   { id: 'dojo', name: 'Dojo', desc: 'White plaster, indigo cloth and hinoki wood', bg: '#F2F3F0', ink: '#1D2329', accent: '#243B63', line: '#D9B57C', font: 'Kaisei Tokumin', sample: '道 Aa', glow: 'none', meta: ['#F2F3F0', '#14181D'] },
@@ -4941,12 +5038,13 @@ function renderSheet() {
   const sh = $('#sheet'), top = sheetStack[sheetStack.length - 1]; if (!top) return hideSheet();
   const item = itemById(top.id), prev = sheetStack[sheetStack.length - 2];
   sh.innerHTML = `<div class="sheet-bg" onclick="App.closeSheet()"></div><div class="sheet">
-    <div class="sheet-nav">${prev ? `<button class="ghost sheet-back" onclick="App.sheetBack()" aria-label="Back">‹ <span class="jp">${esc(itemLabel(itemById(prev.id)))}</span></button>` : '<span></span>'}
+    <div class="sheet-grab" aria-hidden="true"></div><div class="sheet-nav">${prev ? `<button class="ghost sheet-back" onclick="App.sheetBack()" aria-label="Back">‹ <span class="jp">${esc(itemLabel(itemById(prev.id)))}</span></button>` : '<span></span>'}
     <button class="ghost close" onclick="App.closeSheet()" aria-label="Close">✕</button></div>${detail(item)}</div>`;
   sh.classList.add('open'); hydrate(sh); paintLevels(sh);
+  const first = !sh.dataset.on; sh.dataset.on = '1'; sheetOpened(first, itemLabel(item)); recentAdd(top.id);
   const panel = sh.querySelector('.sheet'); if (panel) panel.scrollTop = top.scroll || 0;
 }
-function hideSheet() { closeWordPop(); sheetStack = []; const sh = $('#sheet'); sh.classList.remove('open'); sh.innerHTML = ''; }
+function hideSheet() { closeWordPop(); sheetStack = []; const sh = $('#sheet'); const was = sh.dataset.on; delete sh.dataset.on; sh.classList.remove('open'); sh.innerHTML = ''; if (was) sheetClosed(); }
 function openSheet(id) {
   if (!itemById(id)) return;
   const sh = $('#sheet'), open = sh.classList.contains('open');
@@ -4959,9 +5057,10 @@ function openSheet(id) {
   renderSheet();
 }
 function popSheet() { sheetStack.pop(); if (sheetStack.length) renderSheet(); else hideSheet(); }
-window.addEventListener('popstate', () => {
-  if (sheetClosing) { sheetClosing = false; return hideSheet(); }
-  if ($('#sheet').classList.contains('open')) { sheetPushed = Math.max(0, sheetPushed - 1); popSheet(); }
+window.addEventListener('popstate', e => {
+  if (sheetClosing) { sheetClosing = false; hideSheet(); return navSync(); }
+  if ($('#sheet').classList.contains('open') && !nav.busy) { sheetPushed = Math.max(0, sheetPushed - 1); popSheet(); return navSync(); }
+  navPop(e);
 });
 let searchTimer = null;
 
@@ -6345,13 +6444,13 @@ const ankiApp = {
       const r = await ankiRead(file, step);
       const { map, P } = ankiAutoMap(r.types[0]);
       ANKI.draft = Object.assign(r, { ti: 0, map, P, opts: { voices: true, sentences: true, pics: true, progress: true } });
-    } catch (e) { toast('Couldn’t read that deck: ' + (e && e.message ? e.message : 'unknown error')); console.error(e); S.view = 'settings'; }
+    } catch (e) { toast('Couldn’t read that deck: ' + (e && e.message ? e.message : 'unknown error')); console.error(e); S.view = 'settings'; S.setTab = 'words'; }
     ANKI.busy = ''; render(); window.scrollTo(0, 0);
   },
   ankiType(i) { const D = ANKI.draft; if (!D) return; D.ti = +i; const a = ankiAutoMap(D.types[D.ti]); D.map = a.map; D.P = a.P; render(); },
   ankiMap(role, v) { const D = ANKI.draft; if (!D) return; D.map[role] = +v; render(); },
   ankiOpt(k, v) { const D = ANKI.draft; if (!D) return; D.opts[k] = !!v; render(); },
-  ankiCancel() { ANKI.draft = null; App.go('settings'); },
+  ankiCancel() { ANKI.draft = null; App.go('settings', 'words'); },
   async ankiSave() {
     const D = ANKI.draft; if (!D) return;
     const step = t => { ANKI.busy = t; render(); };
@@ -6370,7 +6469,7 @@ const ankiApp = {
     } catch (e) { console.error(e); toast(e && e.name === 'QuotaExceededError' ? 'Not enough storage space on this device for the deck' : 'Could not save the deck: ' + (e && e.message || e)); }
     ANKI.busy = ''; render(); window.scrollTo(0, 0);
   },
-  async ankiRemove(id) { const d = ANKI.decks.find(x => x.id === id); if (!d || !confirm(`Remove “${d.name}” from this device? Your progress on its words stays.`)) return; await ankiRemove(id); toast('Deck removed'); render(); },
+  async ankiRemove(id) { const d = ANKI.decks.find(x => x.id === id); if (!d || !await ask({ title: `Remove “${d.name}”?`, body: 'The deck and its pictures and sound are deleted from this device. Your progress on its words stays.', yes: 'Remove deck', danger: true })) return; await ankiRemove(id); toast('Deck removed'); render(); },
   deckVoice(v) { settings.deckVoice = !!v; saveSettings(); ANKI.sig = ''; ankiApply(); render(); }
 };
 
@@ -6447,7 +6546,7 @@ function ankiStartQuiz() {
   if (qs[0].autoplay) setTimeout(() => playAudio(qs[0].autoplay), 300);
 }
 function vDquiz() {
-  if (!ANKI.decks.length) return `<h1>Deck quiz</h1><div class="card"><p>Add an Anki deck first (Settings → Anki decks). Then you can quiz yourself on it here.</p><button class="btn" onclick="App.go('settings')">Open Settings</button></div>`;
+  if (!ANKI.decks.length) return `<h1>Deck quiz</h1><div class="card"><p>Add an Anki deck first (Settings → My words). Then you can quiz yourself on it here.</p><button class="btn" onclick="App.go('settings','words')">Open Settings</button></div>`;
   const D = S.dq = S.dq || { sel: ANKI.decks.map(d => d.id), n: 20, focus: 'mix' };
   D.sel = D.sel.filter(id => ANKI.decks.some(d => d.id === id)); if (!D.sel.length) D.sel = ANKI.decks.map(d => d.id);
   const cnt = f => ankiQuizPool(D.sel, f).length;
@@ -8421,8 +8520,13 @@ const App = {
   ...extrasApp,
   ...grammarApp,
   kpPlay(b) { const s = b.closest('.kps'); if (!s) return; s.classList.remove('play'); void s.offsetWidth; s.classList.add('play'); },
-  leaveExam() { const s = S.session; if (s && s.mode === 'exam' && !s.done && !confirm('Leave the exam? Your answers will be lost.')) return false; stopExamTimer(); return true; },
-  go(v, tab) { if (!App.leaveExam()) return; S.session = null; if (v === 'vocab' && tab === 'sit') { S.sit = null; if (DATA.mode === 'full' && LV.some(l => !isLoaded('vocab', l))) loadAllVocab().then(render, render); } if (v === 'grammar') { S.gp = null; S.gw = null; S.gtry = null; } if (v === 'books') { S.bk = null; S.gk = null; } if (v === 'conj') S.cj = null; if (v === 'read') S.rd = null; if (v === 'shadow' && !S.sh) return shStart(); S.view = v; if (tab) S.vtab = tab; App.closeSheet(); render(); window.scrollTo(0, 0); if (v === 'search') { const q = $('#q'); if (q && !S.search.q) q.focus(); } },
+  /** true when it's fine to leave; during an exam it asks first, then runs `then` */
+  leaveExam(then) {
+    const s = S.session;
+    if (s && s.mode === 'exam' && !s.done && !s.leave) { ask({ title: 'Leave the exam?', body: 'Your answers so far will be lost.', yes: 'Leave', no: 'Keep going', danger: true }).then(y => { if (y && S.session === s) { s.leave = true; then(); } }); return false; }
+    stopExamTimer(); return true;
+  },
+  go(v, tab) { if (!App.leaveExam(() => App.go(v, tab))) return; S.session = null; if (v === 'settings') { S.setTab = tab || 'you'; tab = ''; } if (v === 'vocab' && tab === 'sit') { S.sit = null; if (DATA.mode === 'full' && LV.some(l => !isLoaded('vocab', l))) loadAllVocab().then(render, render); } if (v === 'grammar') { S.gp = null; S.gw = null; S.gtry = null; } if (v === 'books') { S.bk = null; S.gk = null; } if (v === 'conj') S.cj = null; if (v === 'read') S.rd = null; if (v === 'shadow' && !S.sh) return shStart(); S.view = v; if (tab) S.vtab = tab; App.closeSheet(); render(); window.scrollTo(0, 0); if (v === 'search') { const q = $('#q'); if (q && !S.search.q) q.focus(); } },
   vtab(t) { S.vtab = t; S.browse.limit = 100; if (t !== 'sit') S.sit = null; render(); if (t === 'sit' && DATA.mode === 'full' && LV.some(l => !isLoaded('vocab', l))) loadAllVocab().then(render, render); },
   sitOpen(id) { S.sit = id; render(); window.scrollTo(0, 0); },
   sitStudy(how) {
@@ -8477,7 +8581,7 @@ const App = {
   retry() { const s = S.session; const items = shuffle(s.results.filter(r => !r.ok).map(r => r.item)); S.session = { mode: 'test', kind: s.kind, pool: s.pool, queue: items, idx: 0, dir: s.dir, results: [], back: s.back }; nextQ(); },
   newTest() { S.session = null; S.view = 'vocab'; S.vtab = 'test'; render(); },
   endSession() {
-    const s = S.session; if (!App.leaveExam()) return; S.session = null;
+    const s = S.session; if (!App.leaveExam(() => App.endSession())) return; S.session = null;
     if (s && s.back) { S.view = s.back.view; if (s.back.vtab) S.vtab = s.back.vtab; }
     else if (s) { if (s.mode === 'exam') S.view = 'exam'; else if (s.kind === 'kana' && s.mode !== 'test') S.view = 'kana'; else if (s.mode === 'test') { S.view = 'vocab'; S.vtab = 'test'; } else if (s.kind === 'kanji') S.view = 'kanji'; else if (s.kind === 'grammar') S.view = 'grammar'; else { S.view = 'vocab'; S.vtab = s.mode; } }
     render(); window.scrollTo(0, 0);
@@ -8514,9 +8618,10 @@ const App = {
     if (added && !settings.levels.includes('MY')) { settings.levels.push('MY'); saveSettings(); }
     toast(added ? `Added ${added} word${added === 1 ? '' : 's'}` : 'Nothing added. Check the format'); render();
   },
-  clearWords() { if (!confirm('Remove all your custom words?')) return; custom = []; store.set('custom', custom); settings.levels = settings.levels.filter(l => l !== 'MY'); if (!settings.levels.length) settings.levels = ['N5']; saveSettings(); rebuild(); render(); },
+  clearWords() {
+    const was = custom, lv = settings.levels.slice(); toast('Your words were removed', () => { custom = was; store.set('custom', custom); settings.levels = lv; saveSettings(); rebuild(); render(); }); custom = []; store.set('custom', custom); settings.levels = settings.levels.filter(l => l !== 'MY'); if (!settings.levels.length) settings.levels = ['N5']; saveSettings(); rebuild(); render(); },
   ptab(t) { S.ptab = t; render(); },
-  lesson(id) { App.closeSheet(); if (!App.leaveExam()) return; S.session = null; const go = () => startLesson(id); if (!unitById(id)) { loadPathData().then(go); } else go(); },
+  lesson(id) { App.closeSheet(); if (!App.leaveExam(() => App.lesson(id))) return; S.session = null; const go = () => startLesson(id); if (!unitById(id)) { loadPathData().then(go); } else go(); },
   lessonStep(d) { const L = S.lesson; if (!L) return; L.i = Math.max(0, Math.min(L.steps.length - 1, L.i + d)); render(); window.scrollTo(0, 0); },
   lessonEn(i) { const L = S.lesson; L.showEn[i] = !L.showEn[i]; render(); },
   lessonAns(i) {
@@ -8527,7 +8632,7 @@ const App = {
     render();
   },
   lessonQNext() { const Q = S.lesson.quiz; Q.i++; Q.answered = false; Q.chosen = -1; if (Q.i >= Q.qs.length) S.lesson.i = S.lesson.steps.indexOf('done'); render(); window.scrollTo(0, 0); const q = Q.qs[Q.i]; if (q && q.autoplay) setTimeout(() => playAudio(q.autoplay), 250); },
-  lessonClose() { const L = S.lesson; if (L && L.steps[L.i] !== 'done' && L.i > 0 && !confirm('Leave this lesson? You can start it again any time.')) return; S.lesson = null; if (S.fromPlay) { S.fromPlay = false; App.go('play'); } else App.go('path'); },
+  async lessonClose() { const L = S.lesson; if (L && L.steps[L.i] !== 'done' && L.i > 0 && !await ask({ title: 'Stop here?', body: 'You can start this lesson again any time.', yes: 'Stop', no: 'Keep going' })) return; S.lesson = null; if (S.fromPlay) { S.fromPlay = false; App.go('play'); } else App.go('path'); },
   placeStart() { S.place = { stage: 'intro', tally: {}, lv: null }; S.view = 'place'; App.closeSheet(); render(); window.scrollTo(0, 0); },
   placeKana(knows) {
     const P = S.place; if (!knows) { P.kanaWeak = true; return placeFinish(); }
@@ -8549,19 +8654,20 @@ const App = {
     if (t && t.n && t.ok / t.n >= PLACE_PASS && li < LV.length - 1) { P.lv = LV[li + 1]; return placeLevel(); }
     placeFinish();
   },
-  placeQuit() { if (S.place && S.place.stage === 'run' && !confirm('Stop the placement check?')) return; S.place = null; App.go('path'); },
+  async placeQuit() { if (S.place && S.place.stage === 'run' && !await ask({ title: 'Stop the level check?', body: 'It starts over next time.', yes: 'Stop', no: 'Keep going' })) return; S.place = null; App.go('path'); },
   knote(el) { const k = el.dataset.knote, v = el.value.trim(); if (v) knotes[k] = el.value; else delete knotes[k]; store.set('knotes', knotes); const s2 = el.parentElement.querySelector('.kr-saved'); if (s2) { s2.textContent = 'Saved on this device'; clearTimeout(el._t); el._t = setTimeout(() => { s2.textContent = ''; }, 1500); } },
   exportProgress() {
     const blob = new Blob([JSON.stringify({ app: 'kotoba-dojo', v: 3, exported: new Date().toISOString(), progress, log: actLog, custom, settings, knotes, revlog: revLog, lists, kctx: ctxLog(), write: writeStatsSafe(), reading: store.get('reading', {}), shadow: store.get('shadow', {}) }, null, 1)], { type: 'application/json' });
     const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `kotoba-dojo-progress-${today()}.json`; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+    settings.backup = Date.now(); saveSettings(); if (S.view === 'settings' && !S.session) render();
   },
   importProgress(file) {
     if (!file) return;
     const fr = new FileReader();
-    fr.onload = () => {
+    fr.onload = async () => {
       try {
         const d = JSON.parse(fr.result); if (!d || typeof d.progress !== 'object') throw new Error('bad file');
-        if (!confirm(`Import ${Object.keys(d.progress).length} studied items? Items in both will keep whichever was studied more recently.`)) return;
+        const n = Object.keys(d.progress || {}).length; if (!await ask({ title: `Import ${fmtN(n)} studied item${n === 1 ? '' : 's'}?`, body: 'Where an item is in both places, the one studied more recently is kept.', yes: 'Import' })) return;
         for (const [id, p] of Object.entries(d.progress)) if (!progress[id] || (p.t || 0) > (progress[id].t || 0)) progress[id] = p;
         for (const [k, e] of Object.entries(d.log || {})) { const c = actLog[k] || {}; actLog[k] = Object.assign({}, c, { r: Math.max(c.r || 0, e.r || 0), nv: Math.max(c.nv || 0, e.nv || 0), nk: Math.max(c.nk || 0, e.nk || 0), sec: Math.max(c.sec || 0, e.sec || 0) }); }
         // v3 backups: review log, lists and the per-skill records (a day or entry already here is kept as it is)
@@ -8575,7 +8681,11 @@ const App = {
     };
     fr.readAsText(file);
   },
-  reset() { if (!confirm('Reset all progress? This cannot be undone.')) return; progress = {}; actLog = {}; save(); store.set('log', actLog); toast('Progress reset'); render(); },
+  async reset() {
+    if (!await ask({ title: 'Reset all progress?', body: 'Every word, kanji and grammar point goes back to new, and your study days are cleared. Export a backup first if you might want them later.', yes: 'Reset everything', danger: true })) return;
+    const p0 = progress, l0 = actLog; progress = {}; actLog = {}; save(); store.set('log', actLog); render();
+    toast('Progress reset', () => { progress = p0; actLog = l0; save(); store.set('log', actLog); render(); });
+  },
   sheetBack() { if (sheetStack.length < 2) return App.closeSheet(); if (sheetPushed > 0) history.back(); else popSheet(); },
   closeSheet() {
     if (!$('#sheet').classList.contains('open')) return;
@@ -8596,7 +8706,7 @@ document.addEventListener('click', e => {
   if (rb && document.body.classList.contains('furi-tap') && !e.target.closest('.choice')) { rb.classList.toggle('show'); e.stopPropagation(); }
 }, true);
 document.addEventListener('keydown', e => {
-  if (e.target.matches('input, textarea')) return;
+  if (dialogOpen() || e.ctrlKey || e.metaKey || e.altKey || e.target.matches('input, textarea, select')) return;
   if ((e.key === 'Enter' || e.key === ' ') && e.target.classList && e.target.classList.contains('kcx')) { e.preventDefault(); showWordPop(e.target); return; }
   if ((e.key === 'Enter' || e.key === ' ') && e.target.classList && e.target.classList.contains('kwx')) { e.preventDefault(); showKanaPop(e.target); return; }
   if (e.key === 'Escape' && document.querySelector('.kpop')) { e.preventDefault(); e.stopPropagation(); closeWordPop(); return; }
@@ -9758,19 +9868,19 @@ Object.assign(App, {
 Object.assign(App, {
   cardSus(id) {
     const p = progress[id]; if (!p) return;
-    const on = !p.sus; suspendCard(id, on);
-    toast(on ? 'Suspended: it won’t come up in reviews' : 'Back in your reviews');
+    const on = !p.sus, was = { ...p }; suspendCard(id, on);
+    toast(on ? 'Suspended: it won’t come up in reviews' : 'Back in your reviews', () => cardRestore(id, was));
     if (typeof renderSheet === 'function' && sheetStack.length) renderSheet(); render();
   },
-  /** two taps: the first arms the button, the second (within 4 seconds) resets the card */
+  /** resets at once; Undo in the message brings the record back */
   cardReset(id, btn) {
     if (!progress[id]) return;
-    if (btn && !btn.dataset.armed) { btn.dataset.armed = '1'; btn.textContent = 'Tap again to reset'; setTimeout(() => { if (btn.isConnected) { delete btn.dataset.armed; btn.textContent = 'Reset'; } }, 4000); return; }
-    delete progress[id]; save(); toast('Reset: it starts again as new');
+    const was = { ...progress[id] }; delete progress[id]; save(); toast('Reset: it starts again as new', () => cardRestore(id, was));
     if (typeof renderSheet === 'function' && sheetStack.length) renderSheet(); render();
   },
   cardUnsusAll() { let n = 0; for (const id in progress) if (progress[id].sus) { wakeCard(id); n++; } save(); toast(`${n} card${n === 1 ? '' : 's'} back in your reviews`); render(); }
 });
+function cardRestore(id, was) { progress[id] = was; save(); if (sheetStack.length) renderSheet(); render(); }
 /* =====================================================================
    PROGRESS: what you actually remember, not points.
    Everything here is computed from your own records on this device: the spaced-repetition
@@ -10882,6 +10992,289 @@ const shelf = books => `<section class="hub-sec"><h2>Reference</h2><div class="s
 /** Review: the next cards, face up, in the order they'll come */
 const dueStack = due => `<div class="stack" aria-hidden="true">${due.slice(0, 3).reverse().map((c, i, a) => `<span class="stack-c s${a.length - 1 - i}"><b class="jp n${Math.min(6, [...plateText(c.item)].length)}" lang="ja">${esc([...plateText(c.item)].slice(0, 6).join(''))}</b></span>`).join('')}</div>`;
 Object.assign(App, { wallAll() { S.wallAll = true; if (S.view !== 'progress') App.go('progress'); else render(); } });
+/* =====================================================================
+   THE SHELL: behaviour modelled on shadcn/ui components, written for this framework-free app.
+   · ask()     Alert Dialog: replaces the browser's confirm() pop-ups
+   · toast()   (01-helpers) gets an Undo action, as in Sonner
+   · nav       the browser's Back and Forward move between screens, and a refresh keeps your place
+   · sheetUx   Drawer: focus stays in the word panel, and a swipe down closes it
+   · cmd       Command: Ctrl/⌘K or "/" finds any screen, word, kanji or grammar point
+   ===================================================================== */
+
+/* ---------- Alert Dialog ---------- */
+/** resolves true for yes, false for no / Escape / Back. The safe choice has the focus. */
+function ask({ title, body = '', yes = 'Continue', no = 'Cancel', danger = false }) {
+  return new Promise(done => {
+    const old = document.querySelector('dialog.ask'); if (old) old.close();
+    const from = document.activeElement, d = document.createElement('dialog');
+    d.className = 'ask'; d.setAttribute('role', 'alertdialog'); d.setAttribute('aria-labelledby', 'askT'); if (body) d.setAttribute('aria-describedby', 'askB');
+    d.innerHTML = `<h2 id="askT">${esc(title)}</h2>${body ? `<p id="askB">${esc(body)}</p>` : ''}<div class="ask-btns"><button class="btn line" data-a="0">${esc(no)}</button><button class="btn${danger ? ' danger' : ''}" data-a="1">${esc(yes)}</button></div>`;
+    d.addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (b) d.close(b.dataset.a); });
+    d.addEventListener('close', () => { d.remove(); if (from && from.isConnected) from.focus({ preventScroll: true }); done(d.returnValue === '1'); });
+    document.body.appendChild(d); d.showModal(); d.querySelector('[data-a="0"]').focus();
+  });
+}
+const dialogOpen = () => document.querySelector('dialog[open]');
+
+/* ---------- Back, Forward and refresh ---------- */
+const nav = { cur: null, i: 0, trail: [], busy: false, t: 0 };
+const NAV_VIEWS = ['home', 'learn', 'review', 'library', 'practice', 'progress', 'path', 'kana', 'vocab', 'kanji', 'grammar', 'exam', 'search', 'settings', 'books', 'conj', 'read', 'play', 'chat', 'school', 'expr', 'topics', 'lists', 'text', 'explore', 'welcome'];
+/** a round, lesson or test in progress: whether leaving would lose your place, and how to clear it */
+function navTask() {
+  const s = S.session, v = S.view, mid = (i, n) => i > 0 && i < n;
+  if (s) return { name: 'session', exam: s.mode === 'exam' && !s.done, mid: !s.done && (s.idx > 0 || !!s.answered || !!(s.hist && s.hist.length) || !!(s.results && s.results.length)), clear() { stopExamTimer(); S.session = null; } };
+  if (v === 'lesson' && S.lesson) { const L = S.lesson; return { name: 'lesson', mid: L.i > 0 && L.steps[L.i] !== 'done', clear() { S.lesson = null; } }; }
+  if (v === 'place' && S.place) return { name: 'place', mid: S.place.stage === 'run', clear() { S.place = null; } };
+  if (v === 'school' && S.sch && S.sch.run) { const r = S.sch.run; return { name: 'class', mid: mid(r.i, r.rounds.length), clear() { r.i = 0; S.sch.run = null; } }; }
+  if (v === 'grammar' && S.gw) { const W = S.gw; return { name: 'gwork', mid: mid(W.i, W.qs.length), clear() { S.gw = null; } }; }
+  if (v === 'books' && S.gk) { const G2 = S.gk; return { name: 'genki', mid: mid(G2.i, G2.qs.length), clear() { S.gk = null; } }; }
+  if (v === 'conj' && S.cj) { const C = S.cj; return { name: 'conj', mid: C.log.length > 0 && C.log.length < C.list.length, clear() { S.cj = null; } }; }
+  if (v === 'write' && S.wr) { const W = S.wr; return { name: 'write', mid: mid(W.i, W.items.length), clear() { S.wr = null; } }; }
+  if (v === 'shadow' && S.sh) { const H = S.sh; return { name: 'shadow', mid: mid(H.i, H.items.length), clear() { shClear(); if (curAudio) { try { curAudio.pause(); } catch (e) {} } S.sh = null; } }; }
+  return null;
+}
+/** the screen you're on, small enough to keep in the history entry */
+function navHere() {
+  const v = S.view, task = navTask(), snap = { view: v, vtab: S.vtab };
+  if (v === 'vocab' && S.vtab === 'sit') snap.sit = S.sit;
+  if (v === 'grammar') snap.gp = S.gp || null;
+  if (v === 'books') { snap.bk = S.bk || null; }
+  if (v === 'read') snap.rd = S.rd || null;
+  if (v === 'expr') snap.ex = (S.ex && S.ex.lesson) || null;
+  if (v === 'school') snap.g = (S.sch && S.sch.g) || null;
+  if (v === 'settings') snap.st = S.setTab || 'you';
+  const { vtab, st, ...place } = snap;
+  return { key: task ? '~' + task.name : JSON.stringify(place), task: task ? task.name : '', snap };
+}
+const navUrl = h => { const v = h.snap.view; return location.pathname + location.search + (v === 'home' || !NAV_VIEWS.includes(v) ? '' : '#/' + v + (v === 'vocab' && !h.task ? '/' + h.snap.vtab : '')); };
+function navWrite(how, h) {
+  // a task can't be rebuilt from the address, so its entry remembers the screen it was started from
+  const par = nav.trail[nav.i - 1], snap = h.task ? (par ? par.snap : { view: 'home' }) : h.snap;
+  try { history[how + 'State']({ kdNav: 1, i: nav.i, snap }, '', navUrl(h.task ? { snap, task: '' } : h)); } catch (e) {}
+}
+function navWait(fn) { nav.busy = true; clearTimeout(nav.t); nav.t = setTimeout(() => { if (nav.busy) { nav.busy = false; navSync(); } }, 700); fn(); }
+/** called after every render: records a new screen in the browser history */
+function navSync() {
+  if (nav.busy || sheetClosing || $('#sheet').classList.contains('open')) return;
+  const h = navHere(), c = nav.cur;
+  if (!c) { nav.cur = nav.trail[nav.i] = h; navWrite('replace', h); return; }
+  if (h.key === c.key) { if (JSON.stringify(h.snap) !== JSON.stringify(c.snap)) { c.snap = h.snap; navWrite('replace', c); } return; }
+  if (c.task) {   // a finished or closed round leaves no entry behind
+    const par = nav.trail[nav.i - 1];
+    if (par && !h.task && par.key === h.key) { par.snap = h.snap; nav.i--; nav.trail.length = nav.i + 1; nav.cur = par; return navWait(() => history.back()); }
+    nav.cur = nav.trail[nav.i] = h; navWrite('replace', h); return;
+  }
+  nav.i++; nav.trail.length = nav.i; nav.cur = nav.trail[nav.i] = h; navWrite('push', h);
+}
+function navApply(snap, y) {
+  S.session = null; const v = snap && (NAV_VIEWS.includes(snap.view) || snap.view === 'anki') ? snap.view : 'home';
+  S.view = v; if (snap && ['cards', 'learn', 'test', 'browse', 'sit'].includes(snap.vtab)) S.vtab = snap.vtab;
+  if (v === 'vocab') S.sit = snap.sit || null;
+  if (v === 'grammar') { S.gp = snap.gp || null; S.gw = null; S.gtry = null; S.gshow = false; }
+  if (v === 'books') { S.bk = snap.bk || null; S.gk = null; }
+  if (v === 'read') { S.rd = snap.rd || null; S.rdAns = []; }
+  if (v === 'expr' && S.ex) S.ex.lesson = snap.ex || null;
+  if (v === 'school' && S.sch) { S.sch.g = snap.g || null; S.sch.run = null; }
+  if (v === 'settings') S.setTab = snap.st || 'you';
+  if (v === 'conj') S.cj = null;
+  const all = v === 'vocab' && S.vtab === 'sit' && DATA.mode === 'full' && LV.some(l => !isLoaded('vocab', l));
+  render(); window.scrollTo(0, y || 0);
+  if (all) loadAllVocab().then(render, render);
+}
+function navFromHash() {
+  const m = /^#\/([a-z]+)(?:\/([a-z]+))?$/.exec(location.hash); if (!m || !NAV_VIEWS.includes(m[1])) return null;
+  return { view: m[1], vtab: m[2] || (m[1] === 'vocab' ? 'cards' : S.vtab) };
+}
+async function navPop(e) {
+  if (nav.busy) { nav.busy = false; clearTimeout(nav.t); return navSync(); }
+  const dlg = dialogOpen(); if (dlg) { dlg.close(); return navWait(() => history.forward()); }
+  const st = e.state && e.state.kdNav ? e.state : null, task = navTask();
+  const land = () => {
+    const i = st ? st.i : nav.i + 1, snap = st ? st.snap : navFromHash() || { view: 'home' }, known = nav.trail[i];
+    if (task) task.clear();
+    nav.i = i; nav.cur = null; navApply(snap, known && known.y);
+  };
+  if (task && st && st.i < nav.i && (task.mid || task.exam)) {
+    navWait(() => history.forward());   // stay put while asking
+    const yes = await ask(task.exam ? { title: 'Leave the exam?', body: 'Your answers so far will be lost.', yes: 'Leave', no: 'Keep going', danger: true }
+      : { title: 'Stop here?', body: task.name === 'lesson' ? 'You can start this lesson again any time.' : task.name === 'place' ? 'The level check starts over next time.' : 'Cards you’ve already answered are saved.', yes: 'Stop', no: 'Keep going' });
+    if (!yes || navTask() === null) return;
+    const n = st.i - nav.i; nav.busy = true; land(); navWait(() => history.go(n));
+    return;
+  }
+  land();
+}
+if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+addEventListener('scroll', () => { if (nav.cur && !nav.busy) nav.cur.y = window.scrollY; }, { passive: true });
+/* first screen: where you were before a refresh, or the screen in the link */
+(() => {
+  const st = history.state, snap = st && st.kdNav ? st.snap : navFromHash();
+  if (st && st.kdNav) nav.i = st.i || 0;
+  if (!snap || needsSetup() || !NAV_VIEWS.includes(snap.view)) return;
+  S.view = snap.view; if (['cards', 'learn', 'test', 'browse', 'sit'].includes(snap.vtab)) S.vtab = snap.vtab;
+  if (snap.gp) S.gp = snap.gp; if (snap.bk) S.bk = snap.bk; if (snap.rd) { S.rd = snap.rd; S.rdAns = []; } if (snap.sit) S.sit = snap.sit; if (snap.st) S.setTab = snap.st;
+})();
+
+/* ---------- Drawer: focus and swipe for the word panel ---------- */
+let sheetFrom = null;
+const shellParts = () => [...document.querySelectorAll('header.top, main, nav.tabs')];
+function sheetOpened(first, label) {
+  const p = document.querySelector('#sheet .sheet'); if (!p) return;
+  p.setAttribute('role', 'dialog'); p.setAttribute('aria-modal', 'true'); p.setAttribute('aria-label', label); p.tabIndex = -1;
+  if (first) { const a = document.activeElement; sheetFrom = a && a !== document.body ? { el: a, id: a.dataset ? a.dataset.open : '' } : null; p.classList.add('enter'); requestAnimationFrame(() => requestAnimationFrame(() => p.classList.remove('enter'))); }
+  shellParts().forEach(x => { x.inert = true; }); p.focus({ preventScroll: true });
+}
+function sheetClosed() {
+  shellParts().forEach(x => { x.inert = false; });
+  const f = sheetFrom; sheetFrom = null; if (!f) return;
+  const el = f.el.isConnected ? f.el : f.id ? [...document.querySelectorAll('[data-open]')].find(x => x.dataset.open === f.id) : null;
+  if (el) el.focus({ preventScroll: true });
+}
+(() => {
+  const sh = $('#sheet'); let g = null;
+  const yOf = p => new DOMMatrixReadOnly(getComputedStyle(p).transform).m42;
+  const put = (p, y) => { p.style.transform = `translateY(${y}px)`; const bg = sh.querySelector('.sheet-bg'); if (bg) bg.style.opacity = Math.max(0, 1 - y / p.offsetHeight); };
+  sh.addEventListener('touchstart', e => {
+    const p = e.target.closest('.sheet'); if (!p || e.touches.length > 1 || window.innerWidth >= 900 || e.target.closest('canvas, input, textarea, .kw-pad')) { g = null; return; }
+    const base = yOf(p); if (base > 0) { clearTimeout(p._t); p.classList.remove('settle'); put(p, base); }   // caught on its way out
+    g = { p, base, x: e.touches[0].clientX, y: e.touches[0].clientY, on: base > 0, top: p.scrollTop <= 0 || !!e.target.closest('.sheet-nav'), ly: e.touches[0].clientY, lt: e.timeStamp, v: 0 };
+  }, { passive: true });
+  sh.addEventListener('touchmove', e => {
+    if (!g) return; const t = e.touches[0], dy = t.clientY - g.y, dx = t.clientX - g.x;
+    if (!g.on) {
+      if (Math.abs(dx) < 6 && Math.abs(dy) < 6) return;
+      if (!g.top || dy <= 0 || Math.abs(dx) > dy) { g = null; return; }
+      g.on = true; g.y = t.clientY; g.p.classList.remove('settle');
+      return e.cancelable && e.preventDefault();
+    }
+    if (e.cancelable) e.preventDefault();
+    const dt = e.timeStamp - g.lt; if (dt > 0) g.v = 0.6 * ((t.clientY - g.ly) / dt) + 0.4 * g.v; g.ly = t.clientY; g.lt = e.timeStamp;
+    put(g.p, Math.max(0, g.base + dy));
+  }, { passive: false });
+  const up = e => {
+    if (!g || !g.on) { g = null; return; }
+    const { p, v } = g, y = yOf(p), stale = e.timeStamp - g.lt > 90; g = null;
+    const out = e.type !== 'touchcancel' && ((!stale && v > 0.45) || y > p.offsetHeight * 0.4);
+    p.classList.add('settle'); put(p, out ? p.offsetHeight : 0);
+    clearTimeout(p._t); p._t = setTimeout(() => { if (!p.isConnected) return; if (out) App.closeSheet(); else { p.classList.remove('settle'); p.style.transform = ''; const bg = sh.querySelector('.sheet-bg'); if (bg) bg.style.opacity = ''; } }, 280);
+  };
+  sh.addEventListener('touchend', up); sh.addEventListener('touchcancel', up);
+})();
+
+/* ---------- recently opened words, kanji and grammar ---------- */
+let recent = (() => { const r = store.get('recent', []); return Array.isArray(r) ? r.filter(x => typeof x === 'string').slice(0, 12) : []; })();
+function recentAdd(id) { if (recent[0] === id) return; recent = [id, ...recent.filter(x => x !== id)].slice(0, 12); store.set('recent', recent); }
+const recentItems = n => recent.map(id => itemById(id)).filter(Boolean).slice(0, n);
+const itemMean = x => String(x.kind === 'kanji' ? (x.mean || []).slice(0, 2).join(', ') : x.kind === 'grammar' ? x.m || '' : x.m || (x.senses && x.senses[0] ? x.senses[0].g.slice(0, 2).join(', ') : '') || x.ro || '').split(';')[0];
+/** Search before you type: what you looked up last */
+function searchStart() {
+  const r = recentItems(8);
+  return `${r.length ? `<h2 class="fs-h">Looked up recently</h2><div class="list">${r.map(x => `<button class="row fs-row" data-open="${esc(x.id)}"><b class="jp" lang="ja">${esc(itemLabel(x))}</b><span>${esc(itemMean(x))}</span></button>`).join('')}</div>` : ''}
+  <h2 class="fs-h">Ways to search</h2>
+  <div class="fs-try">${[['食べる', 'Japanese'], ['taberu', 'romaji'], ['eat', 'English'], ['食', 'one kanji, for the words that use it']].map(([q, d]) => `<button onclick="App.searchTry('${q}')"><b class="jp">${q}</b><span>${d}</span></button>`).join('')}</div>`;
+}
+
+/* ---------- Command: jump to anything ---------- */
+const CMD = { q: '', i: 0, rows: [], d: null, from: null, busy: false };
+function cmdAll() {
+  const due = dueCount(), kid = settings.kid, go = (v, t) => () => App.go(v, t);
+  const P = (g, t, k, run) => ({ g, t, k, run }), st = tab => () => App.go('settings', tab);
+  return [
+    ...(due ? [{ ...P('復', `Review ${fmtN(due)} card${due === 1 ? '' : 's'}`, 'due flashcards start srs', () => { App.go('review'); startReview('due', 'all'); }), grp: 'Start' }] : []),
+    { ...P('続', 'Next lesson', 'continue path jlpt course start', () => { const u = nextUnit('jlpt'); if (u) App.lesson(u.id); else App.go('path'); }), grp: 'Start' },
+    { ...P('問', 'Word quiz', 'test vocabulary practice', go('vocab', 'test')), grp: 'Start' },
+    { ...P('活', 'Conjugation drill', 'verb forms adjectives te masu', go('conj')), grp: 'Start' },
+    { ...P('試', 'Mock exam', 'jlpt test timed', go('exam')), grp: 'Start' },
+    { ...P('家', 'Home', 'dashboard today', go('home')), grp: 'Go to' },
+    { ...P('学', 'Learn', 'courses lessons', go('learn')), grp: 'Go to' },
+    { ...P('道', 'JLPT course', 'path lessons', go('path')), grp: 'Go to' },
+    { ...P('校', 'School', 'kids preschool grades', go('school')), grp: 'Go to' },
+    { ...P('本', 'Textbooks', 'genki basic kanji book', go('books')), grp: 'Go to' },
+    { ...P('言', 'Everyday expressions', 'slang phrases casual polite', go('expr')), grp: 'Go to' },
+    { ...P('習', 'Review', 'due schedule custom session upcoming', go('review')), grp: 'Go to' },
+    { ...P('か', 'Kana', 'hiragana katakana alphabet', go('kana')), grp: 'Go to' },
+    { ...P('語', 'Words', 'vocabulary list browse', go('vocab', 'browse')), grp: 'Go to' },
+    { ...P('場', 'Situations', 'travel restaurant phrases', go('vocab', 'sit')), grp: 'Go to' },
+    { ...P('漢', 'Kanji', 'characters strokes', go('kanji')), grp: 'Go to' },
+    { ...P('文', 'Grammar', 'patterns points', go('grammar')), grp: 'Go to' },
+    { ...P('読', 'Reading', 'passages', go('read')), grp: 'Go to' },
+    { ...P('析', 'Read your own text', 'paste analyse', go('text')), grp: 'Go to' },
+    { ...P('星', 'My lists', 'starred saved', go('lists')), grp: 'Go to' },
+    { ...P('進', 'Progress', 'stats heatmap wall streak', go('progress')), grp: 'Go to' },
+    ...(kid ? [] : [{ ...P('話', 'Chat', 'talk conversation', go('chat')), grp: 'Go to' }]),
+    { ...P('町', 'Play', 'game town', go('play')), grp: 'Go to' },
+    ...(settings.skin === 'terminal' ? [] : [{ ...P(isDark() ? '明' : '暗', isDark() ? 'Light mode' : 'Dark mode', 'theme appearance light dark', () => App.toggleTheme()), grp: 'Settings' }]),
+    { ...P('姿', 'Change the design', 'theme skin dojo station terminal sakura ocean clay look', st('look')), grp: 'Settings' },
+    { ...P('設', 'Study settings', 'furigana romaji audio new cards goal vacation pitch', st('study')), grp: 'Settings' },
+    { ...P('札', 'My words and Anki decks', 'import custom apkg', st('words')), grp: 'Settings' },
+    { ...P('保', 'Back up or restore progress', 'export import download reset', st('data')), grp: 'Settings' },
+    { ...P('鍵', 'Keyboard shortcuts', 'keys help', () => App.keysHelp()), grp: 'Settings' }
+  ];
+}
+function cmdRows(q0) {
+  const q = q0.trim().toLowerCase(), all = cmdAll();
+  if (!q) return [...recentItems(4).map(x => ({ grp: 'Looked up recently', jp: itemLabel(x), t: itemMean(x), run: () => openSheet(x.id) })), ...all.filter(c => c.grp === 'Start' || ['Library', 'Words', 'Kanji', 'Grammar', 'Progress'].includes(c.t))];
+  const words = q.split(/\s+/), rank = c => { const t = c.t.toLowerCase(), h = t + ' ' + c.k; return words.every(w => h.split(/[^a-z]+/).some(p => p.startsWith(w))) ? (t.startsWith(q) ? 2 : t.split(' ').some(p => p.startsWith(q)) ? 1 : 0) + 1 : 0; };
+  const cmds = all.map(c => [rank(c), c]).filter(x => x[0]).sort((a, b) => b[0] - a[0]).slice(0, 5).map(x => x[1]);
+  const r = searchFind(q0.trim()), item = (grp, x) => ({ grp, jp: itemLabel(x), rd: x.r && x.r !== x.w && !x.kind ? x.r : '', t: itemMean(x), run: () => openSheet(x.id) });
+  const found = [...r.words.slice(0, 7).map(x => item('Words', x[1])), ...r.kanji.slice(0, 4).map(x => item('Kanji', x)), ...r.grammar.slice(0, 4).map(x => item('Grammar', x))];
+  const jp = /[぀-ヿ㐀-鿿]/.test(q0), top = cmds.map(c => ({ ...c, grp: 'Screens and actions' }));
+  const more = found.length || jp ? [{ grp: 'Search', g: '探', t: `All results for “${q0.trim()}”`, run: () => App.searchTry(q0.trim()) }] : [];
+  return [...top, ...found, ...more];
+}
+function cmdDraw() {
+  const d = CMD.d; if (!d) return; CMD.rows = cmdRows(CMD.q); CMD.i = Math.min(CMD.i, Math.max(0, CMD.rows.length - 1));
+  let last = '';
+  d.querySelector('#cmdL').innerHTML = CMD.rows.length ? CMD.rows.map((r, i) => `${r.grp !== last ? `${last ? '</div>' : ''}<div role="group" aria-label="${esc(last = r.grp)}"><div class="cmd-g" aria-hidden="true">${esc(r.grp)}</div>` : ''}<button type="button" role="option" id="cmd${i}" tabindex="-1" data-i="${i}" aria-selected="${i === CMD.i}">${r.jp ? `<b class="jp" lang="ja">${esc(r.jp)}</b>${r.rd ? `<i class="jp" lang="ja">${esc(r.rd)}</i>` : ''}` : `<span class="cmd-k jp" lang="ja" aria-hidden="true">${r.g}</span>`}<span class="cmd-t">${esc(r.t)}</span></button>`).join('') + '</div>'
+    : `<p class="cmd-none">${CMD.busy ? 'Loading every level…' : `Nothing matches “${esc(CMD.q.trim())}”. Try the dictionary form, romaji or an English word.`}</p>`;
+  cmdMark();
+}
+function cmdMark() {
+  const d = CMD.d; d.querySelectorAll('[role=option]').forEach(b => b.setAttribute('aria-selected', +b.dataset.i === CMD.i));
+  const on = d.querySelector('#cmd' + CMD.i), inp = d.querySelector('input'); if (on) { inp.setAttribute('aria-activedescendant', on.id); on.scrollIntoView({ block: 'nearest' }); } else inp.removeAttribute('aria-activedescendant');
+}
+function cmdRun(i) { const r = CMD.rows[i]; if (!r) return; CMD.from = null; CMD.d.close(); if ($('#sheet').classList.contains('open') && !r.jp) App.closeSheet(); r.run(); }
+function cmdOpen() {
+  if (CMD.d || dialogOpen()) return;
+  const d = CMD.d = document.createElement('dialog'); d.className = 'cmd'; d.setAttribute('aria-label', 'Find anything'); CMD.q = ''; CMD.i = 0; CMD.from = document.activeElement;
+  d.innerHTML = `<div class="cmd-in">${ICON.search}<input type="text" role="combobox" aria-expanded="true" aria-controls="cmdL" aria-autocomplete="list" aria-label="Find a screen, word, kanji or grammar point" placeholder="Find a screen, word, kanji or grammar point" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go"><button type="button" class="ghost" data-x aria-label="Close"><kbd>Esc</kbd></button></div><div id="cmdL" role="listbox" aria-label="Results"></div>`;
+  const inp = d.querySelector('input'); let t = 0;
+  inp.addEventListener('input', () => { CMD.q = inp.value; CMD.i = 0; clearTimeout(t); t = setTimeout(async () => { cmdDraw(); if (CMD.q.trim() && !CMD.busy && DATA.mode === 'full' && LV.some(l => !isLoaded('vocab', l))) { CMD.busy = true; try { await Promise.all([loadAllVocab(), loadGrammar(gLevels())]); } catch (e) {} CMD.busy = false; if (CMD.d === d) cmdDraw(); } }, 70); });
+  d.addEventListener('keydown', e => {
+    if (e.isComposing || e.keyCode === 229) return;   // Enter and arrows belong to the Japanese keyboard while it's converting
+    const n = CMD.rows.length;
+    if (e.key === 'ArrowDown' && n) { e.preventDefault(); CMD.i = (CMD.i + 1) % n; cmdMark(); }
+    else if (e.key === 'ArrowUp' && n) { e.preventDefault(); CMD.i = (CMD.i - 1 + n) % n; cmdMark(); }
+    else if (e.key === 'Enter' && !e.target.closest('[data-x]')) { e.preventDefault(); clearTimeout(t); if (CMD.q === inp.value) cmdDraw(); cmdRun(CMD.i); }
+  });
+  d.addEventListener('click', e => { const b = e.target.closest('[data-i]'); if (b) return cmdRun(+b.dataset.i); if (e.target === d || e.target.closest('[data-x]')) d.close(); });
+  d.addEventListener('close', () => { const f = CMD.from; CMD.d = null; d.remove(); if (f && f.isConnected) f.focus({ preventScroll: true }); });
+  document.body.appendChild(d); d.showModal(); inp.focus(); cmdDraw();
+}
+document.addEventListener('keydown', e => {
+  if ((e.metaKey || e.ctrlKey) && !e.shiftKey && !e.altKey && e.key.toLowerCase() === 'k') { e.preventDefault(); const t = navTask(); if (CMD.d) CMD.d.close(); else if (!(t && t.exam)) cmdOpen(); return; }
+  if (e.metaKey || e.ctrlKey || e.altKey || dialogOpen() || e.target.closest('input, textarea, select, [contenteditable]') || navTask() || S.view === 'play') return;
+  if (e.key === '/') { e.preventDefault(); cmdOpen(); } else if (e.key === '?') { e.preventDefault(); App.keysHelp(); }
+});
+
+Object.assign(App, {
+  /** the search buttons: the command menu with a keyboard, the Search page on a phone */
+  find() { if (window.innerWidth >= 900 && matchMedia('(hover:hover) and (pointer:fine)').matches) cmdOpen(); else App.go('search'); },
+  searchTry(q) { S.search.q = q; App.go('search'); App.search(q); },
+  setTab(t) { S.setTab = t; render(); window.scrollTo(0, 0); const b = document.querySelector('.set-tabs [aria-selected=true]'); if (b) b.focus({ preventScroll: true }); },
+  keysHelp() {
+    if (dialogOpen()) return; const K = a => a.map(k => `<kbd>${k}</kbd>`).join(' '), mac = /Mac|iPhone|iPad/.test(navigator.platform);
+    const row = (k, t) => `<div><dt>${K(k)}</dt><dd>${t}</dd></div>`, d = document.createElement('dialog'); d.className = 'ask keys'; d.setAttribute('aria-labelledby', 'keysT');
+    d.innerHTML = `<h2 id="keysT">Keyboard shortcuts</h2><h3>Anywhere</h3><dl>${row([mac ? '⌘' : 'Ctrl', 'K'], 'Find anything')}${row(['/'], 'Find anything, outside a lesson')}${row(['Esc'], 'Close the panel or menu')}${row(['?'], 'Show this list')}</dl>
+      <h3>Flashcards</h3><dl>${row(['Space'], 'Show the answer')}${row(['1', '2', '3', '4'], 'Again, Hard, Good, Easy')}${row(['←'], 'Back to the last card')}</dl>
+      <h3>Quizzes and exams</h3><dl>${row(['1', '2', '3', '4'], 'Choose an answer')}${row(['Enter'], 'Next question')}${row(['←', '→'], 'Previous or next exam question')}</dl><div class="ask-btns"><button class="btn">Close</button></div>`;
+    d.addEventListener('click', e => { if (e.target === d || e.target.closest('.btn')) d.close(); }); d.addEventListener('close', () => d.remove()); document.body.appendChild(d); d.showModal();
+  }
+});
+function setTabKey(e) {
+  const bs = [...e.currentTarget.parentElement.children], i = bs.indexOf(e.currentTarget), to = { ArrowRight: (i + 1) % bs.length, ArrowLeft: (i - 1 + bs.length) % bs.length, Home: 0, End: bs.length - 1 }[e.key];
+  if (to == null) return; e.preventDefault(); App.setTab(bs[to].id.slice(3));
+}
 </script>
 </body>
 </html>

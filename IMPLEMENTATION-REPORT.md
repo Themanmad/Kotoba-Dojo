@@ -191,3 +191,20 @@ I checked Kotoba Dojo against what learners rate highly in WaniKani, Bunpro, ren
 **Correction:** the previous addendum said there were no all-caps labels anywhere. There was one, on the flashcard ("WORD"). It is gone.
 
 **Checked:** 16 screens for text contrast in all six designs, light and dark; the answer bar in the same twelve combinations; 247 buttons clicked with no errors; full lesson, test, review and School flows; empty and new-user states; 360, 390 and 1280 px; a wall with 8,000 words; 49 unit tests. All in a test browser with sample progress and the starter data, not on a physical phone.
+
+## Addendum: shadcn/ui patterns, 31 Dec 2026
+
+**Decision:** shadcn/ui is a set of React and Tailwind components. This app has no framework, so using the library itself would mean rewriting every screen. Its component behaviour was rebuilt here instead (`src/js/52-shell.js`, `src/css/28-shell.css`), with native `<dialog>` elements and each design's own colours. No shadcn code is included.
+
+| shadcn component | Here |
+| --- | --- |
+| Alert Dialog | `ask()`, replacing ten browser `confirm()` pop-ups |
+| Sonner | `toast(message, undo)`: Undo for card reset, suspend, custom words and full reset |
+| Command | Ctrl/⌘ K or `/`; also handles Enter correctly while a Japanese keyboard is converting |
+| Drawer | word panel: labelled dialog, focus kept inside and returned, swipe to close |
+| Tabs | Settings: You, Study, Look, My words, Backup |
+| Kbd | key hints on buttons (only with a mouse and keyboard) and a shortcuts list |
+
+**Bug fixed:** Back left the app from every screen except an open word panel, even mid-lesson. Screens are now in the browser history. Finished rounds leave no entry behind, scroll position returns, and a round in progress asks first.
+
+**Checked:** 41 history, dialog, swipe, undo, tab and command-menu checks; text contrast of the new parts in 11 design and theme combinations; the full click crawl including every Settings tab; lesson, test, review and School flows; 49 unit tests.

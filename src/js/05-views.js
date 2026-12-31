@@ -78,7 +78,7 @@ function vLibrary() {
     { ic: 'deck', t: 'Anki decks', d: ANKI.decks.length ? 'Your imported decks and their words' : 'Import your own .apkg decks to study them here', act: "App.go('anki')", meta: ANKI.decks.length ? String(ANKI.decks.length) : '' }
   ];
   return `<h1>Library</h1><p class="sub">Look anything up. Everything the courses teach is here to browse.</p>
-  <button class="lib-search" onclick="App.go('search')">${ICON.search}<span>Search words, kanji and grammar in Japanese, romaji or English</span></button>
+  <button class="lib-search" onclick="App.find()">${ICON.search}<span>Search words, kanji and grammar in Japanese, romaji or English</span></button>
   ${shelf(ref)}${hubSection('Materials', mat)}`;
 }
 function vHome() {
@@ -257,8 +257,18 @@ function vSearch() {
   <div id="sres">${searchResults()}</div>`;
 }
 function searchResults() {
-  const q0 = S.search.q.trim(); if (!q0) return `<p class="note">Tip: type romaji like <code>arigatou</code> or a single kanji to see words that use it.</p>`;
+  const q0 = S.search.q.trim(); if (!q0) return searchStart();
   if (S.search.busy) return '<div class="loading">Loading all levels…</div>';
+  const { words: scored, kanji: kan, grammar: gram } = searchFind(q0);
+  const rows = scored.slice(0, 60).map(([, x]) => vRow(x)).join('');
+  return `${kan.length ? `<div class="label">Kanji</div><div class="tiles" style="margin-top:0">${kan.map(k => `<button class="tile" data-open="${esc(k.id)}"><i class="dot ${status(k.id)}"></i><span class="tk jp">${k.k}</span><span class="tm">${esc(k.mean[0] || '')}</span>${freqBadge(k.freq, true)}</button>`).join('')}</div>` : ''}
+  ${gram.length ? `<div class="label">Grammar</div><div class="list" style="margin-top:0">${gram.map(gRow).join('')}</div>` : ''}
+  ${inflSearchHtml(q0)}${exSearchHtml(q0)}
+  <div class="label">Words ${scored.length ? `· ${scored.length > 60 ? 'top 60 of ' : ''}${fmtN(scored.length)}` : ''}</div>
+  ${rows ? `<div class="list" style="margin-top:0">${rows}</div>` : '<p class="muted">No words found.</p>'}`;
+}
+/** the search itself, best match first; used by the Search page and the command menu */
+function searchFind(q0) {
   const q = q0.toLowerCase(), jp = /[぀-ヿ㐀-鿿]/.test(q0), qh = kata2hira(q0);
   const wordRe = new RegExp(`\\b${reEsc(q)}\\b`);
   const scored = [];
@@ -285,13 +295,8 @@ function searchResults() {
   let kan = [];
   if (jp) kan = [...new Set([...q0].filter(c => KMAP[c]))].map(c => KMAP[c]);
   else if (q.length >= 2) kan = K.filter(k => k.mean.some(m => m.toLowerCase() === q)).slice(0, 12);
-  const rows = scored.slice(0, 60).map(([, x]) => vRow(x)).join('');
   const gram = G.filter(g => jp ? g.t.includes(q0) || plain(g.t).includes(q0) : (q.length >= 3 && g.m.toLowerCase().includes(q))).slice(0, 8);
-  return `${kan.length ? `<div class="label">Kanji</div><div class="tiles" style="margin-top:0">${kan.map(k => `<button class="tile" data-open="${esc(k.id)}"><i class="dot ${status(k.id)}"></i><span class="tk jp">${k.k}</span><span class="tm">${esc(k.mean[0] || '')}</span>${freqBadge(k.freq, true)}</button>`).join('')}</div>` : ''}
-  ${gram.length ? `<div class="label">Grammar</div><div class="list" style="margin-top:0">${gram.map(gRow).join('')}</div>` : ''}
-  ${inflSearchHtml(q0)}${exSearchHtml(q0)}
-  <div class="label">Words ${scored.length ? `· ${scored.length > 60 ? 'top 60 of ' : ''}${fmtN(scored.length)}` : ''}</div>
-  ${rows ? `<div class="list" style="margin-top:0">${rows}</div>` : '<p class="muted">No words found.</p>'}`;
+  return { words: scored, kanji: kan, grammar: gram };
 }
 
 function vSettings() {
@@ -307,25 +312,16 @@ function vSettings() {
     { name: 'Modern quotes', by: 'Short catchphrases by Shuzo Matsuoka and from anime and manga, quoted briefly with credit; © their creators and publishers (shown on each quote). Switch them off above.', license: '© owners', url: 'https://en.wikipedia.org/wiki/Shuzo_Matsuoka' },
     { name: 'JLPT vocabulary lists', by: 'Jonathan Waller (tanos.co.uk)', license: 'CC BY', url: 'https://www.tanos.co.uk/jlpt/' },
     { name: 'Pitch accent', by: 'Kanjium accents.txt, pitch accent notation by Uros O.', license: 'CC BY-SA 4.0', url: 'https://github.com/mifunetoshiro/kanjium' }];
-  return `<h1>Profile &amp; settings</h1><p class="sub">Your progress and preferences. Everything is saved on this device.</p>
-  ${profileCard()}
+  const tabs = [['you', 'You'], ['study', 'Study'], ['look', 'Look'], ['words', 'My words'], ['data', 'Backup']], tab = tabs.some(t => t[0] === S.setTab) ? S.setTab : 'you';
+  const panel = {
+    you: () => `${profileCard()}
   ${comfortCard()}
-  ${dashCard()}
-  <div class="label">Look and study</div>
-  <div class="card">
-    <div class="set" style="display:block"><b>Design</b><span>Pick a template for the whole app</span>
-      <div class="skins">${SKINS.map(k => `<button class="skin ${settings.skin === k.id ? 'on' : ''}" onclick="App.skin('${k.id}')">
-        <div class="pv" style="background:${k.bg};font-family:${k.font}"><b style="color:${k.ink}">${k.sample}</b><i style="background:${k.accent};width:70%;box-shadow:${k.glow}"></i><i style="background:${k.line};width:45%"></i></div>
-        <span>${k.name}<br><small>${k.desc}</small></span></button>`).join('')}</div></div>
-    <div class="set" style="display:block"><b>Appearance</b><span>${settings.skin === 'terminal' ? 'The Terminal design is always dark' : 'System follows your phone or computer setting'}</span>
-      ${settings.skin === 'terminal' ? '' : `<div style="margin-top:10px">${seg([['system', 'System'], ['light', `<span class="seg-ic">${ICON.sun}</span>Light`], ['dark', `<span class="seg-ic">${ICON.moon}</span>Dark`]], settings.theme, 'App.theme')}</div>`}</div>
-    <div class="set"><div><b>Pictures</b><span>Show pictures on words and kanji. Pictures from your Anki decks come first</span></div><label class="sw"><input type="checkbox" ${settings.pics ? 'checked' : ''} onchange="App.set('pics',this.checked)"><span></span></label></div>
-    <div class="set"><div><b>About Kotoba Dojo</b><span>The welcome page: what the app does and what learners say.</span></div><button class="btn line sm" onclick="App.go('welcome')">Open</button></div>
+  ${dashCard()}`,
+    study: () => `<div class="card">
     ${kidSettingHtml()}
     <div class="set"><div><b>Learning style</b><span>Game adds belts, XP, stars, badges and celebrations. Normal keeps it calm.</span></div>${seg([['normal', 'Normal'], ['game', 'Game']], settings.style === 'game' ? 'game' : 'normal', 'App.styleSet')}</div>
     ${focusRow()}
     <div class="set"><div><b>Daily goal</b><span>Minutes of study a day. Counts time in lessons, quizzes and reviews</span></div>${seg([['10', '10 min'], ['15', '15 min'], ['20', '20 min'], ['30', '30 min']], String(settings.goalMin || 15), 'App.goalSet')}</div>
-    <div class="set"><div><b>Modern quotes</b><span>Include Shuzo Matsuoka and anime catchphrases in Quote of the day</span></div><label class="sw"><input type="checkbox" ${settings.modernQuotes !== false ? 'checked' : ''} onchange="App.set('modernQuotes',this.checked)"><span></span></label></div>
     <div class="set" style="display:block"><b>Furigana</b><span>Reading shown above kanji</span>
       <div style="margin-top:10px">${seg([['on', 'Show'], ['auto', 'New kanji only'], ['tap', 'Tap to reveal'], ['off', 'Hide']], settings.furigana, 'App.furi')}</div></div>
     <div class="set"><div><b>Show romaji</b><span>Latin letters under words in questions</span></div>${sw('romaji')}</div>
@@ -339,18 +335,28 @@ function vSettings() {
       <div style="margin-top:10px">${chips([[5, '5'], [10, '10'], [20, '20'], [30, '30'], [50, '50']], settings.newPerDay, 'App.newPerDay')}</div></div>
     <div class="set" style="display:block"><b>How much to remember</b><span style="display:block">Reviews are timed by FSRS so you still remember each card when it comes back. Higher means more reviews; 90% suits most learners</span>
       <div style="margin-top:10px">${chips([['0.85', '85%'], ['0.9', '90%'], ['0.95', '95%']], String(settings.retention || 0.9), 'App.retention')}</div></div>
-  </div>
-  <div class="label">My words</div>
-  <div class="card">
+  </div>`,
+    look: () => `<div class="card">
+    <div class="set" style="display:block"><b>Design</b><span>Pick a template for the whole app</span>
+      <div class="skins">${SKINS.map(k => `<button class="skin ${settings.skin === k.id ? 'on' : ''}" onclick="App.skin('${k.id}')">
+        <div class="pv" style="background:${k.bg};font-family:${k.font}"><b style="color:${k.ink}">${k.sample}</b><i style="background:${k.accent};width:70%;box-shadow:${k.glow}"></i><i style="background:${k.line};width:45%"></i></div>
+        <span>${k.name}<br><small>${k.desc}</small></span></button>`).join('')}</div></div>
+    <div class="set" style="display:block"><b>Appearance</b><span>${settings.skin === 'terminal' ? 'The Terminal design is always dark' : 'System follows your phone or computer setting'}</span>
+      ${settings.skin === 'terminal' ? '' : `<div style="margin-top:10px">${seg([['system', 'System'], ['light', `<span class="seg-ic">${ICON.sun}</span>Light`], ['dark', `<span class="seg-ic">${ICON.moon}</span>Dark`]], settings.theme, 'App.theme')}</div>`}</div>
+    <div class="set"><div><b>Pictures</b><span>Show pictures on words and kanji. Pictures from your Anki decks come first</span></div><label class="sw"><input type="checkbox" ${settings.pics ? 'checked' : ''} onchange="App.set('pics',this.checked)"><span></span></label></div>
+    <div class="set"><div><b>About Kotoba Dojo</b><span>The welcome page: what the app does and what learners say.</span></div><button class="btn line sm" onclick="App.go('welcome')">Open</button></div>
+    <div class="set"><div><b>Modern quotes</b><span>Include Shuzo Matsuoka and anime catchphrases in Quote of the day</span></div><label class="sw"><input type="checkbox" ${settings.modernQuotes !== false ? 'checked' : ''} onchange="App.set('modernQuotes',this.checked)"><span></span></label></div>
+  </div>`,
+    words: () => `  <div class="card">
     <span class="muted" style="font-size:13px">One word per line: <code>word, reading, meaning</code>, for example <code>筋肉痛, きんにくつう, muscle soreness</code>. Use <code>;</code> or tabs if your meaning has commas.</span>
     <textarea id="cw" placeholder="筋肉痛, きんにくつう, muscle soreness"></textarea>
     <button class="btn" onclick="App.addWords()">Add words</button>
     <p class="note">${custom.length} custom word${custom.length === 1 ? '' : 's'}. They appear as the “My words” level.</p>
     ${custom.length ? `<button class="btn line" onclick="App.clearWords()">Remove my words</button>` : ''}
   </div>
-  ${ankiSettingsCard()}
-  <div class="label">Progress</div>
-  <div class="card"><span class="muted" style="font-size:13px">Progress lives in this browser. Export it to back up or move to another device.</span>
+  ${ankiSettingsCard()}`,
+    data: () => `<div class="label">Progress</div>
+  <div class="card"><span class="muted" style="font-size:13px">Progress lives in this browser. Export it to back up or move to another device. ${settings.backup ? `Last backup: ${esc(new Date(settings.backup).toLocaleDateString())}.` : 'You haven’t made a backup on this device yet.'}</span>
     <div class="btnrow"><button class="btn sec" onclick="App.exportProgress()">Export</button><button class="btn sec" onclick="$('#imp').click()">Import</button></div>
     <input type="file" id="imp" accept="application/json,.json" style="display:none" onchange="App.importProgress(this.files[0])">
     <button class="btn danger" onclick="App.reset()">Reset all progress</button></div>
@@ -370,7 +376,11 @@ function vSettings() {
     <div><b>Reading passages, practice sentences, explanations</b>: written for this app.</div></div>
   <div class="label">Help make it better</div>
   <div class="card"><p style="margin:0 0 10px">Found a wrong reading, a bug or a confusing question? Kotoba Dojo is open source.</p>
-    <a class="btn sec" href="https://github.com/Themanmad/Kotoba-Dojo/issues/new/choose" target="_blank" rel="noopener">Report a problem or suggest an idea</a></div>`;
+    <a class="btn sec" href="https://github.com/Themanmad/Kotoba-Dojo/issues/new/choose" target="_blank" rel="noopener">Report a problem or suggest an idea</a></div>`
+  }[tab]();
+  return `<h1>Profile &amp; settings</h1><p class="sub">Your progress and preferences. Everything is saved on this device.</p>
+  <div class="set-tabs" role="tablist" aria-label="Settings">${tabs.map(([k, t]) => `<button role="tab" id="st-${k}" aria-selected="${k === tab}" aria-controls="setPanel" tabindex="${k === tab ? 0 : -1}" onclick="App.setTab('${k}')" onkeydown="setTabKey(event)">${t}</button>`).join('')}</div>
+  <div id="setPanel" class="set-panel" role="tabpanel" aria-labelledby="st-${tab}">${panel}</div>`;
 }
 
 /* ---------- detail cards ---------- */

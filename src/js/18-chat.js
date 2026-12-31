@@ -123,10 +123,10 @@ function vChat() {
 const chatApp = {
   chatSetup() { CHAT.setup = !CHAT.setup; render(); },
   chatKeySave() { const v = ($('#chatKey') || {}).value || ''; if (v && !v.startsWith('••')) chatKeySet(v.trim()); CHAT.setup = false; CHAT.err = ''; render(); toast(chatKeyGet() ? 'Chat is ready' : 'Add your API key to chat'); },
-  chatKeyDel() { if (!confirm('Remove your API key from this browser?')) return; chatKeySet(''); render(); },
+  async chatKeyDel() { if (!await ask({ title: 'Remove your API key?', body: 'It’s deleted from this browser. You can paste it again later.', yes: 'Remove key', danger: true })) return; chatKeySet(''); render(); },
   chatCfg(k, v) { const c = chatCfg(); c[k] = v; store.set('chatcfg', c); render(); },
   chatWho(v) { App.chatCfg('who', v); },
-  chatClear() { if (!confirm('Start a new chat? This one will be cleared.')) return; CHAT.msgs = []; CHAT.en = {}; CHAT.err = ''; if (chatMode() === 'free') { OFF.topic = null; OFF.node = null; offSave(); } chatSave(); render(); },
+  async chatClear() { if (CHAT.msgs.length && !await ask({ title: 'Start a new chat?', body: 'This one will be cleared.', yes: 'New chat', no: 'Keep this one' })) return; CHAT.msgs = []; CHAT.en = {}; CHAT.err = ''; if (chatMode() === 'free') { OFF.topic = null; OFF.node = null; offSave(); } chatSave(); render(); },
   chatModeSet(v) { const c = chatCfg(); c.mode = v; store.set('chatcfg', c); CHAT.msgs = store.get(v === 'ai' ? 'chat' : 'chatfree', []); CHAT.en = {}; CHAT.err = ''; CHAT.busy = false; render(); },
   chatTopic(id) { if (CHAT.busy) return; offEnter(id); render(); chatScroll(); },
   chatOpt(k) { const t = offTopic(OFF.topic), node = t && t.n[OFF.node], o = node && node.o && node.o[k]; if (!o || CHAT.busy) return; offReply(plain(o[0])); },

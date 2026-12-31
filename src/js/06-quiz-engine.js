@@ -214,7 +214,7 @@ function renderCards() {
     <div class="qbar"><i style="width:${(s.idx / s.queue.length) * 100}%"></i></div>`;
   if (!s.flipped) return `${head}<div class="card fcard" onclick="App.flip()"><span class="side">${ex ? exSide(item) : vocab ? (frontJp ? 'Word' : 'Meaning') : kind === 'grammar' ? 'Grammar' : kind === 'kana' ? 'Kana' : kind === 'kread' ? 'Kanji reading' : 'Kanji'}</span>${front}<div class="pmeta"><span class="tag lv">${lvName(item.lvl)}</span>${kind === 'grammar' || kind === 'kana' || ex ? '' : freqBadge(item.freq)}</div> ${frontJp && vocab ? sayBtn(item.au, 'say') : ''}</div>
     <p class="hint">${ex ? exHint(item) : vocab ? (frontJp ? 'Recall the meaning (and reading).' : 'Recall the Japanese word.') : kind === 'grammar' ? (gRev() ? 'Recall the Japanese pattern, and how you’d say the example.' : 'Recall what it means and how it\'s formed.') : kind === 'kana' ? 'Say the sound out loud, then check.' : kind === 'kread' ? `Say its ${item.sk === 'on' ? 'on’yomi' : 'kun’yomi'} out loud, then check.` : 'Recall the meaning.'}</p>
-    <button class="btn" onclick="App.flip()">Show answer</button>`;
+    <button class="btn" onclick="App.flip()">Show answer <kbd aria-hidden="true">Space</kbd></button>`;
   const lab = g => fmtIv(schedule(item, g, true));
   return `${head}<div class="card">${kind === 'kread' ? kreadBack(item) : detail(item)}</div>
   <div class="rates">
@@ -248,7 +248,7 @@ function renderSession() {
   if (s.answered) {
     const ok = q.opts[s.chosen].ok, last = s.idx + 1 >= list.length;
     const right = (q.opts.find(o => o.ok) || {}).html || '';
-    after = `<div class="feedback ${ok ? 'good' : 'bad'}" role="status"><div class="fv">${ok ? (s.streak >= 3 ? `正解! ${s.streak} in a row` : pick(['正解! Correct', 'いいね! Nice one', 'すごい! Great'])) : 'おしい! Not quite'}<small>${ok ? '' : 'Answer: '}${right}</small>${!ok && s.undo ? '<button class="undo" onclick="App.undoAnswer()">↩ Undo, I misclicked</button>' : ''}</div>${hasRec(q.au) ? `<button class="vplay" data-audio="${esc(q.au)}" aria-label="Play the word">🔊</button>` : ''}<button class="btn" onclick="App.next()">${last ? 'See results' : 'Next'}</button></div>
+    after = `<div class="feedback ${ok ? 'good' : 'bad'}" role="status"><div class="fv">${ok ? (s.streak >= 3 ? `正解! ${s.streak} in a row` : pick(['正解! Correct', 'いいね! Nice one', 'すごい! Great'])) : 'おしい! Not quite'}<small>${ok ? '' : 'Answer: '}${right}</small>${!ok && s.undo ? '<button class="undo" onclick="App.undoAnswer()">↩ Undo, I misclicked</button>' : ''}</div>${hasRec(q.au) ? `<button class="vplay" data-audio="${esc(q.au)}" aria-label="Play the word">🔊</button>` : ''}<button class="btn" onclick="App.next()">${last ? 'See results' : 'Next'} <kbd aria-hidden="true">Enter</kbd></button></div>
       ${test ? qAfter(q, s.chosen) : `<div class="card" style="margin-top:12px">${detail(q.item)}</div>`}`;
   }
   return `<div class="qtop"><button class="ghost" onclick="App.endSession()">✕ End</button>${head}</div>

@@ -44,10 +44,11 @@ try { var st = JSON.parse(localStorage.getItem('kd_settings') || '{}'), t = st.t
 @@include css/25-polish.css
 @@include css/26-clay.css
 @@include css/27-hall.css
+@@include css/28-shell.css
 </style>
 </head>
 <body>
-<header class="top"><div class="in"><button class="logo-btn" onclick="App.go('home')" aria-label="Kotoba Dojo home"><span class="logo">語</span><span class="brand">Kotoba Dojo<small>Japanese, step by step</small></span></button><div class="streak" id="streak"></div><button class="themebtn hdr-extra" onclick="App.go('search')" aria-label="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.3"/><path d="m15.8 15.8 4.4 4.4"/></svg></button><button class="themebtn" id="themebtn" onclick="App.toggleTheme()" aria-label="Toggle dark mode"></button><button class="profbtn" id="profbtn" onclick="App.go('settings')" aria-label="Profile and settings"></button></div></header>
+<header class="top"><div class="in"><button class="logo-btn" onclick="App.go('home')" aria-label="Kotoba Dojo home"><span class="logo">語</span><span class="brand">Kotoba Dojo<small>Japanese, step by step</small></span></button><div class="streak" id="streak"></div><button class="themebtn hdr-extra" onclick="App.find()" aria-label="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.3"/><path d="m15.8 15.8 4.4 4.4"/></svg></button><button class="themebtn" id="themebtn" onclick="App.toggleTheme()" aria-label="Toggle dark mode"></button><button class="profbtn" id="profbtn" onclick="App.go('settings')" aria-label="Profile and settings"></button></div></header>
 <main id="app"><div class="loading">読み込み中… loading</div></main>
 <nav class="tabs" aria-label="Main"><div class="in">
   <button data-v="home" onclick="App.go('home')"><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 11.2 12 4l8.5 7.2"/><path d="M5.5 10v9.5h13V10"/><path d="M10 19.5v-5h4v5"/></svg></b>Home</button>
@@ -57,11 +58,11 @@ try { var st = JSON.parse(localStorage.getItem('kd_settings') || '{}'), t = st.t
   <button data-v="practice" onclick="App.go('practice')"><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg></b>Practice</button>
   <button data-v="progress" onclick="App.go('progress')"><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16"/><path d="M7 16.5v-5"/><path d="M12 16.5V7"/><path d="M17 16.5v-8"/></svg></b>Progress</button>
   <div class="nav-sub nav-extra">More</div>
-  <button class="nav-extra" data-v="search" onclick="App.go('search')"><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.3"/><path d="m15.8 15.8 4.4 4.4"/></svg></b>Search</button>
+  <button class="nav-extra" data-v="search" onclick="App.find()"><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.3"/><path d="m15.8 15.8 4.4 4.4"/></svg></b>Search <kbd aria-hidden="true">/</kbd></button>
   <button class="nav-extra" data-v="settings" onclick="App.go('settings')"><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7.5h9M18.5 7.500H20M4 16.5h1.500M11 16.5h9"/><circle cx="15.7" cy="7.5" r="2.3"/><circle cx="8.3" cy="16.5" r="2.3"/></svg></b>Profile & settings</button>
 </div><div class="nav-foot" id="navfoot"></div></nav>
 <div id="sheet"></div>
-<div class="toast" id="toast"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
 @@include js/00-starter-data.js
@@ -117,6 +118,7 @@ try { var st = JSON.parse(localStorage.getItem('kd_settings') || '{}'), t = st.t
 @@include js/49-landing.js
 @@include js/50-lookup.js
 @@include js/51-hall.js
+@@include js/52-shell.js
 </script>
 </body>
 </html>

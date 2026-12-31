@@ -129,16 +129,16 @@ Object.assign(App, {
 Object.assign(App, {
   cardSus(id) {
     const p = progress[id]; if (!p) return;
-    const on = !p.sus; suspendCard(id, on);
-    toast(on ? 'Suspended: it won’t come up in reviews' : 'Back in your reviews');
+    const on = !p.sus, was = { ...p }; suspendCard(id, on);
+    toast(on ? 'Suspended: it won’t come up in reviews' : 'Back in your reviews', () => cardRestore(id, was));
     if (typeof renderSheet === 'function' && sheetStack.length) renderSheet(); render();
   },
-  /** two taps: the first arms the button, the second (within 4 seconds) resets the card */
+  /** resets at once; Undo in the message brings the record back */
   cardReset(id, btn) {
     if (!progress[id]) return;
-    if (btn && !btn.dataset.armed) { btn.dataset.armed = '1'; btn.textContent = 'Tap again to reset'; setTimeout(() => { if (btn.isConnected) { delete btn.dataset.armed; btn.textContent = 'Reset'; } }, 4000); return; }
-    delete progress[id]; save(); toast('Reset: it starts again as new');
+    const was = { ...progress[id] }; delete progress[id]; save(); toast('Reset: it starts again as new', () => cardRestore(id, was));
     if (typeof renderSheet === 'function' && sheetStack.length) renderSheet(); render();
   },
   cardUnsusAll() { let n = 0; for (const id in progress) if (progress[id].sus) { wakeCard(id); n++; } save(); toast(`${n} card${n === 1 ? '' : 's'} back in your reviews`); render(); }
 });
+function cardRestore(id, was) { progress[id] = was; save(); if (sheetStack.length) renderSheet(); render(); }

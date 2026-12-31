@@ -449,13 +449,13 @@ const ankiApp = {
       const r = await ankiRead(file, step);
       const { map, P } = ankiAutoMap(r.types[0]);
       ANKI.draft = Object.assign(r, { ti: 0, map, P, opts: { voices: true, sentences: true, pics: true, progress: true } });
-    } catch (e) { toast('Couldn’t read that deck: ' + (e && e.message ? e.message : 'unknown error')); console.error(e); S.view = 'settings'; }
+    } catch (e) { toast('Couldn’t read that deck: ' + (e && e.message ? e.message : 'unknown error')); console.error(e); S.view = 'settings'; S.setTab = 'words'; }
     ANKI.busy = ''; render(); window.scrollTo(0, 0);
   },
   ankiType(i) { const D = ANKI.draft; if (!D) return; D.ti = +i; const a = ankiAutoMap(D.types[D.ti]); D.map = a.map; D.P = a.P; render(); },
   ankiMap(role, v) { const D = ANKI.draft; if (!D) return; D.map[role] = +v; render(); },
   ankiOpt(k, v) { const D = ANKI.draft; if (!D) return; D.opts[k] = !!v; render(); },
-  ankiCancel() { ANKI.draft = null; App.go('settings'); },
+  ankiCancel() { ANKI.draft = null; App.go('settings', 'words'); },
   async ankiSave() {
     const D = ANKI.draft; if (!D) return;
     const step = t => { ANKI.busy = t; render(); };
@@ -474,7 +474,7 @@ const ankiApp = {
     } catch (e) { console.error(e); toast(e && e.name === 'QuotaExceededError' ? 'Not enough storage space on this device for the deck' : 'Could not save the deck: ' + (e && e.message || e)); }
     ANKI.busy = ''; render(); window.scrollTo(0, 0);
   },
-  async ankiRemove(id) { const d = ANKI.decks.find(x => x.id === id); if (!d || !confirm(`Remove “${d.name}” from this device? Your progress on its words stays.`)) return; await ankiRemove(id); toast('Deck removed'); render(); },
+  async ankiRemove(id) { const d = ANKI.decks.find(x => x.id === id); if (!d || !await ask({ title: `Remove “${d.name}”?`, body: 'The deck and its pictures and sound are deleted from this device. Your progress on its words stays.', yes: 'Remove deck', danger: true })) return; await ankiRemove(id); toast('Deck removed'); render(); },
   deckVoice(v) { settings.deckVoice = !!v; saveSettings(); ANKI.sig = ''; ankiApply(); render(); }
 };
 
@@ -551,7 +551,7 @@ function ankiStartQuiz() {
   if (qs[0].autoplay) setTimeout(() => playAudio(qs[0].autoplay), 300);
 }
 function vDquiz() {
-  if (!ANKI.decks.length) return `<h1>Deck quiz</h1><div class="card"><p>Add an Anki deck first (Settings → Anki decks). Then you can quiz yourself on it here.</p><button class="btn" onclick="App.go('settings')">Open Settings</button></div>`;
+  if (!ANKI.decks.length) return `<h1>Deck quiz</h1><div class="card"><p>Add an Anki deck first (Settings → My words). Then you can quiz yourself on it here.</p><button class="btn" onclick="App.go('settings','words')">Open Settings</button></div>`;
   const D = S.dq = S.dq || { sel: ANKI.decks.map(d => d.id), n: 20, focus: 'mix' };
   D.sel = D.sel.filter(id => ANKI.decks.some(d => d.id === id)); if (!D.sel.length) D.sel = ANKI.decks.map(d => d.id);
   const cnt = f => ankiQuizPool(D.sel, f).length;

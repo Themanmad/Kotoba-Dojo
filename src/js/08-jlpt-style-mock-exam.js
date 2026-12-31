@@ -224,7 +224,7 @@ function examJump(i) { const s = S.session; if (!s || s.mode !== 'exam' || s.don
 function finishExam(force) {
   const s = S.session; if (!s || s.mode !== 'exam' || s.done) return;
   const blank = s.ans.filter(a => a < 0).length;
-  if (!force && blank && !confirm(`${blank} question${blank === 1 ? ' is' : 's are'} unanswered. Finish anyway?`)) return;
+  if (!force && blank) { ask({ title: `${blank} question${blank === 1 ? ' is' : 's are'} unanswered`, body: 'Unanswered questions count as wrong. The clock keeps running while you decide.', yes: 'Finish exam', no: 'Keep going' }).then(y => { if (y && S.session === s) finishExam(true); }); return; }
   stopExamTimer();
   s.done = true; s.time = Date.now() - s.start;
   rec.silent = true; s.qs.forEach((q, i) => { if (!q.noRec) rec(q.item, s.ans[i] === q.ans); }); rec.silent = false;   // reading questions aren't flashcards
