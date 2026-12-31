@@ -1,0 +1,118 @@
+/* =====================================================================
+   MOCHI: an optional, softer and more playful design (Settings → Look). A Japanese sweet shop:
+   ramune-blue walls, azuki-bean ink, yuzu-yellow buttons that squash when pressed, a striped
+   awning, words as mochi in a box, and a small rice cake that reacts to your answers.
+   Layout comes from Dojo; only materials, shapes and motion change here.
+   ===================================================================== */
+:root[data-skin="mochi"]{
+  --bg:#E8F5F3;--card:#FFFFFF;--ink:#4A2433;--muted:#775463;--line:#CBE4E0;--chip:#DDF0ED;
+  --accent:#B8325C;--accent-soft:#FFE1EA;--on-accent:#fff;--ok:#39762B;--ok-soft:#E3F3D6;--bad:#BE3B1B;--bad-soft:#FFE5DB;
+  --warn:#8A5A00;--warn-soft:#FFF0C7;--yellow:#FFC533;--gold:#9A6A00;--seal:#B8325C;--on-seal:#fff;
+  --n5:#39762B;--n4:#AE4A17;--n3:#0C7389;--n2:#856000;--n1:#9C3A78;
+  --noren:#B73A62;--noren-ink:#FFF9F5;--btn:#FFC533;--btn-lip:#DB9A0C;--btn-ink:#4A2433;
+  --frame:#8A3650;--frame-in:#A5486A;--wood-1:#FFFDF8;--wood-2:#FFC2D3;--wood-ink:#4A2433;
+  --ffd:"Mochiy Pop One","Zen Maru Gothic",sans-serif;--ffk:var(--ffd);
+}
+:root[data-skin="mochi"] body{--sec:#B73A62;--sec-ink:var(--sec);--wall:#BFE3E6;--wall-ink:#4A2433;--mat-ink:#4A2433;--heri:#8A3650;--post:#8A3650}
+:root[data-skin="mochi"] body[data-sec=learn]{--sec:#46722F}:root[data-skin="mochi"] body[data-sec=review]{--sec:#AE4A17}:root[data-skin="mochi"] body[data-sec=library]{--sec:#7450A6}:root[data-skin="mochi"] body[data-sec=practice]{--sec:#0C7389}:root[data-skin="mochi"] body[data-sec=progress]{--sec:#4160B0}
+:root[data-skin="mochi"][data-theme="dark"]{
+  --bg:#2A1822;--card:#39222E;--ink:#FFEFF2;--muted:#DBB9C4;--line:#573645;--chip:#462B38;
+  --accent:#FF9DB8;--accent-soft:#5A2A3C;--on-accent:#3A0F20;--ok:#9CD57F;--ok-soft:#2C3B22;--bad:#FF9A7E;--bad-soft:#52271B;
+  --warn:#FFCF6B;--warn-soft:#4A3516;--gold:#FFCF6B;--n5:#9CD57F;--n4:#FFAE7D;--n3:#7FD0E0;--n2:#FFCF6B;--n1:#F0A0D0;--noren:#8E2C4C;--noren-ink:#FFF3F0}
+:root[data-skin="mochi"][data-theme="dark"] body{--sec-ink:color-mix(in srgb,var(--sec) 40%,#fff);--wall:#3E5D66;--wall-ink:#FFF6F1;--mat-ink:#4A2433}
+@media (prefers-color-scheme:dark){
+:root[data-skin="mochi"]:not([data-theme="light"]){
+  --bg:#2A1822;--card:#39222E;--ink:#FFEFF2;--muted:#DBB9C4;--line:#573645;--chip:#462B38;
+  --accent:#FF9DB8;--accent-soft:#5A2A3C;--on-accent:#3A0F20;--ok:#9CD57F;--ok-soft:#2C3B22;--bad:#FF9A7E;--bad-soft:#52271B;
+  --warn:#FFCF6B;--warn-soft:#4A3516;--gold:#FFCF6B;--n5:#9CD57F;--n4:#FFAE7D;--n3:#7FD0E0;--n2:#FFCF6B;--n1:#F0A0D0;--noren:#8E2C4C;--noren-ink:#FFF3F0}
+:root[data-skin="mochi"]:not([data-theme="light"]) body{--sec-ink:color-mix(in srgb,var(--sec) 40%,#fff);--wall:#3E5D66;--wall-ink:#FFF6F1;--mat-ink:#4A2433}}
+
+/* ---------- lettering: a round shop-sign face for names; what you study stays in the plain textbook shapes ---------- */
+:root[data-skin="mochi"] :is(h1,h2,h3,.hello,.brand,.btn,.stat b,.pg-t b,.rv-big b,.noren-kj,.band-kj,.paper,.mat-kj,.strip,.logo,.lp-tile-w,.hub-ic.glyph,.sitcard .si,.cont-kj,.cmd-k,.sc-g-jp){font-family:var(--ffd);font-weight:400;font-synthesis:none}
+:root[data-skin="mochi"] h1{font-size:27px}:root[data-skin="mochi"] :is(.band h1,.noren h1){font-size:clamp(25px,7vw,38px);line-height:1.25}
+:root[data-skin="mochi"] .btn{font-size:15px;padding-inline:12px}:root[data-skin="mochi"] .noren .btn{padding-inline:18px!important}:root[data-skin="mochi"] :is(h1,h2,h3,.btn,.brand){word-spacing:.14em}:root[data-skin="mochi"] .brand{font-size:15.5px}
+:root[data-skin="mochi"] :is(.pword,.pkanji,.dword,.kbig,.fuda span,.stack-c b){font-family:var(--ff);font-weight:700}
+
+/* ---------- buttons and answers: thick, with a soft lip that squashes flat ---------- */
+:root[data-skin="mochi"]{
+  .btn{border:0;box-shadow:inset 0 3px 0 rgba(255,255,255,.45),0 5px 0 var(--btn-lip);transition:transform .12s ease-out,box-shadow .12s ease-out;margin-bottom:5px}
+  .btn:is(.sec,.line){background:var(--card);border:0;color:var(--ink);box-shadow:inset 0 0 0 2.5px var(--line),0 5px 0 var(--line)}
+  .choice,.sc-opt,.xopt,.xalt,.rates .rate{border-width:2.5px;border-bottom-width:7px;border-radius:24px;transition:transform .12s ease-out}
+  .card,.sign,.banner,.hub-grid{border-width:2.5px;border-radius:30px}
+  .fcard{border-radius:36px;border-width:2.5px}
+  .tile,.kcell,.sitcard,.row,.mode{border-width:2.5px;border-bottom-width:5px;border-radius:22px}
+  .seg{border-radius:999px}.seg button{border-radius:999px}
+  .chip.on{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+  .themebtn,.profbtn{border-width:2.5px}
+  .logo{border-radius:46% 46% 42% 42%/52% 52% 42% 42%}
+  .toast{border-radius:999px}
+  .tag{border-radius:999px}
+}
+:root[data-skin="mochi"] .btn:not(.sec):not(.line):not(.danger):not(#x){background:var(--btn);color:var(--btn-ink)}
+:root[data-skin="mochi"] dialog.ask .btn.danger:not(#x){background:#BE3B1B;color:#fff;--btn-lip:#8A2408}
+:root[data-skin="mochi"] .btn:active:not(:disabled){transform:translateY(4px) scale(1.015,.95);box-shadow:inset 0 3px 0 rgba(255,255,255,.3),0 1px 0 var(--btn-lip)}
+:root[data-skin="mochi"] .btn:is(.sec,.line):active:not(:disabled){box-shadow:inset 0 0 0 2.5px var(--line),0 1px 0 var(--line)}
+:root[data-skin="mochi"] :is(.choice,.sc-opt,.xopt,.xalt,.rate,.tile,.kcell,.sitcard,.row,.mode,.hub-ic,.fuda,.mat):active{transform:translateY(2px) scale(1.01,.965)}
+:root[data-skin="mochi"] .noren .noren-act .btn.line:not(#x){background:none;color:var(--noren-ink);box-shadow:inset 0 0 0 2.5px color-mix(in srgb,var(--noren-ink) 60%,transparent)!important}
+:root[data-skin="mochi"] .noren .noren-act .btn:not(.line):not(#x){background:var(--btn);color:var(--btn-ink);box-shadow:inset 0 3px 0 rgba(255,255,255,.45),0 5px 0 rgba(60,10,28,.38)!important}
+:root[data-skin="mochi"] .btn:disabled{box-shadow:none}
+
+/* ---------- the awning: wide stripes, deep scallops, a candy-stick pole ---------- */
+:root[data-skin="mochi"] :is(.band-cloth,.noren-cloth){--r:28px;background:repeating-linear-gradient(90deg,transparent 0 var(--p),rgba(40,6,20,.17) var(--p) calc(var(--p)*2)),linear-gradient(rgba(40,6,20,.22),transparent 26px),var(--sec)}
+:root[data-skin="mochi"] .band-cloth{--h:34px}:root[data-skin="mochi"] .noren-cloth{background-color:var(--noren)}
+:root[data-skin="mochi"] :is(.noren,.band)::before{height:11px;background:repeating-linear-gradient(-50deg,#fff 0 9px,#F27C9C 9px 18px)}
+:root[data-skin="mochi"] :is(.page>h1,.gh-top h1)::before{background:repeating-linear-gradient(-50deg,#fff 0 9px,#F27C9C 9px 18px)!important}
+:root[data-skin="mochi"] .page>h1:is(:first-child,:nth-child(2)),:root[data-skin="mochi"] .gh-top h1{border-radius:0 0 30px 30px}
+:root[data-skin="mochi"] .page:not(.page-home):not(.page-session):not(.page-welcome):not(.page-lesson):not(.page-place)>h1,:root[data-skin="mochi"] .gh-top h1{background:linear-gradient(rgba(40,6,20,.2),transparent 24px),var(--sec)}
+
+/* ---------- the wall becomes a box of mochi: white while you learn a word, coloured once you know it ---------- */
+:root[data-skin="mochi"] .kake{border-radius:30px;padding:11px}
+:root[data-skin="mochi"] .kake-in{border-radius:20px;background:linear-gradient(rgba(60,10,28,.30) 0 3px,transparent 3px) 0 0/100% var(--row),var(--frame-in)}
+:root[data-skin="mochi"] .fuda{margin-top:9px;height:98px;border-radius:17px;background:linear-gradient(100deg,rgba(255,255,255,.75) 8%,transparent 34%),var(--wood-1);box-shadow:inset 0 -5px 0 rgba(74,36,51,.10),0 3px 0 rgba(60,10,28,.32);padding:0}
+:root[data-skin="mochi"] .fuda::before{content:none}
+:root[data-skin="mochi"] .fuda.known{background-color:#FFBFD1}
+:root[data-skin="mochi"] .fuda.known:nth-child(4n+2){background-color:#CBE59F}:root[data-skin="mochi"] .fuda.known:nth-child(4n+3){background-color:#FFDC7A}:root[data-skin="mochi"] .fuda.known:nth-child(4n){background-color:#AEDFE8}
+:root[data-skin="mochi"] .fuda.due,:root[data-skin="mochi"] .fuda.known.due{color:#A81335}
+:root[data-skin="mochi"] .peg{margin-top:9px;height:98px;border-radius:17px;background:rgba(60,10,28,.20)}
+:root[data-skin="mochi"] .kake-key .k::before{width:12px;height:16px;border-radius:5px}
+:root[data-skin="mochi"] .kake-key .k.known::before{background:linear-gradient(90deg,#FFBFD1 50%,#CBE59F 50%)}
+:root[data-skin="mochi"] .kake-key .k.due::before{background:linear-gradient(#A81335,#A81335) center/3px 8px no-repeat,var(--wood-1)}
+@media (min-width:900px){:root[data-skin="mochi"] :is(.fuda,.peg){height:106px}}
+
+/* ---------- courses, drills and books in sweet-shop colours ---------- */
+:root[data-skin="mochi"] .alcove{border:0;border-radius:30px;background:radial-gradient(circle,rgba(255,255,255,.42) 0 4px,transparent 4.5px) 0 0/30px 30px,var(--wall);box-shadow:none;padding-top:14px}
+:root[data-skin="mochi"] .alcove::before{content:"";position:absolute;left:18px;right:18px;top:9px;height:9px;border-radius:99px;background:repeating-linear-gradient(-50deg,#fff 0 9px,#F27C9C 9px 18px)}
+:root[data-skin="mochi"] .alcove::after{content:none}
+:root[data-skin="mochi"] .mount{border-radius:8px 8px 22px 22px;box-shadow:0 5px 0 rgba(74,36,51,.18);background:var(--silk)}
+:root[data-skin="mochi"] .paper{border-radius:14px;background:#FFFDF8;color:#4A2433}
+:root[data-skin="mochi"] .mount::before{opacity:1}:root[data-skin="mochi"] .mount::after{content:none}
+:root[data-skin="mochi"] :is(.scr-d,.scr-m){opacity:1}
+:root[data-skin="mochi"]{.m0{--silk:#F27C9C}.m1{--silk:#8CC056}.m2{--silk:#F7B52C}.m3{--silk:#46B4C6}.m4{--silk:#A685D6}.m5{--silk:#F2915E}}
+:root[data-skin="mochi"] .kj-scroll:active .mount{transform:translateY(4px) scale(1.02,.97)}
+:root[data-skin="mochi"] .room{border:0;background:none;padding:0;gap:9px;border-radius:0;overflow:visible}
+:root[data-skin="mochi"] .mat{border-radius:26px;box-shadow:inset 0 3px 0 rgba(255,255,255,.5),0 6px 0 rgba(74,36,51,.20);transition:transform .12s ease-out}
+:root[data-skin="mochi"]{.t0{background:#FFBFD1}.t1{background:#CBE59F}.t2{background:#AEDFE8}.t3{background:#FFF6E3}.t4{background:#FFD76B}}
+:root[data-skin="mochi"]{.book.c0{--cloth:#8CC056}.book.c1{--cloth:#F27C9C}.book.c2{--cloth:#F7B52C}.book.c3{--cloth:#46B4C6}}
+:root[data-skin="mochi"] .spine{border-radius:20px 20px 6px 6px;box-shadow:inset 0 4px 0 rgba(255,255,255,.35),inset 7px 0 0 rgba(74,36,51,.12)}
+:root[data-skin="mochi"] .strip{border-radius:12px;color:#4A2433;box-shadow:none;background:#FFFDF8}
+:root[data-skin="mochi"] .book-l::before{background:repeating-linear-gradient(-50deg,#fff 0 9px,#F27C9C 9px 18px)}
+
+/* ---------- the rice cake ---------- */
+.mochi{display:inline-block;flex:none;width:58px;padding:0;border:0;background:none;line-height:0;transform-origin:50% 100%}
+.mochi svg{width:100%;height:auto;overflow:visible}
+.mo-b{fill:#FFFDF8}.mo-s{fill:#F3DDE0}.mo-f{fill:#4A2433;stroke:#4A2433}.mo-f circle,.mo-f path:not([fill]){stroke:none}.mo-c{fill:#FF9DB4}
+.noren-cloth>.mochi{grid-column:2;justify-self:center;align-self:end;width:74px;cursor:pointer;margin-top:-6px}
+.noren-cloth:has(>.mochi) .noren-tx{grid-row:1/3}.noren-cloth:has(>.mochi) .noren-kj{align-self:end;font-size:clamp(46px,13vw,84px)}
+.mochi:focus-visible{outline:3px solid #fff;outline-offset:4px;border-radius:30px}
+.feedback .mochi{width:52px;margin-right:12px}
+@media (prefers-reduced-motion:no-preference){
+  html:not(.calm) .mochi.squish{animation:mo-squish .62s cubic-bezier(.3,.7,.4,1)}
+  html:not(.calm) .feedback .mochi.yay{animation:mo-hop .58s cubic-bezier(.3,.7,.4,1) .06s}
+  html:not(.calm) .feedback .mochi.oops{animation:mo-sag .5s ease-out .06s}
+}
+@keyframes mo-squish{0%{transform:none}22%{transform:scale(1.22,.68)}48%{transform:scale(.9,1.14) translateY(-8px)}72%{transform:scale(1.07,.93)}100%{transform:none}}
+@keyframes mo-hop{0%{transform:scale(1.14,.8)}38%{transform:scale(.92,1.12) translateY(-12px)}70%{transform:scale(1.1,.88)}100%{transform:none}}
+@keyframes mo-sag{0%{transform:none}50%{transform:scale(1.14,.8)}100%{transform:none}}
+@media (prefers-reduced-motion:reduce){:root[data-skin="mochi"] :is(.btn,.choice,.sc-opt,.xopt,.xalt,.rate,.mat){transition:none}}
+:root[data-skin="mochi"] .stack .stack-c b{font-family:var(--ff);font-weight:700}
+@media (max-width:430px){:root[data-skin="mochi"] .btnrow .btn{font-size:14px;padding-inline:8px}}

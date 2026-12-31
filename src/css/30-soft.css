@@ -3,8 +3,8 @@
    Sizes step down with nesting: panel 28, card 24, tile 18, label 10, small parts 6.
    ===================================================================== */
 /* one rounded family throughout; the big Japanese words take its heaviest weight */
-:root[data-skin="dojo"] :is(.noren-kj,.band-kj,.paper,.mat-kj,.fuda,.strip,.stack-c b,.lp-tile-w,.hub-ic.glyph,.sitcard .si,.cont-kj,.cmd-k){font-family:var(--ffk);font-weight:900}
-:root[data-skin="dojo"] .hub-ic.glyph{font-size:28px}
+:root:is([data-skin="dojo"],[data-skin="mochi"]) :is(.noren-kj,.band-kj,.paper,.mat-kj,.fuda,.strip,.stack-c b,.lp-tile-w,.hub-ic.glyph,.sitcard .si,.cont-kj,.cmd-k){font-family:var(--ffk);font-weight:900}
+:root:is([data-skin="dojo"],[data-skin="mochi"]) .hub-ic.glyph{font-size:28px}
 
 /* ---------- curtains: every panel ends in two rounded corners ---------- */
 .band-cloth,.noren-cloth{--p:calc((100% + 4px)/5);--r:18px}
@@ -40,7 +40,7 @@
 }
 
 /* ---------- Dojo: cards, controls and their inner parts ---------- */
-:root[data-skin="dojo"]{
+:root:is([data-skin="dojo"],[data-skin="mochi"]){
   .card,.sign,.banner,& details,.us-sec,.wotd{border-radius:24px}.sign{overflow:hidden}
   .lib-search,.search,& input[type=text],& input[type=search]{border-radius:999px}
   .choice{border-radius:20px}.choice .n,.choice b.n{border-radius:10px}
@@ -52,4 +52,4 @@
   .themebtn,.hdr-extra{border-radius:50%}
   & textarea{border-radius:20px}
 }
-:root[data-skin="dojo"]:not([data-skin="clay"]) .prof-stats>span{border-radius:0}
+:root:is([data-skin="dojo"],[data-skin="mochi"]):not([data-skin="clay"]) .prof-stats>span{border-radius:0}

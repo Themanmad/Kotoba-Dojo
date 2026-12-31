@@ -359,7 +359,7 @@ function vGWork() {
   return `<div class="qtop"><span class="qnav"><button class="ghost" onclick="App.gWorkEnd()">✕ End</button></span><span>${W.i + 1} of ${W.qs.length} · ${names[q.t]}</span></div>
     <div class="qbar"><i style="width:${(W.i / W.qs.length) * 100}%"></i></div>
     <div class="card gwq">${gQHtml(q, 'gw')}</div>
-    ${q.ans != null ? `<div class="feedback ${q.ok ? 'good' : 'bad'}" role="status"><div class="fv">${q.ok ? pick(['正解! Correct', 'いいね! Nice', 'すごい! Great']) : 'おしい! Not quite'}<div class="fa">${gPat(q.g)} <span>${esc(gGloss(q.g).join(' · ') || gPurpose(q.g))}</span></div></div><button class="btn" onclick="App.gwNext()">${W.i + 1 < W.qs.length ? 'Next' : 'Finish'}</button></div>` : ''}`;
+    ${q.ans != null ? `<div class="feedback ${q.ok ? 'good' : 'bad'}" role="status">${mochi(q.ok ? 'yay' : 'oops')}<div class="fv">${q.ok ? pick(['正解! Correct', 'いいね! Nice', 'すごい! Great']) : 'おしい! Not quite'}<div class="fa">${gPat(q.g)} <span>${esc(gGloss(q.g).join(' · ') || gPurpose(q.g))}</span></div></div><button class="btn" onclick="App.gwNext()">${W.i + 1 < W.qs.length ? 'Next' : 'Finish'}</button></div>` : ''}`;
 }
 
 /* ---------- the pop-up sheet (search, lessons, flashcard backs) ---------- */

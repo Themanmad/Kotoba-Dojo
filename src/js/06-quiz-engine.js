@@ -248,7 +248,7 @@ function renderSession() {
   if (s.answered) {
     const ok = q.opts[s.chosen].ok, last = s.idx + 1 >= list.length;
     const right = (q.opts.find(o => o.ok) || {}).html || '';
-    after = `<div class="feedback ${ok ? 'good' : 'bad'}" role="status"><div class="fv">${ok ? (s.streak >= 3 ? `正解! ${s.streak} in a row` : pick(['正解! Correct', 'いいね! Nice one', 'すごい! Great'])) : 'おしい! Not quite'}<small>${ok ? '' : 'Answer: '}${right}</small>${!ok && s.undo ? '<button class="undo" onclick="App.undoAnswer()">↩ Undo, I misclicked</button>' : ''}</div>${hasRec(q.au) ? `<button class="vplay" data-audio="${esc(q.au)}" aria-label="Play the word">🔊</button>` : ''}<button class="btn" onclick="App.next()">${last ? 'See results' : 'Next'} <kbd aria-hidden="true">Enter</kbd></button></div>
+    after = `<div class="feedback ${ok ? 'good' : 'bad'}" role="status">${mochi(ok ? 'yay' : 'oops')}<div class="fv">${ok ? (s.streak >= 3 ? `正解! ${s.streak} in a row` : pick(['正解! Correct', 'いいね! Nice one', 'すごい! Great'])) : 'おしい! Not quite'}<small>${ok ? '' : 'Answer: '}${right}</small>${!ok && s.undo ? '<button class="undo" onclick="App.undoAnswer()">↩ Undo, I misclicked</button>' : ''}</div>${hasRec(q.au) ? `<button class="vplay" data-audio="${esc(q.au)}" aria-label="Play the word">🔊</button>` : ''}<button class="btn" onclick="App.next()">${last ? 'See results' : 'Next'} <kbd aria-hidden="true">Enter</kbd></button></div>
       ${test ? qAfter(q, s.chosen) : `<div class="card" style="margin-top:12px">${detail(q.item)}</div>`}`;
   }
   return `<div class="qtop"><button class="ghost" onclick="App.endSession()">✕ End</button>${head}</div>

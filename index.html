@@ -14,7 +14,7 @@ try { var st = JSON.parse(localStorage.getItem('kd_settings') || '{}'), t = st.t
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=JetBrains+Mono:wght@400;600;700&family=M+PLUS+1+Code:wght@400;600&family=Baloo+2:wght@600;700;800&family=Comic+Neue:wght@400;700&family=Zen+Maru+Gothic:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=JetBrains+Mono:wght@400;600;700&family=M+PLUS+1+Code:wght@400;600&family=Baloo+2:wght@600;700;800&family=Comic+Neue:wght@400;700&family=Zen+Maru+Gothic:wght@400;500;700;900&family=Mochiy+Pop+One&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#faf7f2;--card:#ffffff;--ink:#1d1b19;--muted:#6f675e;--line:#e8e1d7;--chip:#f2ede5;
@@ -1447,7 +1447,7 @@ html.calm .confetti{display:none!important}
    surfaces are flat with a hairline; depth belongs to the wood and the cloth (27-hall.css).
    The second half (navigation, hubs, dashboard) is shared by all skins.
    ===================================================================== */
-:root[data-skin="dojo"]{
+:root:is([data-skin="dojo"],[data-skin="mochi"]){
   --bg:#F2F3F0;--card:#FCFCFA;--ink:#1D2329;--muted:#59626A;--line:#D8DBD6;--chip:#E7E9E5;
   --accent:#243B63;--accent-soft:#E1E7F0;--on-accent:#fff;--ok:#3C6B49;--ok-soft:#DFEBE1;--bad:#B0301F;--bad-soft:#F7E1DD;
   --warn:#7F5A12;--warn-soft:#F3E8CD;--yellow:#C0912F;--gold:#94701F;--seal:#B93823;--on-seal:#fff;
@@ -1457,7 +1457,7 @@ html.calm .confetti{display:none!important}
   --ff:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Hiragino Sans","Yu Gothic","Noto Sans JP",sans-serif;--ffj:var(--ff);
   --ffd:var(--ff);--ffk:var(--ff);
 }
-:root[data-skin="dojo"][data-theme="dark"]{
+:root:is([data-skin="dojo"],[data-skin="mochi"])[data-theme="dark"]{
   --bg:#14181D;--card:#1C2229;--ink:#E9ECEA;--muted:#A2ACB4;--line:#323A43;--chip:#262E37;
   --accent:#9FB9E3;--accent-soft:#24324A;--on-accent:#111823;--ok:#8DBE97;--ok-soft:#1D3026;--bad:#F0897B;--bad-soft:#42211E;
   --warn:#DDB972;--warn-soft:#352C18;--yellow:#DDB972;--gold:#DDB972;--seal:#D9573F;--on-seal:#fff;
@@ -1465,7 +1465,7 @@ html.calm .confetti{display:none!important}
   --noren:#1F3459;--noren-ink:#EEF1F6;--shadow:none;--lift:none;
 }
 @media (prefers-color-scheme: dark){
-  :root[data-skin="dojo"]:not([data-theme="light"]){
+  :root:is([data-skin="dojo"],[data-skin="mochi"]):not([data-theme="light"]){
   --bg:#14181D;--card:#1C2229;--ink:#E9ECEA;--muted:#A2ACB4;--line:#323A43;--chip:#262E37;
   --accent:#9FB9E3;--accent-soft:#24324A;--on-accent:#111823;--ok:#8DBE97;--ok-soft:#1D3026;--bad:#F0897B;--bad-soft:#42211E;
   --warn:#DDB972;--warn-soft:#352C18;--yellow:#DDB972;--gold:#DDB972;--seal:#D9573F;--on-seal:#fff;
@@ -1474,28 +1474,28 @@ html.calm .confetti{display:none!important}
   }
 }
 /* text that sits on the accent or on green follows the theme (white in light, charcoal in dark) */
-:root[data-skin="dojo"] :is(.btn:not(.sec):not(.line):not(.danger),.chip.on,.listen,.stop.done .pin,.chatlog .bub.me,.chat-in .roma.on,.grev button.on b,.krd-t,.bk-conj>b,.bk-big,.sh-steps span.on,.feedback.good,.swl,.tag.lv,.rd-head .tag){color:var(--on-accent)}
-:root[data-skin="dojo"] body{font-family:var(--ff);font-weight:500;letter-spacing:0}
-:root[data-skin="dojo"] :is(h1,h2,h3,.hello){font-family:var(--ffd);font-weight:700;letter-spacing:0}
-:root[data-skin="dojo"] h1{font-size:30px;line-height:1.2;font-weight:800}
-:root[data-skin="dojo"] .hello small{font-family:var(--ff)}
+:root:is([data-skin="dojo"],[data-skin="mochi"]) :is(.btn:not(.sec):not(.line):not(.danger),.chip.on,.listen,.stop.done .pin,.chatlog .bub.me,.chat-in .roma.on,.grev button.on b,.krd-t,.bk-conj>b,.bk-big,.sh-steps span.on,.feedback.good,.swl,.tag.lv,.rd-head .tag){color:var(--on-accent)}
+:root:is([data-skin="dojo"],[data-skin="mochi"]) body{font-family:var(--ff);font-weight:500;letter-spacing:0}
+:root:is([data-skin="dojo"],[data-skin="mochi"]) :is(h1,h2,h3,.hello){font-family:var(--ffd);font-weight:700;letter-spacing:0}
+:root:is([data-skin="dojo"],[data-skin="mochi"]) h1{font-size:30px;line-height:1.2;font-weight:800}
+:root:is([data-skin="dojo"],[data-skin="mochi"]) .hello small{font-family:var(--ff)}
 /* joinery: one small radius for boxes, a smaller one inside them */
-:root[data-skin="dojo"] :is(.card,.row,.choice,.mode,.opts,details,.banner,.lib-search,.quick button,.tile,.kcell,.xles-b,.xopt,.xalt,.sc-class,.sc-grade,.sc-opt,.txt-in,.sheet-in,.stop .sb,.prof-stats span,.kw,.wotd,.gr,.toast,textarea,input[type=text],input[type=search],select){border-radius:18px}
-:root[data-skin="dojo"] :is(.btn,.chip,.seg,.chipbtn,.tr-i,.tag,.themebtn,.profbtn,.pf-lv,.seg button,.rd-bar-g,.rd-bar button,.hub-meta,.ksk-i,.starbtn,.nf-meta span){border-radius:999px}
-:root[data-skin="dojo"] .btn{box-shadow:none;font-weight:700;min-height:48px}
-:root[data-skin="dojo"] .btn:active{transform:translateY(1px);box-shadow:none}
-:root[data-skin="dojo"] .btn.sec,:root[data-skin="dojo"] .btn.line{box-shadow:none;border:1.5px solid color-mix(in srgb,var(--ink) 28%,transparent);background:none}
-:root[data-skin="dojo"] :is(.btn,.chip,.row,.hub-tile,.stop .sb,.quick button){transition:background-color .15s,border-color .15s}
-@media (hover:hover){:root[data-skin="dojo"] .btn:not(.sec):not(.line):not(.danger):hover{background:color-mix(in srgb,var(--accent) 88%,var(--ink))}:root[data-skin="dojo"] .btn:is(.sec,.line):hover{background:var(--accent-soft)}}
+:root:is([data-skin="dojo"],[data-skin="mochi"]) :is(.card,.row,.choice,.mode,.opts,details,.banner,.lib-search,.quick button,.tile,.kcell,.xles-b,.xopt,.xalt,.sc-class,.sc-grade,.sc-opt,.txt-in,.sheet-in,.stop .sb,.prof-stats span,.kw,.wotd,.gr,.toast,textarea,input[type=text],input[type=search],select){border-radius:18px}
+:root:is([data-skin="dojo"],[data-skin="mochi"]) :is(.btn,.chip,.seg,.chipbtn,.tr-i,.tag,.themebtn,.profbtn,.pf-lv,.seg button,.rd-bar-g,.rd-bar button,.hub-meta,.ksk-i,.starbtn,.nf-meta span){border-radius:999px}
+:root:is([data-skin="dojo"],[data-skin="mochi"]) .btn{box-shadow:none;font-weight:700;min-height:48px}
+:root:is([data-skin="dojo"],[data-skin="mochi"]) .btn:active{transform:translateY(1px);box-shadow:none}
+:root:is([data-skin="dojo"],[data-skin="mochi"]) .btn.sec,:root:is([data-skin="dojo"],[data-skin="mochi"]) .btn.line{box-shadow:none;border:1.5px solid color-mix(in srgb,var(--ink) 28%,transparent);background:none}
+:root:is([data-skin="dojo"],[data-skin="mochi"]) :is(.btn,.chip,.row,.hub-tile,.stop .sb,.quick button){transition:background-color .15s,border-color .15s}
+@media (hover:hover){:root:is([data-skin="dojo"],[data-skin="mochi"]) .btn:not(.sec):not(.line):not(.danger):hover{background:color-mix(in srgb,var(--accent) 88%,var(--ink))}:root:is([data-skin="dojo"],[data-skin="mochi"]) .btn:is(.sec,.line):hover{background:var(--accent-soft)}}
 /* the logo is a seal, the one place vermilion always shows */
-:root[data-skin="dojo"] .logo{border-radius:50%;box-shadow:none;font-family:var(--ffk);background:var(--seal);color:var(--on-seal)}
-:root[data-skin="dojo"] .brand{font-family:var(--ffd);font-weight:700;font-size:17px;letter-spacing:0}
-:root[data-skin="dojo"] .brand small{font-family:var(--ff)}
-:root[data-skin="dojo"] .nav-badge{background:var(--seal);color:var(--on-seal)}
-:root[data-skin="dojo"] .mode.on b{background:var(--on-accent);color:var(--accent)}
-:root[data-skin="dojo"] .mode.on{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
-:root[data-skin="dojo"] .sc-stars i.on{color:var(--gold)}
-:root[data-skin="dojo"] :is(.btn,.choice,.row,.chip,.seg button,summary,.mode,.stop,.hub-tile,.quick button,.themebtn,.profbtn,.logo-btn,.lib-search,nav.tabs button):focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+:root:is([data-skin="dojo"],[data-skin="mochi"]) .logo{border-radius:50%;box-shadow:none;font-family:var(--ffk);background:var(--seal);color:var(--on-seal)}
+:root:is([data-skin="dojo"],[data-skin="mochi"]) .brand{font-family:var(--ffd);font-weight:700;font-size:17px;letter-spacing:0}
+:root:is([data-skin="dojo"],[data-skin="mochi"]) .brand small{font-family:var(--ff)}
+:root:is([data-skin="dojo"],[data-skin="mochi"]) .nav-badge{background:var(--seal);color:var(--on-seal)}
+:root:is([data-skin="dojo"],[data-skin="mochi"]) .mode.on b{background:var(--on-accent);color:var(--accent)}
+:root:is([data-skin="dojo"],[data-skin="mochi"]) .mode.on{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+:root:is([data-skin="dojo"],[data-skin="mochi"]) .sc-stars i.on{color:var(--gold)}
+:root:is([data-skin="dojo"],[data-skin="mochi"]) :is(.btn,.choice,.row,.chip,.seg button,summary,.mode,.stop,.hub-tile,.quick button,.themebtn,.profbtn,.logo-btn,.lib-search,nav.tabs button):focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 
 /* ---------- shared: header ---------- */
 .logo-btn{flex:1;min-width:0;display:flex;align-items:center;gap:10px;background:none;border:0;padding:0;cursor:pointer;text-align:left;color:inherit;font:inherit}
@@ -2171,25 +2171,25 @@ ruby rt{font-size:max(.55em,10px)}
 .pg-t b{font-weight:700}
 
 /* ---------- next lesson, plan and charts ---------- */
-:root[data-skin="dojo"] .cont{border:1px solid var(--line);margin-top:0;padding:20px}
-:root[data-skin="dojo"] .cont::before{display:none}
+:root:is([data-skin="dojo"],[data-skin="mochi"]) .cont{border:1px solid var(--line);margin-top:0;padding:20px}
+:root:is([data-skin="dojo"],[data-skin="mochi"]) .cont::before{display:none}
 .cont h2{font-size:23px;font-weight:700;letter-spacing:0}
 .stop .pin,.route::before,.route .run{border-radius:0}
 .route::before,.route .run{left:21px;width:2px}
 .stop .pin{width:36px;border-width:1.5px;border-radius:50%}
 .stop.next .pin{box-shadow:none;border-width:2.5px}
-:root[data-skin="dojo"] .stop .sb{background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;box-shadow:none;padding:12px 2px}
-:root[data-skin="dojo"] .stop{padding:2px 0}
+:root:is([data-skin="dojo"],[data-skin="mochi"]) .stop .sb{background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;box-shadow:none;padding:12px 2px}
+:root:is([data-skin="dojo"],[data-skin="mochi"]) .stop{padding:2px 0}
 .stop .go{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
 .wk-bar{background:none;border-radius:0;border-bottom:1px solid color-mix(in srgb,var(--ink) 40%,transparent);max-width:30px}
 .wk-bar i{border-radius:0;background:color-mix(in srgb,var(--accent) 38%,var(--bg))}
 .wk-v{font-variant-numeric:tabular-nums}
 .pg-bt,.pg-bt i,.pbar,.pbar i{border-radius:1px}
 .cal i,.cal-key i{border-radius:1px}
-:root[data-skin="dojo"] .quick button{border:1px solid var(--line);background:none}
+:root:is([data-skin="dojo"],[data-skin="mochi"]) .quick button{border:1px solid var(--line);background:none}
 /* the due count sits on the icon on phones and at the end of the row in the sidebar */
 @media (min-width:900px){nav.tabs button{position:relative}nav.tabs button b{position:static;display:grid}.nav-badge{position:absolute;right:14px;left:auto;top:50%;margin:0;transform:translateY(-50%)}
-  :root[data-skin="dojo"] nav.tabs button{border-radius:16px}:root[data-skin="dojo"] nav.tabs{background:var(--bg)}}
+  :root:is([data-skin="dojo"],[data-skin="mochi"]) nav.tabs button{border-radius:16px}:root:is([data-skin="dojo"],[data-skin="mochi"]) nav.tabs{background:var(--bg)}}
 .cont-kj{float:right;writing-mode:vertical-rl;font-family:var(--ffd,var(--ffj));font-weight:800;font-size:40px;line-height:1;letter-spacing:.04em;color:var(--accent);margin:0 0 8px 16px}
 .brand{white-space:nowrap}
 @media (max-width:430px){header.top #streak{display:none}}
@@ -2199,8 +2199,8 @@ ruby rt{font-size:max(.55em,10px)}
 
 /* ---------- the study card: thick paper, brush type, and the edges of the cards still waiting ---------- */
 .fcard{min-height:min(46vh,380px)}
-:root:is([data-skin="dojo"],:not([data-skin])) .fcard{border-radius:28px;margin-bottom:22px;box-shadow:0 5px 0 -1px var(--card),0 5px 0 0 var(--line),0 10px 0 -2px var(--card),0 10px 0 -1px var(--line)}
-:root[data-skin="dojo"] :is(.pword,.pkanji,.dword,.kbig){font-family:var(--ffd);font-weight:700}
+:root:is([data-skin="dojo"],[data-skin="mochi"],:not([data-skin])) .fcard{border-radius:28px;margin-bottom:22px;box-shadow:0 5px 0 -1px var(--card),0 5px 0 0 var(--line),0 10px 0 -2px var(--card),0 10px 0 -1px var(--line)}
+:root:is([data-skin="dojo"],[data-skin="mochi"]) :is(.pword,.pkanji,.dword,.kbig){font-family:var(--ffd);font-weight:700}
 .fcard .pword{font-size:clamp(46px,14vw,68px);line-height:1.5}
 .fcard .pkanji{font-size:clamp(110px,34vw,150px)}
 /* ---------- school: each grade carries its name on a cloth tab in the grade's colour ---------- */
@@ -2220,10 +2220,10 @@ ruby rt{font-size:max(.55em,10px)}
 :root:not([data-skin="clay"]) :is(.lp-tile-hint,.lp-tile-r,.lp-tile-m){color:var(--wood-ink)}
 .lp-say{border-left:0;padding-left:0}
 /* ---------- the same joinery everywhere in Dojo ---------- */
-:root[data-skin="dojo"] :is(.ex,.search,.skin,.pv,.tp-tile,.cj-f,.us-sec,.xdlg,.xq-l,.qbar,.rates .rate,.grev,.bk-tile,.lp-stamp,.sheet,.sign,.kchip,.sitcard,.choice b,.choice .n){border-radius:16px}
-:root[data-skin="dojo"] :is(.xreg,.swl,.undo,.krd-t,.gb,.grev button,.bk-conj>b,.grev button b){border-radius:999px}
-@media (max-width:899px){:root[data-skin="dojo"] #sheet .sheet{border-radius:28px 28px 0 0}}
-@media (min-width:900px){:root[data-skin="dojo"] #sheet .sheet{border-radius:28px}}
+:root:is([data-skin="dojo"],[data-skin="mochi"]) :is(.ex,.search,.skin,.pv,.tp-tile,.cj-f,.us-sec,.xdlg,.xq-l,.qbar,.rates .rate,.grev,.bk-tile,.lp-stamp,.sheet,.sign,.kchip,.sitcard,.choice b,.choice .n){border-radius:16px}
+:root:is([data-skin="dojo"],[data-skin="mochi"]) :is(.xreg,.swl,.undo,.krd-t,.gb,.grev button,.bk-conj>b,.grev button b){border-radius:999px}
+@media (max-width:899px){:root:is([data-skin="dojo"],[data-skin="mochi"]) #sheet .sheet{border-radius:28px 28px 0 0}}
+@media (min-width:900px){:root:is([data-skin="dojo"],[data-skin="mochi"]) #sheet .sheet{border-radius:28px}}
 /* the button inside the answer bar keeps its own ink, whatever the accent rule says */
 :root[data-skin] .feedback .btn,.feedback .btn{background:#fff!important;color:#1D2329!important;box-shadow:none}
 /* ---------- profile numbers read as one ruled line, not four tiles ---------- */
@@ -2246,7 +2246,7 @@ ruby rt{font-size:max(.55em,10px)}
 /* ---------- small phones ---------- */
 @media (max-width:379px){header.top .in{gap:6px;padding:10px 12px}.brand{font-size:15px;min-width:0}.logo{width:28px;height:28px}}
 :root:not([data-skin="terminal"]) .logo{color:var(--on-accent)}
-:root[data-skin="dojo"] .logo{color:var(--on-seal)}
+:root:is([data-skin="dojo"],[data-skin="mochi"]) .logo{color:var(--on-seal)}
 :root[data-skin="clay"][data-theme="dark"]{--noren:#3B36A6}
 @media (prefers-color-scheme:dark){:root[data-skin="clay"]:not([data-theme="light"]){--noren:#3B36A6}}
 .rv-sub{margin-top:14px}
@@ -2441,8 +2441,8 @@ body{--sec-ink:var(--sec)}
    Sizes step down with nesting: panel 28, card 24, tile 18, label 10, small parts 6.
    ===================================================================== */
 /* one rounded family throughout; the big Japanese words take its heaviest weight */
-:root[data-skin="dojo"] :is(.noren-kj,.band-kj,.paper,.mat-kj,.fuda,.strip,.stack-c b,.lp-tile-w,.hub-ic.glyph,.sitcard .si,.cont-kj,.cmd-k){font-family:var(--ffk);font-weight:900}
-:root[data-skin="dojo"] .hub-ic.glyph{font-size:28px}
+:root:is([data-skin="dojo"],[data-skin="mochi"]) :is(.noren-kj,.band-kj,.paper,.mat-kj,.fuda,.strip,.stack-c b,.lp-tile-w,.hub-ic.glyph,.sitcard .si,.cont-kj,.cmd-k){font-family:var(--ffk);font-weight:900}
+:root:is([data-skin="dojo"],[data-skin="mochi"]) .hub-ic.glyph{font-size:28px}
 
 /* ---------- curtains: every panel ends in two rounded corners ---------- */
 .band-cloth,.noren-cloth{--p:calc((100% + 4px)/5);--r:18px}
@@ -2478,7 +2478,7 @@ body{--sec-ink:var(--sec)}
 }
 
 /* ---------- Dojo: cards, controls and their inner parts ---------- */
-:root[data-skin="dojo"]{
+:root:is([data-skin="dojo"],[data-skin="mochi"]){
   .card,.sign,.banner,& details,.us-sec,.wotd{border-radius:24px}.sign{overflow:hidden}
   .lib-search,.search,& input[type=text],& input[type=search]{border-radius:999px}
   .choice{border-radius:20px}.choice .n,.choice b.n{border-radius:10px}
@@ -2490,7 +2490,125 @@ body{--sec-ink:var(--sec)}
   .themebtn,.hdr-extra{border-radius:50%}
   & textarea{border-radius:20px}
 }
-:root[data-skin="dojo"]:not([data-skin="clay"]) .prof-stats>span{border-radius:0}
+:root:is([data-skin="dojo"],[data-skin="mochi"]):not([data-skin="clay"]) .prof-stats>span{border-radius:0}
+/* =====================================================================
+   MOCHI: an optional, softer and more playful design (Settings → Look). A Japanese sweet shop:
+   ramune-blue walls, azuki-bean ink, yuzu-yellow buttons that squash when pressed, a striped
+   awning, words as mochi in a box, and a small rice cake that reacts to your answers.
+   Layout comes from Dojo; only materials, shapes and motion change here.
+   ===================================================================== */
+:root[data-skin="mochi"]{
+  --bg:#E8F5F3;--card:#FFFFFF;--ink:#4A2433;--muted:#775463;--line:#CBE4E0;--chip:#DDF0ED;
+  --accent:#B8325C;--accent-soft:#FFE1EA;--on-accent:#fff;--ok:#39762B;--ok-soft:#E3F3D6;--bad:#BE3B1B;--bad-soft:#FFE5DB;
+  --warn:#8A5A00;--warn-soft:#FFF0C7;--yellow:#FFC533;--gold:#9A6A00;--seal:#B8325C;--on-seal:#fff;
+  --n5:#39762B;--n4:#AE4A17;--n3:#0C7389;--n2:#856000;--n1:#9C3A78;
+  --noren:#B73A62;--noren-ink:#FFF9F5;--btn:#FFC533;--btn-lip:#DB9A0C;--btn-ink:#4A2433;
+  --frame:#8A3650;--frame-in:#A5486A;--wood-1:#FFFDF8;--wood-2:#FFC2D3;--wood-ink:#4A2433;
+  --ffd:"Mochiy Pop One","Zen Maru Gothic",sans-serif;--ffk:var(--ffd);
+}
+:root[data-skin="mochi"] body{--sec:#B73A62;--sec-ink:var(--sec);--wall:#BFE3E6;--wall-ink:#4A2433;--mat-ink:#4A2433;--heri:#8A3650;--post:#8A3650}
+:root[data-skin="mochi"] body[data-sec=learn]{--sec:#46722F}:root[data-skin="mochi"] body[data-sec=review]{--sec:#AE4A17}:root[data-skin="mochi"] body[data-sec=library]{--sec:#7450A6}:root[data-skin="mochi"] body[data-sec=practice]{--sec:#0C7389}:root[data-skin="mochi"] body[data-sec=progress]{--sec:#4160B0}
+:root[data-skin="mochi"][data-theme="dark"]{
+  --bg:#2A1822;--card:#39222E;--ink:#FFEFF2;--muted:#DBB9C4;--line:#573645;--chip:#462B38;
+  --accent:#FF9DB8;--accent-soft:#5A2A3C;--on-accent:#3A0F20;--ok:#9CD57F;--ok-soft:#2C3B22;--bad:#FF9A7E;--bad-soft:#52271B;
+  --warn:#FFCF6B;--warn-soft:#4A3516;--gold:#FFCF6B;--n5:#9CD57F;--n4:#FFAE7D;--n3:#7FD0E0;--n2:#FFCF6B;--n1:#F0A0D0;--noren:#8E2C4C;--noren-ink:#FFF3F0}
+:root[data-skin="mochi"][data-theme="dark"] body{--sec-ink:color-mix(in srgb,var(--sec) 40%,#fff);--wall:#3E5D66;--wall-ink:#FFF6F1;--mat-ink:#4A2433}
+@media (prefers-color-scheme:dark){
+:root[data-skin="mochi"]:not([data-theme="light"]){
+  --bg:#2A1822;--card:#39222E;--ink:#FFEFF2;--muted:#DBB9C4;--line:#573645;--chip:#462B38;
+  --accent:#FF9DB8;--accent-soft:#5A2A3C;--on-accent:#3A0F20;--ok:#9CD57F;--ok-soft:#2C3B22;--bad:#FF9A7E;--bad-soft:#52271B;
+  --warn:#FFCF6B;--warn-soft:#4A3516;--gold:#FFCF6B;--n5:#9CD57F;--n4:#FFAE7D;--n3:#7FD0E0;--n2:#FFCF6B;--n1:#F0A0D0;--noren:#8E2C4C;--noren-ink:#FFF3F0}
+:root[data-skin="mochi"]:not([data-theme="light"]) body{--sec-ink:color-mix(in srgb,var(--sec) 40%,#fff);--wall:#3E5D66;--wall-ink:#FFF6F1;--mat-ink:#4A2433}}
+
+/* ---------- lettering: a round shop-sign face for names; what you study stays in the plain textbook shapes ---------- */
+:root[data-skin="mochi"] :is(h1,h2,h3,.hello,.brand,.btn,.stat b,.pg-t b,.rv-big b,.noren-kj,.band-kj,.paper,.mat-kj,.strip,.logo,.lp-tile-w,.hub-ic.glyph,.sitcard .si,.cont-kj,.cmd-k,.sc-g-jp){font-family:var(--ffd);font-weight:400;font-synthesis:none}
+:root[data-skin="mochi"] h1{font-size:27px}:root[data-skin="mochi"] :is(.band h1,.noren h1){font-size:clamp(25px,7vw,38px);line-height:1.25}
+:root[data-skin="mochi"] .btn{font-size:15px;padding-inline:12px}:root[data-skin="mochi"] .noren .btn{padding-inline:18px!important}:root[data-skin="mochi"] :is(h1,h2,h3,.btn,.brand){word-spacing:.14em}:root[data-skin="mochi"] .brand{font-size:15.5px}
+:root[data-skin="mochi"] :is(.pword,.pkanji,.dword,.kbig,.fuda span,.stack-c b){font-family:var(--ff);font-weight:700}
+
+/* ---------- buttons and answers: thick, with a soft lip that squashes flat ---------- */
+:root[data-skin="mochi"]{
+  .btn{border:0;box-shadow:inset 0 3px 0 rgba(255,255,255,.45),0 5px 0 var(--btn-lip);transition:transform .12s ease-out,box-shadow .12s ease-out;margin-bottom:5px}
+  .btn:is(.sec,.line){background:var(--card);border:0;color:var(--ink);box-shadow:inset 0 0 0 2.5px var(--line),0 5px 0 var(--line)}
+  .choice,.sc-opt,.xopt,.xalt,.rates .rate{border-width:2.5px;border-bottom-width:7px;border-radius:24px;transition:transform .12s ease-out}
+  .card,.sign,.banner,.hub-grid{border-width:2.5px;border-radius:30px}
+  .fcard{border-radius:36px;border-width:2.5px}
+  .tile,.kcell,.sitcard,.row,.mode{border-width:2.5px;border-bottom-width:5px;border-radius:22px}
+  .seg{border-radius:999px}.seg button{border-radius:999px}
+  .chip.on{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+  .themebtn,.profbtn{border-width:2.5px}
+  .logo{border-radius:46% 46% 42% 42%/52% 52% 42% 42%}
+  .toast{border-radius:999px}
+  .tag{border-radius:999px}
+}
+:root[data-skin="mochi"] .btn:not(.sec):not(.line):not(.danger):not(#x){background:var(--btn);color:var(--btn-ink)}
+:root[data-skin="mochi"] dialog.ask .btn.danger:not(#x){background:#BE3B1B;color:#fff;--btn-lip:#8A2408}
+:root[data-skin="mochi"] .btn:active:not(:disabled){transform:translateY(4px) scale(1.015,.95);box-shadow:inset 0 3px 0 rgba(255,255,255,.3),0 1px 0 var(--btn-lip)}
+:root[data-skin="mochi"] .btn:is(.sec,.line):active:not(:disabled){box-shadow:inset 0 0 0 2.5px var(--line),0 1px 0 var(--line)}
+:root[data-skin="mochi"] :is(.choice,.sc-opt,.xopt,.xalt,.rate,.tile,.kcell,.sitcard,.row,.mode,.hub-ic,.fuda,.mat):active{transform:translateY(2px) scale(1.01,.965)}
+:root[data-skin="mochi"] .noren .noren-act .btn.line:not(#x){background:none;color:var(--noren-ink);box-shadow:inset 0 0 0 2.5px color-mix(in srgb,var(--noren-ink) 60%,transparent)!important}
+:root[data-skin="mochi"] .noren .noren-act .btn:not(.line):not(#x){background:var(--btn);color:var(--btn-ink);box-shadow:inset 0 3px 0 rgba(255,255,255,.45),0 5px 0 rgba(60,10,28,.38)!important}
+:root[data-skin="mochi"] .btn:disabled{box-shadow:none}
+
+/* ---------- the awning: wide stripes, deep scallops, a candy-stick pole ---------- */
+:root[data-skin="mochi"] :is(.band-cloth,.noren-cloth){--r:28px;background:repeating-linear-gradient(90deg,transparent 0 var(--p),rgba(40,6,20,.17) var(--p) calc(var(--p)*2)),linear-gradient(rgba(40,6,20,.22),transparent 26px),var(--sec)}
+:root[data-skin="mochi"] .band-cloth{--h:34px}:root[data-skin="mochi"] .noren-cloth{background-color:var(--noren)}
+:root[data-skin="mochi"] :is(.noren,.band)::before{height:11px;background:repeating-linear-gradient(-50deg,#fff 0 9px,#F27C9C 9px 18px)}
+:root[data-skin="mochi"] :is(.page>h1,.gh-top h1)::before{background:repeating-linear-gradient(-50deg,#fff 0 9px,#F27C9C 9px 18px)!important}
+:root[data-skin="mochi"] .page>h1:is(:first-child,:nth-child(2)),:root[data-skin="mochi"] .gh-top h1{border-radius:0 0 30px 30px}
+:root[data-skin="mochi"] .page:not(.page-home):not(.page-session):not(.page-welcome):not(.page-lesson):not(.page-place)>h1,:root[data-skin="mochi"] .gh-top h1{background:linear-gradient(rgba(40,6,20,.2),transparent 24px),var(--sec)}
+
+/* ---------- the wall becomes a box of mochi: white while you learn a word, coloured once you know it ---------- */
+:root[data-skin="mochi"] .kake{border-radius:30px;padding:11px}
+:root[data-skin="mochi"] .kake-in{border-radius:20px;background:linear-gradient(rgba(60,10,28,.30) 0 3px,transparent 3px) 0 0/100% var(--row),var(--frame-in)}
+:root[data-skin="mochi"] .fuda{margin-top:9px;height:98px;border-radius:17px;background:linear-gradient(100deg,rgba(255,255,255,.75) 8%,transparent 34%),var(--wood-1);box-shadow:inset 0 -5px 0 rgba(74,36,51,.10),0 3px 0 rgba(60,10,28,.32);padding:0}
+:root[data-skin="mochi"] .fuda::before{content:none}
+:root[data-skin="mochi"] .fuda.known{background-color:#FFBFD1}
+:root[data-skin="mochi"] .fuda.known:nth-child(4n+2){background-color:#CBE59F}:root[data-skin="mochi"] .fuda.known:nth-child(4n+3){background-color:#FFDC7A}:root[data-skin="mochi"] .fuda.known:nth-child(4n){background-color:#AEDFE8}
+:root[data-skin="mochi"] .fuda.due,:root[data-skin="mochi"] .fuda.known.due{color:#A81335}
+:root[data-skin="mochi"] .peg{margin-top:9px;height:98px;border-radius:17px;background:rgba(60,10,28,.20)}
+:root[data-skin="mochi"] .kake-key .k::before{width:12px;height:16px;border-radius:5px}
+:root[data-skin="mochi"] .kake-key .k.known::before{background:linear-gradient(90deg,#FFBFD1 50%,#CBE59F 50%)}
+:root[data-skin="mochi"] .kake-key .k.due::before{background:linear-gradient(#A81335,#A81335) center/3px 8px no-repeat,var(--wood-1)}
+@media (min-width:900px){:root[data-skin="mochi"] :is(.fuda,.peg){height:106px}}
+
+/* ---------- courses, drills and books in sweet-shop colours ---------- */
+:root[data-skin="mochi"] .alcove{border:0;border-radius:30px;background:radial-gradient(circle,rgba(255,255,255,.42) 0 4px,transparent 4.5px) 0 0/30px 30px,var(--wall);box-shadow:none;padding-top:14px}
+:root[data-skin="mochi"] .alcove::before{content:"";position:absolute;left:18px;right:18px;top:9px;height:9px;border-radius:99px;background:repeating-linear-gradient(-50deg,#fff 0 9px,#F27C9C 9px 18px)}
+:root[data-skin="mochi"] .alcove::after{content:none}
+:root[data-skin="mochi"] .mount{border-radius:8px 8px 22px 22px;box-shadow:0 5px 0 rgba(74,36,51,.18);background:var(--silk)}
+:root[data-skin="mochi"] .paper{border-radius:14px;background:#FFFDF8;color:#4A2433}
+:root[data-skin="mochi"] .mount::before{opacity:1}:root[data-skin="mochi"] .mount::after{content:none}
+:root[data-skin="mochi"] :is(.scr-d,.scr-m){opacity:1}
+:root[data-skin="mochi"]{.m0{--silk:#F27C9C}.m1{--silk:#8CC056}.m2{--silk:#F7B52C}.m3{--silk:#46B4C6}.m4{--silk:#A685D6}.m5{--silk:#F2915E}}
+:root[data-skin="mochi"] .kj-scroll:active .mount{transform:translateY(4px) scale(1.02,.97)}
+:root[data-skin="mochi"] .room{border:0;background:none;padding:0;gap:9px;border-radius:0;overflow:visible}
+:root[data-skin="mochi"] .mat{border-radius:26px;box-shadow:inset 0 3px 0 rgba(255,255,255,.5),0 6px 0 rgba(74,36,51,.20);transition:transform .12s ease-out}
+:root[data-skin="mochi"]{.t0{background:#FFBFD1}.t1{background:#CBE59F}.t2{background:#AEDFE8}.t3{background:#FFF6E3}.t4{background:#FFD76B}}
+:root[data-skin="mochi"]{.book.c0{--cloth:#8CC056}.book.c1{--cloth:#F27C9C}.book.c2{--cloth:#F7B52C}.book.c3{--cloth:#46B4C6}}
+:root[data-skin="mochi"] .spine{border-radius:20px 20px 6px 6px;box-shadow:inset 0 4px 0 rgba(255,255,255,.35),inset 7px 0 0 rgba(74,36,51,.12)}
+:root[data-skin="mochi"] .strip{border-radius:12px;color:#4A2433;box-shadow:none;background:#FFFDF8}
+:root[data-skin="mochi"] .book-l::before{background:repeating-linear-gradient(-50deg,#fff 0 9px,#F27C9C 9px 18px)}
+
+/* ---------- the rice cake ---------- */
+.mochi{display:inline-block;flex:none;width:58px;padding:0;border:0;background:none;line-height:0;transform-origin:50% 100%}
+.mochi svg{width:100%;height:auto;overflow:visible}
+.mo-b{fill:#FFFDF8}.mo-s{fill:#F3DDE0}.mo-f{fill:#4A2433;stroke:#4A2433}.mo-f circle,.mo-f path:not([fill]){stroke:none}.mo-c{fill:#FF9DB4}
+.noren-cloth>.mochi{grid-column:2;justify-self:center;align-self:end;width:74px;cursor:pointer;margin-top:-6px}
+.noren-cloth:has(>.mochi) .noren-tx{grid-row:1/3}.noren-cloth:has(>.mochi) .noren-kj{align-self:end;font-size:clamp(46px,13vw,84px)}
+.mochi:focus-visible{outline:3px solid #fff;outline-offset:4px;border-radius:30px}
+.feedback .mochi{width:52px;margin-right:12px}
+@media (prefers-reduced-motion:no-preference){
+  html:not(.calm) .mochi.squish{animation:mo-squish .62s cubic-bezier(.3,.7,.4,1)}
+  html:not(.calm) .feedback .mochi.yay{animation:mo-hop .58s cubic-bezier(.3,.7,.4,1) .06s}
+  html:not(.calm) .feedback .mochi.oops{animation:mo-sag .5s ease-out .06s}
+}
+@keyframes mo-squish{0%{transform:none}22%{transform:scale(1.22,.68)}48%{transform:scale(.9,1.14) translateY(-8px)}72%{transform:scale(1.07,.93)}100%{transform:none}}
+@keyframes mo-hop{0%{transform:scale(1.14,.8)}38%{transform:scale(.92,1.12) translateY(-12px)}70%{transform:scale(1.1,.88)}100%{transform:none}}
+@keyframes mo-sag{0%{transform:none}50%{transform:scale(1.14,.8)}100%{transform:none}}
+@media (prefers-reduced-motion:reduce){:root[data-skin="mochi"] :is(.btn,.choice,.sc-opt,.xopt,.xalt,.rate,.mat){transition:none}}
+:root[data-skin="mochi"] .stack .stack-c b{font-family:var(--ff);font-weight:700}
+@media (max-width:430px){:root[data-skin="mochi"] .btnrow .btn{font-size:14px;padding-inline:8px}}
 </style>
 </head>
 <body>
@@ -4264,7 +4382,7 @@ function renderSession() {
   if (s.answered) {
     const ok = q.opts[s.chosen].ok, last = s.idx + 1 >= list.length;
     const right = (q.opts.find(o => o.ok) || {}).html || '';
-    after = `<div class="feedback ${ok ? 'good' : 'bad'}" role="status"><div class="fv">${ok ? (s.streak >= 3 ? `正解! ${s.streak} in a row` : pick(['正解! Correct', 'いいね! Nice one', 'すごい! Great'])) : 'おしい! Not quite'}<small>${ok ? '' : 'Answer: '}${right}</small>${!ok && s.undo ? '<button class="undo" onclick="App.undoAnswer()">↩ Undo, I misclicked</button>' : ''}</div>${hasRec(q.au) ? `<button class="vplay" data-audio="${esc(q.au)}" aria-label="Play the word">🔊</button>` : ''}<button class="btn" onclick="App.next()">${last ? 'See results' : 'Next'} <kbd aria-hidden="true">Enter</kbd></button></div>
+    after = `<div class="feedback ${ok ? 'good' : 'bad'}" role="status">${mochi(ok ? 'yay' : 'oops')}<div class="fv">${ok ? (s.streak >= 3 ? `正解! ${s.streak} in a row` : pick(['正解! Correct', 'いいね! Nice one', 'すごい! Great'])) : 'おしい! Not quite'}<small>${ok ? '' : 'Answer: '}${right}</small>${!ok && s.undo ? '<button class="undo" onclick="App.undoAnswer()">↩ Undo, I misclicked</button>' : ''}</div>${hasRec(q.au) ? `<button class="vplay" data-audio="${esc(q.au)}" aria-label="Play the word">🔊</button>` : ''}<button class="btn" onclick="App.next()">${last ? 'See results' : 'Next'} <kbd aria-hidden="true">Enter</kbd></button></div>
       ${test ? qAfter(q, s.chosen) : `<div class="card" style="margin-top:12px">${detail(q.item)}</div>`}`;
   }
   return `<div class="qtop"><button class="ghost" onclick="App.endSession()">✕ End</button>${head}</div>
@@ -5151,6 +5269,7 @@ function render() {
 }
 const SKINS = [
   { id: 'dojo', name: 'Dojo', desc: 'White plaster, indigo cloth and hinoki wood', bg: '#F2F3F0', ink: '#1D2329', accent: '#243B63', line: '#D9B57C', font: 'Zen Maru Gothic', sample: '道 Aa', glow: 'none', meta: ['#F2F3F0', '#14181D'] },
+  { id: 'mochi', name: 'Mochi', desc: 'A sweet shop: soft, squishy and playful', bg: '#E8F5F3', ink: '#4A2433', accent: '#B8325C', line: '#FFC533', font: 'Mochiy Pop One', sample: '餅 Aa', glow: 'none', meta: ['#E8F5F3', '#2A1822'] },
   { id: 'washi', name: 'Station', desc: 'Platform white, line colours', bg: '#F5F7F6', ink: '#1C2127', accent: '#22408F', line: '#4DAF4A', font: 'Zen Kaku Gothic New', sample: '駅 Aa', glow: 'none', meta: ['#F5F7F6', '#0F1317'] },
   { id: 'terminal', name: 'Terminal', desc: 'Green hacker console', bg: '#010b05', ink: '#3dff7a', accent: '#39ff14', line: '#0d4020', font: 'JetBrains Mono, monospace', sample: '> 語_', glow: '0 0 8px #39ff14', meta: ['#010b05', '#010b05'] },
   { id: 'sakura', name: 'Sakura', desc: 'Soft cherry-blossom pink', bg: '#fdf6f8', ink: '#2a1d22', accent: '#d6336c', line: '#f1dde4', font: 'Noto Sans JP', sample: '桜 Aa', glow: 'none', meta: ['#fdf6f8', '#1a1216'] },
@@ -5783,7 +5902,7 @@ function vLesson() {
     body = `<div class="ls-h"><div class="ls-k">Practice · ${Q.i + 1} of ${Q.qs.length}${q.review ? ' · from an earlier unit' : ''}</div></div>
       <div class="card prompt">${q.prompt}${q.meta ? `<div class="pmeta">${q.meta}</div>` : ''}${Q.answered ? sayBtn(q.au, 'say') : ''}</div>
       <div class="hint">${q.hint || ''}</div><div class="choices ${q.grid ? 'grid2' : ''}">${opts}</div>
-      ${Q.answered ? qAfter(q, Q.chosen) : ''}${Q.answered ? `<div class="feedback ${ok ? 'good' : 'bad'}" role="status"><div class="fv">${ok ? pick(['正解! Correct', 'いいね! Nice', 'すごい! Great']) + (gameOn() && game.combo >= 2 ? ` · ×${game.combo} combo` : '') : 'おしい! Not quite'}<small>${ok ? '' : 'Answer: '}${ok ? '' : right}</small></div><button class="btn" onclick="App.lessonQNext()">${Q.i + 1 < Q.qs.length ? 'Next' : 'Finish'}</button></div>` : ''}`;
+      ${Q.answered ? qAfter(q, Q.chosen) : ''}${Q.answered ? `<div class="feedback ${ok ? 'good' : 'bad'}" role="status">${mochi(ok ? 'yay' : 'oops')}<div class="fv">${ok ? pick(['正解! Correct', 'いいね! Nice', 'すごい! Great']) + (gameOn() && game.combo >= 2 ? ` · ×${game.combo} combo` : '') : 'おしい! Not quite'}<small>${ok ? '' : 'Answer: '}${ok ? '' : right}</small></div><button class="btn" onclick="App.lessonQNext()">${Q.i + 1 < Q.qs.length ? 'Next' : 'Finish'}</button></div>` : ''}`;
     return `${head}<div class="lesson">${body}</div>`;
   } else if (step === 'done') {
     const Q = L.quiz || { ok: 0, n: 0, missed: [] }, pct = Q.n ? Math.round(Q.ok / Q.n * 100) : 100;
@@ -7073,7 +7192,7 @@ function vGWork() {
   return `<div class="qtop"><span class="qnav"><button class="ghost" onclick="App.gWorkEnd()">✕ End</button></span><span>${W.i + 1} of ${W.qs.length} · ${names[q.t]}</span></div>
     <div class="qbar"><i style="width:${(W.i / W.qs.length) * 100}%"></i></div>
     <div class="card gwq">${gQHtml(q, 'gw')}</div>
-    ${q.ans != null ? `<div class="feedback ${q.ok ? 'good' : 'bad'}" role="status"><div class="fv">${q.ok ? pick(['正解! Correct', 'いいね! Nice', 'すごい! Great']) : 'おしい! Not quite'}<div class="fa">${gPat(q.g)} <span>${esc(gGloss(q.g).join(' · ') || gPurpose(q.g))}</span></div></div><button class="btn" onclick="App.gwNext()">${W.i + 1 < W.qs.length ? 'Next' : 'Finish'}</button></div>` : ''}`;
+    ${q.ans != null ? `<div class="feedback ${q.ok ? 'good' : 'bad'}" role="status">${mochi(q.ok ? 'yay' : 'oops')}<div class="fv">${q.ok ? pick(['正解! Correct', 'いいね! Nice', 'すごい! Great']) : 'おしい! Not quite'}<div class="fa">${gPat(q.g)} <span>${esc(gGloss(q.g).join(' · ') || gPurpose(q.g))}</span></div></div><button class="btn" onclick="App.gwNext()">${W.i + 1 < W.qs.length ? 'Next' : 'Finish'}</button></div>` : ''}`;
 }
 
 /* ---------- the pop-up sheet (search, lessons, flashcard backs) ---------- */
@@ -11115,11 +11234,19 @@ function rack(rows, { all = false } = {}) {
   let show = ps;
   if (!all && ps.length > limit) { const head = ps.slice(0, Math.ceil(limit / 2)), rest = ps.slice(head.length).sort((a, b) => b.last - a.last).slice(0, limit - head.length); show = ps.filter(p => head.includes(p) || rest.includes(p)); }
   const sum = ps.length ? `${fmtN(known)} known, ${fmtN(ps.length - known)} learning${due ? `, ${fmtN(due)} due now` : ''}` : '';
-  return `<section class="wall" aria-label="Words you’ve learned"><div class="sec-head"><h2>Your wall</h2><span>${sum}</span></div>
+  return `<section class="wall" aria-label="Words you’ve learned"><div class="sec-head"><h2>${settings.skin === 'mochi' ? 'Mochi box' : 'Your wall'}</h2><span>${sum}</span></div>
     <div class="kake"><div class="kake-in">${show.map(plateHtml).join('')}${Array.from({ length: Math.max(0, Math.ceil(Math.max(show.length, 1) / wallCols()) * wallCols() - show.length) }, () => '<i class="peg" aria-hidden="true"></i>').join('')}</div></div>
-    ${ps.length ? `<p class="kake-key"><span class="k known">Dark wood: known</span><span class="k">Pale wood: learning</span><span class="k due">Red writing: due now</span></p>`
-      : `<p class="kake-key">A dojo hangs a wooden name plate for each member. Here, each word you learn gets one. Your first lesson puts up the first few.</p>`}
-    ${ps.length > show.length ? `<button class="ghost wall-all" onclick="App.wallAll()">See all ${fmtN(ps.length)} plates</button>` : ''}</section>`;
+    ${ps.length ? `<p class="kake-key"><span class="k known">${settings.skin === 'mochi' ? 'Coloured' : 'Dark wood'}: known</span><span class="k">${settings.skin === 'mochi' ? 'White' : 'Pale wood'}: learning</span><span class="k due">Red writing: due now</span></p>`
+      : settings.skin === 'mochi' ? `<p class="kake-key">Every word you learn becomes a mochi in this box. New ones are plain white, and they get their colour once you know them.</p>` : `<p class="kake-key">A dojo hangs a wooden name plate for each member. Here, each word you learn gets one. Your first lesson puts up the first few.</p>`}
+    ${ps.length > show.length ? `<button class="ghost wall-all" onclick="App.wallAll()">See all ${fmtN(ps.length)}${settings.skin === 'mochi' ? '' : ' plates'}</button>` : ''}</section>`;
+}
+/** Mochi design only: the shop's little rice cake. mood: hi, yay or oops */
+function mochi(mood, poke) {
+  if (settings.skin !== 'mochi') return '';
+  const eyes = { hi: '<circle cx="35" cy="42" r="4"/><circle cx="65" cy="42" r="4"/>', yay: '<path d="M29 44q6-9 12 0M59 44q6-9 12 0" fill="none" stroke-width="4" stroke-linecap="round"/>', oops: '<path d="M29 40q6 6 12 0M59 40q6 6 12 0" fill="none" stroke-width="4" stroke-linecap="round"/>' }[mood];
+  const mouth = { hi: '<path d="M44 50q6 6 12 0" fill="none" stroke-width="3.5" stroke-linecap="round"/>', yay: '<path d="M42 49h16q-1 11-8 11t-8-11z"/>', oops: '<path d="M45 55q5-5 10 0" fill="none" stroke-width="3.5" stroke-linecap="round"/>' }[mood];
+  const svg = `<svg viewBox="0 0 100 76" aria-hidden="true"><path class="mo-b" d="M50 6C76 6 95 26 95 48c0 17-12 24-45 24S5 65 5 48C5 26 24 6 50 6z"/><path class="mo-s" d="M9 57c6 11 20 15 41 15s35-4 41-15c-3 5-14 8-41 8s-38-3-41-8z"/><g class="mo-f">${eyes}${mouth}</g><ellipse class="mo-c" cx="24" cy="52" rx="6" ry="4"/><ellipse class="mo-c" cx="76" cy="52" rx="6" ry="4"/></svg>`;
+  return poke ? `<button class="mochi ${mood}" onclick="App.pokeMochi(this)" aria-label="Poke the mochi">${svg}</button>` : `<span class="mochi ${mood}">${svg}</span>`;
 }
 /** the curtain: what to do next, with the word for it dyed down the side */
 function noren(due) {
@@ -11129,7 +11256,7 @@ function noren(due) {
     : { k: '稽古', t: u.t, p: `${unitLabel(u)}. Reviews are done, so this is a good time for something new.`, b: [u.exam ? 'Start the exam' : 'Start the lesson', `App.lesson('${u.id}')`], s: ['See the whole path', "App.go('path')"] };
   return `<section class="noren"><div class="noren-cloth"><div class="noren-tx"><p class="noren-hi"><span class="jp" lang="ja">${gj}</span> ${ge}</p><h1>${esc(h.t)}</h1><p>${esc(h.p)}</p>
       <div class="noren-act"><button class="btn" onclick="${h.b[1]}">${h.b[0]}</button><button class="btn line" onclick="${h.s[1]}">${h.s[0]}</button></div></div>
-    <span class="noren-kj jp" lang="ja" aria-hidden="true">${h.k}</span></div></section>`;
+    <span class="noren-kj jp" lang="ja" aria-hidden="true">${h.k}</span>${mochi('hi', true)}</div></section>`;
 }
 /** Library: { jp, t, meta, act, c } → books on a plank */
 const shelf = books => `<section class="hub-sec"><h2>Reference</h2><div class="shelf">${books.map((b, i) => `<button class="book c${i % 4}" onclick="${b.act}"><span class="spine" aria-hidden="true"><span class="strip jp" lang="ja">${b.jp}</span></span><span class="book-l"><b>${b.t}</b>${b.meta ? `<span>${b.meta}</span>` : ''}</span></button>`).join('')}</div></section>`;
@@ -11142,7 +11269,9 @@ const SCROLL_JP = { 'JLPT course': '検定', 'Travel Japanese': '旅行', 'Textb
 const alcove = items => `<section class="hub-sec"><h2>Courses</h2><div class="alcove"><div class="alcove-in">${items.map((x, i) => `<button class="kj-scroll m${i % 6}" onclick="${x.act}"><span class="mount" aria-hidden="true"><span class="paper jp n${[...(SCROLL_JP[x.t] || '')].length}" lang="ja">${SCROLL_JP[x.t] || ''}</span></span><b>${x.t}</b><span class="scr-d">${x.d}</span>${x.meta ? `<span class="scr-m">${x.meta}</span>` : ''}</button>`).join('')}</div></div></section>`;
 /** Practice: the five drills laid out as a 4½-mat room (四畳半), four mats around a half mat */
 const tatami = items => `<section class="hub-sec"><h2>Drills</h2><div class="room">${items.map((x, i) => `<button class="mat t${i}" onclick="${x.act}"><span class="mat-kj jp" lang="ja" aria-hidden="true">${x.jp}</span><span class="mat-tx"><b>${x.t}</b><span class="mat-d">${x.d}</span></span></button>`).join('')}</div></section>`;
-Object.assign(App, { wallAll() { S.wallAll = true; if (S.view !== 'progress') App.go('progress'); else render(); } });
+Object.assign(App, {
+  pokeMochi(b) { if (b.dataset.on) return; b.dataset.on = '1'; const t = document.createElement('i'); t.innerHTML = mochi('yay'); const was = b.innerHTML; b.innerHTML = t.firstChild.innerHTML; b.classList.add('squish'); setTimeout(() => { if (b.isConnected) { b.innerHTML = was; b.classList.remove('squish'); delete b.dataset.on; } }, 900); },
+  wallAll() { S.wallAll = true; if (S.view !== 'progress') App.go('progress'); else render(); } });
 /* =====================================================================
    THE SHELL: behaviour modelled on shadcn/ui components, written for this framework-free app.
    · ask()     Alert Dialog: replaces the browser's confirm() pop-ups

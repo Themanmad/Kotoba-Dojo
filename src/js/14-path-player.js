@@ -312,7 +312,7 @@ function vLesson() {
     body = `<div class="ls-h"><div class="ls-k">Practice · ${Q.i + 1} of ${Q.qs.length}${q.review ? ' · from an earlier unit' : ''}</div></div>
       <div class="card prompt">${q.prompt}${q.meta ? `<div class="pmeta">${q.meta}</div>` : ''}${Q.answered ? sayBtn(q.au, 'say') : ''}</div>
       <div class="hint">${q.hint || ''}</div><div class="choices ${q.grid ? 'grid2' : ''}">${opts}</div>
-      ${Q.answered ? qAfter(q, Q.chosen) : ''}${Q.answered ? `<div class="feedback ${ok ? 'good' : 'bad'}" role="status"><div class="fv">${ok ? pick(['正解! Correct', 'いいね! Nice', 'すごい! Great']) + (gameOn() && game.combo >= 2 ? ` · ×${game.combo} combo` : '') : 'おしい! Not quite'}<small>${ok ? '' : 'Answer: '}${ok ? '' : right}</small></div><button class="btn" onclick="App.lessonQNext()">${Q.i + 1 < Q.qs.length ? 'Next' : 'Finish'}</button></div>` : ''}`;
+      ${Q.answered ? qAfter(q, Q.chosen) : ''}${Q.answered ? `<div class="feedback ${ok ? 'good' : 'bad'}" role="status">${mochi(ok ? 'yay' : 'oops')}<div class="fv">${ok ? pick(['正解! Correct', 'いいね! Nice', 'すごい! Great']) + (gameOn() && game.combo >= 2 ? ` · ×${game.combo} combo` : '') : 'おしい! Not quite'}<small>${ok ? '' : 'Answer: '}${ok ? '' : right}</small></div><button class="btn" onclick="App.lessonQNext()">${Q.i + 1 < Q.qs.length ? 'Next' : 'Finish'}</button></div>` : ''}`;
     return `${head}<div class="lesson">${body}</div>`;
   } else if (step === 'done') {
     const Q = L.quiz || { ok: 0, n: 0, missed: [] }, pct = Q.n ? Math.round(Q.ok / Q.n * 100) : 100;

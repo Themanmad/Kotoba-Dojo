@@ -57,3 +57,7 @@ Loaded only when you add an Anki deck. They are stored in `vendor/`.
 A deck you import is your own copy: it is stored only in your browser and never uploaded or published with the site.
 
 Reading passages and their questions, practice sentences, grammar notes and explanations are written for this app and fall under the code's MIT licence.
+
+## Fonts
+
+Loaded from Google Fonts, all under the SIL Open Font License 1.1: Zen Maru Gothic, Zen Kaku Gothic New, Barlow, JetBrains Mono, M PLUS 1 Code, Baloo 2, Comic Neue and Mochiy Pop One.

@@ -217,3 +217,7 @@ I checked Kotoba Dojo against what learners rate highly in WaniKani, Bunpro, ren
 ## Addendum: softer shapes, 31 Dec 2026
 
 Feedback: the look was too square and pointy. `src/css/30-soft.css` rounds every design except Terminal: curtain panels end in rounded corners, plates, scrolls, mats, books, cards, buttons and lists are rounded, with smaller radii inside larger ones. The default design now uses one rounded family, Zen Maru Gothic, in place of Kaisei Tokumin and Zen Kaku Gothic New.
+
+## Addendum: the Mochi design, 31 Dec 2026
+
+A seventh, optional design for testing (`src/css/31-mochi.css`, `mochi()` in `src/js/51-hall.js`). It reuses the Dojo layout rules and changes materials, shapes and motion only. Headings use Mochiy Pop One (SIL Open Font License, Google Fonts); words being studied stay in Zen Maru Gothic so their shapes are standard. The mochi character is original. Dojo is still the default.
